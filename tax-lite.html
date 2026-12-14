@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeatKit — 프리랜서 세금통장 OS</title>
+<style>
+:root{
+  --ink:#0E1B2C; --ink-2:#33415C; --muted:#6B7A90; --line:#E3E8EF;
+  --bg:#F5F7FA; --card:#FFFFFF; --navy:#12233F; --navy-2:#1C3357;
+  --gold:#C79A3C; --gold-soft:#F6EDD8;
+  --teal:#0E7C6B; --teal-soft:#E3F3EF;
+  --red:#B42318; --red-soft:#FDECEA;
+  --blue:#1F4FD8; --blue-soft:#E9EEFC;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,system-ui,sans-serif;
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0; line-height:1.25; letter-spacing:-0.01em}
+p{margin:0 0 8px}
+button{font-family:inherit; cursor:pointer}
+input,select,textarea{font-family:inherit; font-size:15px; color:var(--ink)}
+.top{
+  background:linear-gradient(135deg,var(--navy) 0%, #1B3559 55%, #23406B 100%);
+  color:#fff; padding:18px 22px 16px;
+}
+.top-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mark{
+  width:38px;height:38px;border-radius:10px;background:var(--gold);
+  display:flex;align-items:center;justify-content:center;color:#12233F;font-weight:800;font-size:17px;flex:0 0 auto;
+}
+.brand-name{font-size:17px;font-weight:800;letter-spacing:-0.02em}
+.brand-sub{font-size:12.5px;color:#B9C6DA;margin-top:1px}
+.top-spacer{flex:1 1 auto}
+.badge{
+  font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#E7EEF9
+}
+.badge.gold{background:var(--gold);color:#12233F;border-color:var(--gold)}
+.btn{
+  border:1px solid var(--line); background:#fff; color:var(--ink);
+  padding:9px 14px; border-radius:10px; font-size:13.5px; font-weight:650;
+  transition:.15s ease; box-shadow:0 1px 1px rgba(16,24,40,.03)
+}
+.btn:hover{border-color:#C7D0DD; transform:translateY(-1px)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy-2)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#12233F}
+.btn.ghost{background:transparent;border-color:rgba(255,255,255,.28);color:#fff}
+.btn.small{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.btn.danger{color:var(--red);border-color:#F3C9C5}
+.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.tabs-inner{max-width:1120px;margin:0 auto;display:flex;gap:4px;padding:0 14px;overflow-x:auto}
+.tab{
+  border:0;background:transparent;padding:14px 14px 12px;font-size:14px;font-weight:650;color:var(--muted);
+  border-bottom:2.5px solid transparent;white-space:nowrap
+}
+.tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--gold)}
+main{max-width:1120px;margin:0 auto;padding:22px 16px 70px}
+.view{display:none}
+.view.active{display:block}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.grid.one{grid-template-columns:1fr}
+@media(max-width:880px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card + .card{margin-top:16px}
+.card h2{font-size:15px;font-weight:800;margin-bottom:4px}
+.card .hint{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.field{display:block;margin-bottom:12px}
+.field > span{display:block;font-size:12.5px;font-weight:650;color:var(--ink-2);margin-bottom:5px}
+.field input,.field select{
+  width:100%;padding:10px 12px;border:1px solid #D5DCE7;border-radius:9px;background:#fff;
+}
+.field input:focus,.field select:focus{outline:2px solid #BFD0F5;border-color:#93AEE8}
+.field input[type=number]{font-variant-numeric:tabular-nums}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.out-hero{
+  background:var(--navy);color:#fff;border-radius:12px;padding:18px 18px 16px;margin-bottom:14px
+}
+.out-hero .lbl{font-size:12.5px;color:#B9C6DA;font-weight:600}
+.out-hero .val{font-size:31px;font-weight:800;letter-spacing:-0.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.out-hero .sub{font-size:12.5px;color:#C8D4E6;margin-top:4px}
+.lines{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.line{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.line .k{color:var(--ink-2)}
+.line .v{font-weight:700;font-variant-numeric:tabular-nums}
+.line.muted .k,.line.muted .v{color:var(--muted);font-weight:600}
+.line .v.neg{color:var(--red)}
+.bar{display:flex;height:14px;border-radius:8px;overflow:hidden;margin:14px 0 8px;background:#EEF1F6}
+.bar div{height:100%;transition:width .25s ease}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 15px}
+.kpi .k{font-size:11.5px;color:var(--muted);font-weight:650}
+.kpi .v{font-size:20px;font-weight:800;margin-top:3px;font-variant-numeric:tabular-nums}
+.kpi .v.red{color:var(--red)}
+.kpi .v.teal{color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);font-weight:700;background:#FAFBFD}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:#FBFCFE}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px}
+.pill.paid{background:var(--teal-soft);color:var(--teal)}
+.pill.wait{background:var(--gold-soft);color:#8A6516}
+.pill.late{background:var(--red-soft);color:var(--red)}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:8px}
+.chart .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;height:100%}
+.chart .bar2{width:100%;background:#DCE4F2;border-radius:5px 5px 0 0;min-height:2px;position:relative}
+.chart .bar2.hi{background:var(--gold)}
+.chart .m{font-size:10px;color:var(--muted)}
+.note{background:var(--gold-soft);border:1px solid #EBD9AF;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#6B4E12;margin-top:14px}
+.note.blue{background:var(--blue-soft);border-color:#CBD8F8;color:#1B3A88}
+.note.teal{background:var(--teal-soft);border-color:#BFE3DA;color:#0B5B4F}
+.itemrow input{width:100%;padding:8px 9px;border:1px solid #D5DCE7;border-radius:8px;font-size:13.5px}
+.itemrow td{padding:5px 4px;border-bottom:1px solid #F0F3F8}
+.inv-doc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 26px 30px;font-size:13px;color:#1B2536}
+.inv-doc h3{font-size:20px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy)}
+.inv-head{display:flex;justify-content:space-between;gap:18px;border-bottom:2px solid var(--navy);padding-bottom:14px;margin-bottom:16px}
+.inv-head .who{font-size:12px;color:var(--ink-2);line-height:1.6}
+.inv-head .who strong{display:block;font-size:14px;color:var(--ink)}
+.inv-meta{font-size:12px;color:var(--ink-2);text-align:right;white-space:nowrap}
+.inv-meta b{color:var(--ink)}
+.inv-doc table{font-size:12.5px;margin:10px 0 14px}
+.inv-doc th{background:#F3F6FB;text-transform:none;font-size:12px;color:var(--ink-2)}
+.inv-tot{margin-left:auto;width:58%;min-width:230px}
+.inv-tot .r{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #DDE3EC;font-size:12.5px}
+.inv-tot .r.total{border-bottom:0;border-top:2px solid var(--navy);margin-top:6px;padding-top:8px;font-size:15px;font-weight:800}
+.inv-foot{margin-top:22px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;white-space:pre-line}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,92vw);box-shadow:0 20px 60px rgba(9,20,38,.28)}
+dialog::backdrop{background:rgba(9,20,38,.45)}
+.dlg-head{padding:18px 20px 12px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.dlg-body{padding:18px 20px;max-height:64vh;overflow:auto}
+.dlg-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+  background:var(--navy);color:#fff;padding:11px 18px;border-radius:10px;font-size:13.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:.22s ease;z-index:99
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.upsell{border:1px dashed var(--gold);background:var(--gold-soft);border-radius:12px;padding:16px;font-size:13px;color:#5C4411}
+.upsell b{color:#3D2C08}
+.foot{margin-top:26px;font-size:11.5px;color:var(--muted);line-height:1.7}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{
+  body{background:#fff}
+  .top,.tabs,.no-print,.toast{display:none!important}
+  main{padding:0;max-width:none}
+  .view{display:none!important}
+  .view.active{display:block!important}
+  .grid{display:block}
+  .card{border:0;box-shadow:none;padding:0}
+  .inv-doc{border:0;padding:0}
+  @page{size:A4;margin:16mm}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="mark">₩</div>
+    <div>
+      <div class="brand-name" id="brandName">NeatKit — 프리랜서 세금통장 OS</div>
+      <div class="brand-sub" id="brandSub"></div>
+    </div>
+    <div class="top-spacer"></div>
+    <span class="badge gold" id="modeBadge">FULL</span>
+    <button class="btn ghost small" id="btnSettings" data-i18n="settings">Settings</button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="sections">
+  <div class="tabs-inner" role="tablist">
+    <button class="tab" role="tab" data-tab="split" id="tabbtn-split" aria-selected="true" data-i18n="tabSplit">Split</button>
+    <button class="tab" role="tab" data-tab="rate" id="tabbtn-rate" aria-selected="false" data-i18n="tabRate">Rate</button>
+    <button class="tab" role="tab" data-tab="ledger" id="tabbtn-ledger" aria-selected="false" data-i18n="tabLedger">Ledger</button>
+    <button class="tab" role="tab" data-tab="invoice" id="tabbtn-invoice" aria-selected="false" data-i18n="tabInvoice">Invoice</button>
+  </div>
+</nav>
+
+<main>
+  <!-- ========== SPLIT ========== -->
+  <section class="view active" id="view-split" role="tabpanel" aria-labelledby="tabbtn-split">
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2 data-i18n="splitTitle">1. What came in</h2>
+          <p class="hint" data-i18n="splitHint">Enter the amount you invoiced. The tool separates tax you owe from money you can actually spend.</p>
+          <label class="field"><span data-i18n="gross">Invoice amount (before VAT/tax)</span>
+            <input type="number" id="spGross" inputmode="decimal" min="0" step="1000" value="2200000">
+          </label>
+          <div class="row2">
+            <label class="field"><span data-i18n="vatMode">VAT / sales tax</span>
+              <select id="spVat">
+                <option value="0" data-i18n="vatNone">Exempt / none</option>
+                <option value="0.1" data-i18n="vatTen">Taxable 10%</option>
+              </select>
+            </label>
+            <label class="field"><span data-i18n="whRate">Withheld at source (%)</span>
+              <input type="number" id="spWh" min="0" max="50" step="0.1" value="3.3">
+            </label>
+          </div>
+          <h2 style="margin-top:8px" data-i18n="ratiosTitle">2. Split rules</h2>
+          <p class="hint" data-i18n="ratiosHint">Every deposit is divided at once. Start with 25 / 20 / 10 / 45 and adjust.</p>
+          <div class="row2">
+            <label class="field"><span data-i18n="rTax">Tax bucket (%)</span><input type="number" id="spTax" min="0" max="100" step="1" value="25"></label>
+            <label class="field"><span data-i18n="rOps">Business costs (%)</span><input type="number" id="spOps" min="0" max="100" step="1" value="20"></label>
+            <label class="field"><span data-i18n="rRes">Buffer (%)</span><input type="number" id="spRes" min="0" max="100" step="1" value="10"></label>
+            <label class="field"><span data-i18n="rPay">Your pay (%)</span><input type="number" id="spPay" min="0" max="100" step="1" value="45"></label>
+          </div>
+          <div class="line" style="border-top:1px solid var(--line)"><span class="k" data-i18n="ratioSum">Total</span><span class="v" id="spRatioSum">100%</span></div>
+          <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+            <button class="btn small" id="spAuto" data-i18n="autoBalance">Auto-balance to 100%</button>
+            <button class="btn small" id="spSug" data-i18n="suggest">Suggest by income</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h2 data-i18n="resultTitle">This deposit</h2>
+          <p class="hint" data-i18n="resultHint">What actually lands, and where each part goes.</p>
+          <div class="out-hero">
+            <div class="lbl" data-i18n="lands">Lands in your account</div>
+            <div class="val" id="spOutNet">-</div>
+            <div class="sub" id="spOutSub"></div>
+          </div>
+          <div class="bar" aria-hidden="true">
+            <div id="spBarTax" style="width:25%;background:#C79A3C"></div>
+            <div id="spBarOps" style="width:20%;background:#1F4FD8"></div>
+            <div id="spBarRes" style="width:10%;background:#0E7C6B"></div>
+            <div id="spBarPay" style="width:45%;background:#12233F"></div>
+          </div>
+          <div class="legend">
+            <span><i style="background:#C79A3C"></i><span data-i18n="rTax">Tax</span></span>
+            <span><i style="background:#1F4FD8"></i><span data-i18n="rOps">Costs</span></span>
+            <span><i style="background:#0E7C6B"></i><span data-i18n="rRes">Buffer</span></span>
+            <span><i style="background:#12233F"></i><span data-i18n="rPay">Pay</span></span>
+          </div>
+          <div class="lines" style="margin-top:10px">
+            <div class="line"><span class="k" data-i18n="vatHeld">VAT held aside (not yours)</span><span class="v muted" id="spOutVat">-</span></div>
+            <div class="line"><span class="k" data-i18n="whPaid">Already withheld (prepaid tax)</span><span class="v neg" id="spOutWh">-</span></div>
+            <div class="line"><span class="k" data-i18n="toTax">→ Tax bucket</span><span class="v" id="spOutTax">-</span></div>
+            <div class="line"><span class="k" data-i18n="toOps">→ Business costs</span><span class="v" id="spOutOps">-</span></div>
+            <div class="line"><span class="k" data-i18n="toRes">→ Buffer</span><span class="v" id="spOutRes">-</span></div>
+            <div class="line"><span class="k" data-i18n="toPay">→ Your pay</span><span class="v" id="spOutPay">-</span></div>
+            <div class="line"><span class="k" data-i18n="taxTotalLine">Tax money on this deposit</span><span class="v" id="spOutTaxTotal">-</span></div>
+          </div>
+          <div class="note" id="spHint"></div>
+          <div style="margin-top:14px"><button class="btn primary" id="spAddLedger" data-i18n="addLedger">Add to ledger</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RATE ========== -->
+  <section class="view" id="view-rate" role="tabpanel" aria-labelledby="tabbtn-rate">
+    <div class="grid">
+      <div class="card">
+        <h2 data-i18n="rateTitle">Work backwards from the life you want</h2>
+        <p class="hint" data-i18n="rateHint">Set the pay you need in hand. The tool returns the rate you must charge.</p>
+        <div class="row2">
+          <label class="field"><span data-i18n="targetPay">Target monthly pay (in hand)</span><input type="number" id="rtTarget" min="0" step="100000" value="3000000"></label>
+          <label class="field"><span data-i18n="monthlyOps">Monthly business costs</span><input type="number" id="rtOps" min="0" step="10000" value="400000"></label>
+          <label class="field"><span data-i18n="taxRate">Tax reserve (%)</span><input type="number" id="rtTax" min="0" max="60" step="1" value="25"></label>
+          <label class="field"><span data-i18n="opsRate">Costs as % of revenue</span><input type="number" id="rtOpsRate" min="0" max="60" step="1" value="15"></label>
+          <label class="field"><span data-i18n="billDays">Billable days / month</span><input type="number" id="rtDays" min="1" max="31" step="1" value="16"></label>
+          <label class="field"><span data-i18n="billHours">Hours / day</span><input type="number" id="rtHours" min="1" max="16" step="0.5" value="5"></label>
+          <label class="field"><span data-i18n="util">Utilisation (%)</span><input type="number" id="rtUtil" min="10" max="100" step="1" value="75"></label>
+          <label class="field"><span data-i18n="buffer">Quote buffer (%)</span><input type="number" id="rtBuffer" min="0" max="100" step="1" value="20"></label>
+        </div>
+        <label class="field"><span data-i18n="projHours">Hours for the project you are quoting</span><input type="number" id="rtProjHours" min="0" step="0.5" value="20"></label>
+        <div class="note blue" data-i18n="rateNote">Nothing here is a promise. It is arithmetic on the numbers you type.</div>
+      </div>
+      <div>
+        <div class="card">
+          <div class="out-hero">
+            <div class="lbl" data-i18n="needGross">You must invoice this month</div>
+            <div class="val" id="rtOutGross">-</div>
+            <div class="sub" id="rtOutYear"></div>
+          </div>
+          <div class="lines">
+            <div class="line"><span class="k" data-i18n="hourly">Hourly rate</span><span class="v" id="rtOutHourly">-</span></div>
+            <div class="line"><span class="k" data-i18n="daily">Day rate</span><span class="v" id="rtOutDaily">-</span></div>
+            <div class="line"><span class="k" data-i18n="projQuote">Project quote (with buffer)</span><span class="v" id="rtOutProject">-</span></div>
+            <div class="line"><span class="k" data-i18n="projNet">You keep from that quote</span><span class="v teal" id="rtOutProjectNet">-</span></div>
+            <div class="line"><span class="k" data-i18n="hoursNeeded">Billable hours needed / month</span><span class="v" id="rtOutHours">-</span></div>
+          </div>
+          <div class="note teal" id="rtHint"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="rateRulesTitle">Three rules that hold the rate</h2>
+          <div class="lines">
+            <div class="line"><span class="k" data-i18n="rule1">1. Never quote below the day rate for a full day of work.</span></div>
+            <div class="line"><span class="k" data-i18n="rule2">2. Put the buffer in writing as revisions, not as goodwill.</span></div>
+            <div class="line"><span class="k" data-i18n="rule3">3. Raise the rate on new clients first, never on the ones paying late.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="liteUpsell" style="display:none;margin-top:16px" class="upsell"></div>
+  </section>
+
+  <!-- ========== LEDGER ========== -->
+  <section class="view" id="view-ledger" role="tabpanel" aria-labelledby="tabbtn-ledger">
+    <div class="kpis">
+      <div class="kpi"><div class="k" data-i18n="kpiGross">Invoiced this year</div><div class="v" id="lgKpiGross">-</div></div>
+      <div class="kpi"><div class="k" data-i18n="kpiNet">Received</div><div class="v" id="lgKpiNet">-</div></div>
+      <div class="kpi"><div class="k" data-i18n="kpiTax">Tax bucket saved</div><div class="v teal" id="lgKpiTax">-</div></div>
+      <div class="kpi"><div class="k" data-i18n="kpiDue">Outstanding</div><div class="v red" id="lgKpiDue">-</div></div>
+      <div class="kpi"><div class="k" data-i18n="kpiPay">Your pay</div><div class="v" id="lgKpiPay">-</div></div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2 data-i18n="addTitle">Log a deposit</h2>
+        <p class="hint" data-i18n="addHint">Saved in this browser only. Export a CSV for your accountant or your tax filing.</p>
+        <div class="row2">
+          <label class="field"><span data-i18n="date">Date</span><input type="date" id="lgDate"></label>
+          <label class="field"><span data-i18n="client">Client</span><input type="text" id="lgClient" placeholder=""></label>
+          <label class="field"><span data-i18n="project">Project</span><input type="text" id="lgProject" placeholder=""></label>
+          <label class="field"><span data-i18n="gross">Invoice amount</span><input type="number" id="lgGross" min="0" step="1000" value="0"></label>
+          <label class="field"><span data-i18n="status">Status</span>
+            <select id="lgStatus">
+              <option value="paid" data-i18n="stPaid">Paid</option>
+              <option value="wait" data-i18n="stWait">Awaiting payment</option>
+              <option value="late" data-i18n="stLate">Overdue</option>
+            </select>
+          </label>
+          <label class="field"><span data-i18n="memo">Memo</span><input type="text" id="lgNote" placeholder=""></label>
+        </div>
+        <button class="btn primary" id="lgAdd" data-i18n="add">Add entry</button>
+      </div>
+      <div class="card">
+        <h2 data-i18n="monthTitle">Received by month</h2>
+        <p class="hint" id="lgYearLabel"></p>
+        <div class="chart" id="lgChart"></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn small" id="lgExportCsv" data-i18n="exportCsv">Export CSV</button>
+          <button class="btn small" id="lgBackup" data-i18n="backup">Backup JSON</button>
+          <button class="btn small danger" id="lgClear" data-i18n="clear">Clear all</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2 data-i18n="entries">Entries</h2>
+      <div style="overflow:auto">
+        <table>
+          <thead><tr>
+            <th data-i18n="date">Date</th><th data-i18n="client">Client</th><th data-i18n="project">Project</th>
+            <th class="num" data-i18n="gross">Invoice</th><th class="num" data-i18n="net">Net</th>
+            <th class="num" data-i18n="toTax">Tax</th><th data-i18n="status">Status</th><th></th>
+          </tr></thead>
+          <tbody id="lgTable"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="lgEmpty" data-i18n="empty">No entries yet.</div>
+    </div>
+  </section>
+
+  <!-- ========== INVOICE ========== -->
+  <section class="view" id="view-invoice" role="tabpanel" aria-labelledby="tabbtn-invoice">
+    <div class="grid">
+      <div class="card no-print">
+        <h2 data-i18n="invTitle">Build an invoice</h2>
+        <p class="hint" data-i18n="invHint">Fill it in, print to PDF, send. Your details are saved for next time.</p>
+        <div class="row2">
+          <label class="field"><span data-i18n="invClient">Client / company</span><input type="text" id="invClient" placeholder=""></label>
+          <label class="field"><span data-i18n="invNo">Invoice no.</span><input type="text" id="invNo"></label>
+          <label class="field"><span data-i18n="invDate">Issue date</span><input type="date" id="invDate"></label>
+          <label class="field"><span data-i18n="invDue">Due date</span><input type="date" id="invDue"></label>
+        </div>
+        <table style="margin:6px 0 10px">
+          <thead><tr><th data-i18n="itemDesc">Description</th><th style="width:64px" data-i18n="qty">Qty</th><th style="width:110px" data-i18n="unit">Unit price</th><th style="width:110px" class="num" data-i18n="amount">Amount</th><th style="width:28px"></th></tr></thead>
+          <tbody id="invItems"></tbody>
+        </table>
+        <button class="btn small" id="invAddItem" data-i18n="addItem">+ Add line</button>
+        <div class="row2" style="margin-top:14px">
+          <label class="field"><span data-i18n="vatMode">VAT / sales tax</span>
+            <select id="invVat"><option value="0" data-i18n="vatNone">Exempt / none</option><option value="0.1" data-i18n="vatTen">Taxable 10%</option></select>
+          </label>
+          <label class="field"><span data-i18n="whApply">Withholding at source</span>
+            <select id="invWh"><option value="0" data-i18n="whNo">Not applied</option><option value="1" data-i18n="whYes">Applied (3.3%)</option></select>
+          </label>
+        </div>
+        <label class="field"><span data-i18n="invMemo">Payment note</span><textarea id="invMemo" rows="2" style="width:100%;padding:10px;border:1px solid #D5DCE7;border-radius:9px"></textarea></label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn primary" id="invPrint" data-i18n="print">Print / save PDF</button>
+          <button class="btn" id="invToLedger" data-i18n="sendLedger">Log as invoice</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="inv-doc" id="invPrev"></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot" id="foot"></p>
+</main>
+
+<dialog id="dlgSettings">
+  <div class="dlg-head"><strong data-i18n="settings">Settings</strong><button class="btn small" id="setClose" data-i18n="close">Close</button></div>
+  <div class="dlg-body">
+    <label class="field"><span data-i18n="issuerName">Your name / trading name</span><input type="text" id="setIssuerName"></label>
+    <label class="field"><span data-i18n="issuerBiz">Business registration no. (optional)</span><input type="text" id="setIssuerBiz"></label>
+    <label class="field"><span data-i18n="issuerContact">Email / phone on invoices</span><input type="text" id="setIssuerContact"></label>
+    <label class="field"><span data-i18n="issuerAccount">Bank account for payment</span><input type="text" id="setIssuerAccount"></label>
+    <label class="field"><span data-i18n="whRate">Default withholding (%)</span><input type="number" id="setWh" step="0.1" min="0" max="50"></label>
+    <div class="row2">
+      <label class="field"><span data-i18n="rTax">Tax (%)</span><input type="number" id="setTax" min="0" max="100"></label>
+      <label class="field"><span data-i18n="rOps">Costs (%)</span><input type="number" id="setOps" min="0" max="100"></label>
+      <label class="field"><span data-i18n="rRes">Buffer (%)</span><input type="number" id="setRes" min="0" max="100"></label>
+      <label class="field"><span data-i18n="rPay">Pay (%)</span><input type="number" id="setPay" min="0" max="100"></label>
+    </div>
+    <div class="note" id="setNote"></div>
+  </div>
+  <div class="dlg-foot"><button class="btn primary" id="setSave" data-i18n="save">Save</button></div>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= i18n & config ================= */
+var I18N = {"appName": "NeatKit — 프리랜서 세금통장 OS", "appSub": "단가 · 분배 · 청구 통합 툴킷", "full": "정식판", "lite": "라이트", "tabSplit": "입금 분배", "tabRate": "단가 계산", "tabLedger": "장부", "tabInvoice": "청구서", "splitTitle": "1. 들어온 돈", "splitHint": "청구한 금액을 넣으세요. 세금으로 나갈 돈과 실제로 쓸 수 있는 돈을 갈라 줍니다.", "gross": "청구액 (공급가액)", "vatMode": "부가세", "vatNone": "면세 / 없음", "vatTen": "과세 10%", "whRate": "원천징수 (%)", "ratiosTitle": "2. 분배 비율", "ratiosHint": "입금될 때마다 한 번에 나눕니다. 25 / 20 / 10 / 45에서 시작해 보세요.", "rTax": "세금 통장 (%)", "rOps": "운영비 (%)", "rRes": "비상금 (%)", "rPay": "내 급여 (%)", "ratioSum": "합계", "autoBalance": "100%로 자동 맞춤", "suggest": "수입 규모로 추천", "resultTitle": "이번 입금", "resultHint": "통장에 찍히는 금액과 각 통장으로 가는 돈.", "lands": "통장에 들어오는 금액", "vatHeld": "부가세 (내 돈 아님, 따로 보관)", "whPaid": "이미 떼인 세금 (미리 낸 것)", "toTax": "→ 세금 통장 (추가 적립)", "toOps": "→ 운영비 통장", "toRes": "→ 비상금 통장", "toPay": "→ 내 급여 통장", "addLedger": "장부에 기록", "rateTitle": "원하는 생활에서 거꾸로 계산", "rateHint": "손에 쥐어야 하는 급여를 정하면, 불러야 하는 단가가 나옵니다.", "targetPay": "목표 월 급여 (세후 실수령)", "monthlyOps": "월 운영비", "taxRate": "세금 적립률 (%)", "opsRate": "매출 대비 운영비 (%)", "billDays": "월 청구 가능일", "billHours": "하루 작업시간", "util": "가동률 (%)", "buffer": "견적 버퍼 (%)", "projHours": "견적 낼 프로젝트 예상 시간", "rateNote": "약속이 아니라, 적어 넣은 숫자로 계산한 결과입니다.", "needGross": "이번 달에 청구해야 하는 금액", "hourly": "시급", "daily": "일당", "projQuote": "프로젝트 견적 (버퍼 포함)", "projNet": "그 견적에서 남는 급여", "hoursNeeded": "필요한 월 작업시간", "rateRulesTitle": "단가를 지키는 세 가지 규칙", "rule1": "1. 하루 종일 일할 때는 일당 아래로 부르지 않습니다.", "rule2": "2. 버퍼는 '수정 횟수'로 문서에 적어 둡니다.", "rule3": "3. 단가 인상은 새 거래처부터, 입금이 늦는 곳에는 올리지 않습니다.", "kpiGross": "올해 청구액", "kpiNet": "실입금", "kpiTax": "세금 통장 적립", "kpiDue": "미수금", "kpiPay": "내 급여", "addTitle": "입금 기록하기", "addHint": "이 브라우저에만 저장됩니다. 세무사나 신고용으로는 CSV로 내보내세요.", "date": "날짜", "client": "거래처", "project": "프로젝트", "status": "입금 상태", "memo": "메모", "add": "기록 추가", "stPaid": "입금완료", "stWait": "입금대기", "stLate": "연체", "monthTitle": "월별 실입금", "entries": "기록", "net": "실입금", "exportCsv": "CSV 내보내기", "backup": "JSON 백업", "clear": "전체 삭제", "empty": "아직 기록이 없습니다.", "invTitle": "청구서 만들기", "invHint": "입력하고 인쇄(PDF 저장)해서 보내세요. 발행자 정보는 다음에도 그대로 씁니다.", "invClient": "거래처 / 회사명", "invNo": "청구서 번호", "invDate": "발행일", "invDue": "납기일", "itemDesc": "항목", "qty": "수량", "unit": "단가", "amount": "금액", "addItem": "+ 항목 추가", "whApply": "원천징수", "whNo": "적용 안 함", "whYes": "적용 (3.3%)", "invMemo": "입금 안내 문구", "print": "인쇄 / PDF 저장", "sendLedger": "청구 건으로 장부에 기록", "issuerName": "이름 / 상호", "issuerBiz": "사업자등록번호 (선택)", "issuerContact": "청구서에 넣을 연락처", "issuerAccount": "입금 계좌", "close": "닫기", "save": "저장", "foot": "NeatKit (니트킷) · 프리랜서 세금통장 OS. 기록과 계산을 돕는 참고용 도구이며 세무 신고나 세무 자문이 아닙니다. 세율과 공제는 직접 확인해 설정에 반영하세요.", "settingsNote": "세율과 분배 비율은 사람마다 다릅니다. 본인 숫자로 바꾸세요.", "ofInvoice": "청구", "vatWord": "부가세", "splitTip": "이번 입금에서 {wh}은 이미 떼였습니다. 세금 통장에는 {tax}이 쌓입니다. 5월에 낼 세금은 여기서 나갑니다.", "yearRevenue": "연 매출 환산", "hoursUnit": "시간", "rateTip": "시급 {hourly} 이상으로 불러야 목표 급여 {pay}이 남습니다.", "yourName": "설정에서 이름을 입력하세요", "invoiceWord": "INVOICE", "billedTo": "받는 곳", "supply": "공급가액", "total": "청구 총액", "whLine": "원천징수", "netLine": "실수령", "invFooter": "입금 계좌와 문의처는 위 발행자 정보를 확인해 주세요.", "suggested": "수입 규모에 맞춰 비율을 맞췄습니다.", "liteOnly": "라이트 버전에서는 장부를 쓸 수 없습니다.", "added": "기록했습니다.", "needAmount": "금액을 입력하세요.", "clearConfirm": "기록을 모두 지울까요? 되돌릴 수 없습니다.", "cleared": "삭제했습니다.", "saved": "저장했습니다.", "upsell": "<b>라이트 버전</b>입니다. 정식판에는 입금 분배기, 장부(로컬 저장·CSV 내보내기), 청구서 생성·인쇄까지 들어 있습니다.", "settings": "설정", "taxTotalLine": "이번 입금의 세금 재원 합계"};
+var CONFIG = {lang:"ko", mode:"lite", currency:"₩", decimals:0};
+var STORE_KEY = "freelance_tax_vault_v1";
+var HAS_LEDGER = CONFIG.mode !== "lite";
+
+function t(k){ return (I18N[k] !== undefined) ? I18N[k] : k; }
+function $(id){ return document.getElementById(id); }
+
+/* ================= money & numbers ================= */
+function fmt(n){
+  if (n === null || n === undefined || isNaN(n)) return "-";
+  var neg = n < 0;
+  var v = Math.abs(Math.round(n));
+  var s = v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  if (CONFIG.decimals > 0) s = s + "." + "0".repeat(CONFIG.decimals);
+  return (neg ? "-" : "") + CONFIG.currency + s;
+}
+function num(id, dflt){
+  var el = $(id); if (!el) return dflt || 0;
+  var v = parseFloat(String(el.value).replace(/,/g, ""));
+  return isNaN(v) ? (dflt || 0) : v;
+}
+function pct(n){ return (Math.round(n * 10) / 10) + "%"; }
+
+/* ================= core calculation ================= */
+function splitPayment(gross, vatRate, whRate, ratios){
+  var vat = gross * vatRate;
+  var wh  = gross * (whRate / 100);
+  var net = gross + vat - wh;
+  var taxTarget = gross * ratios.tax / 100;
+  var tax = Math.max(0, taxTarget - wh);
+  var ops = gross * ratios.ops / 100;
+  var res = gross * ratios.res / 100;
+  var pay = (gross - wh) - tax - ops - res;
+  return {gross:gross, vat:vat, wh:wh, net:net, tax:tax, taxTotal:wh + tax, ops:ops, res:res, pay:pay};
+}
+
+function ratePlan(o){
+  var hours = Math.max(1, o.days * o.hours * (o.util / 100));
+  var payRatio = Math.max(0.01, o.payRatio / 100);
+  var opsRatio = Math.max(0.01, o.opsRatio / 100);
+  var needForPay = o.targetPay / payRatio;
+  var needForOps = o.ops / opsRatio;
+  var gross = Math.max(needForPay, needForOps);
+  var hourly = gross / hours;
+  var daily = hourly * o.hours;
+  var project = hourly * o.projHours * (1 + o.buffer / 100);
+  var projectNet = project * payRatio;
+  return {gross:gross, hours:hours, hourly:hourly, daily:daily, project:project, projectNet:projectNet, year:gross*12};
+}
+
+/* ================= state ================= */
+var state = {
+  settings: {issuerName:"", issuerBiz:"", issuerContact:"", issuerAccount:"", wh:3.3, ratios:{tax:25, ops:20, res:10, pay:45}},
+  entries: [],
+  invoice: {client:"", no:"", date:"", due:"", vat:0, wh:0, memo:"", items:[{desc:"", qty:1, price:0}]}
+};
+function loadState(){
+  if (!HAS_LEDGER) return;
+  try{
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    var s = JSON.parse(raw);
+    if (s && typeof s === "object"){
+      if (s.settings) state.settings = Object.assign(state.settings, s.settings);
+      if (Array.isArray(s.entries)) state.entries = s.entries;
+      if (s.invoice) state.invoice = Object.assign(state.invoice, s.invoice);
+    }
+  }catch(e){ console.warn("load failed", e); }
+}
+function saveState(){
+  if (!HAS_LEDGER) return;
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){ console.warn("save failed", e); }
+}
+
+/* ================= i18n apply ================= */
+function applyText(){
+  document.documentElement.lang = CONFIG.lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k = el.getAttribute("data-i18n");
+    if (I18N[k] !== undefined) el.textContent = I18N[k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+    var k = el.getAttribute("data-i18n-ph");
+    if (I18N[k] !== undefined) el.setAttribute("placeholder", I18N[k]);
+  });
+  $("brandName").textContent = t("appName");
+  $("brandSub").textContent = t("appSub");
+  $("modeBadge").textContent = CONFIG.mode === "lite" ? t("lite") : t("full");
+  $("foot").textContent = t("foot");
+  $("setNote").textContent = t("settingsNote");
+  document.title = t("appName") + " — " + t("appSub");
+}
+
+/* ================= tabs ================= */
+function showTab(name){
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false");
+  });
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+  var view = $("view-" + name); if (view) view.classList.add("active");
+  if (name === "ledger") renderLedger();
+  if (name === "invoice") renderInvoice();
+}
+
+/* ================= split view ================= */
+function ratios(){ return {tax:num("spTax",25), ops:num("spOps",20), res:num("spRes",10), pay:num("spPay",45)}; }
+
+function renderSplit(){
+  var gross = num("spGross", 0);
+  var vatRate = parseFloat($("spVat").value) || 0;
+  var whRate = num("spWh", 0);
+  var r = ratios();
+  var sum = r.tax + r.ops + r.res + r.pay;
+  $("spRatioSum").textContent = pct(sum);
+  $("spRatioSum").style.color = Math.abs(sum - 100) < 0.01 ? "inherit" : "#B42318";
+  var out = splitPayment(gross, vatRate, whRate, r);
+  $("spOutNet").textContent = fmt(out.net);
+  $("spOutSub").textContent = t("ofInvoice") + " " + fmt(gross) + (out.vat ? " + " + t("vatWord") + " " + fmt(out.vat) : "");
+  $("spOutVat").textContent = fmt(out.vat);
+  $("spOutWh").textContent = "-" + fmt(out.wh);
+  $("spOutTax").textContent = fmt(out.tax);
+  $("spOutOps").textContent = fmt(out.ops);
+  $("spOutRes").textContent = fmt(out.res);
+  $("spOutPay").textContent = fmt(out.pay);
+  $("spOutTaxTotal").textContent = fmt(out.taxTotal);
+  var total = Math.max(1, out.tax + out.ops + out.res + out.pay);
+  $("spBarTax").style.width = (out.tax / total * 100) + "%";
+  $("spBarOps").style.width = (out.ops / total * 100) + "%";
+  $("spBarRes").style.width = (out.res / total * 100) + "%";
+  $("spBarPay").style.width = (out.pay / total * 100) + "%";
+  $("spHint").textContent = t("splitTip").replace("{wh}", fmt(out.wh)).replace("{tax}", fmt(out.taxTotal));
+}
+
+function autoBalance(changedId){
+  var r = ratios();
+  var keys = ["tax","ops","res","pay"];
+  var map = {tax:"spTax", ops:"spOps", res:"spRes", pay:"spPay"};
+  var changed = keys.find(function(k){ return map[k] === changedId; }) || "pay";
+  var others = keys.filter(function(k){ return k !== changed; });
+  var current = others.reduce(function(a,k){ return a + r[k]; }, 0);
+  var target = Math.max(0, 100 - r[changed]);
+  if (current <= 0){ others.forEach(function(k){ r[k] = Math.round(target / others.length); }); }
+  else { others.forEach(function(k){ r[k] = Math.round(r[k] / current * target); }); }
+  var diff = 100 - keys.reduce(function(a,k){ return a + r[k]; }, 0);
+  r[others[0]] += diff;
+  keys.forEach(function(k){ $(map[k]).value = r[k]; });
+  renderSplit();
+}
+
+/* ================= rate view ================= */
+function renderRate(){
+  var o = {
+    targetPay: num("rtTarget", 0),
+    ops: num("rtOps", 0),
+    payRatio: 100 - num("rtTax",0) - num("rtOpsRate",0),
+    opsRatio: num("rtOpsRate", 15),
+    days: num("rtDays", 16),
+    hours: num("rtHours", 5),
+    util: num("rtUtil", 75),
+    buffer: num("rtBuffer", 20),
+    projHours: num("rtProjHours", 0)
+  };
+  if (o.payRatio <= 0) o.payRatio = 1;
+  var p = ratePlan(o);
+  $("rtOutGross").textContent = fmt(p.gross);
+  $("rtOutYear").textContent = t("yearRevenue") + " " + fmt(p.year);
+  $("rtOutHourly").textContent = fmt(p.hourly);
+  $("rtOutDaily").textContent = fmt(p.daily);
+  $("rtOutProject").textContent = fmt(p.project);
+  $("rtOutProjectNet").textContent = fmt(p.projectNet);
+  $("rtOutHours").textContent = Math.round(p.hours) + t("hoursUnit");
+  var perHour = p.hourly > 0 ? fmt(p.hourly) : "-";
+  $("rtHint").textContent = t("rateTip").replace("{hourly}", perHour).replace("{pay}", fmt(o.targetPay));
+}
+
+/* ================= ledger ================= */
+function entryCalc(e){
+  var vatRate = e.vat || 0;
+  var whRate = (e.wh !== undefined) ? e.wh : state.settings.wh;
+  return splitPayment(e.gross, vatRate, whRate, state.settings.ratios);
+}
+function yearOf(d){ return (d || "").slice(0,4); }
+function thisYear(){ return String(new Date().getFullYear()); }
+function today(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+
+function renderLedger(){
+  if (!HAS_LEDGER) return;
+  var year = thisYear();
+  var rows = state.entries.filter(function(e){ return yearOf(e.date) === year; });
+  var tot = {gross:0, net:0, tax:0, due:0, pay:0, wh:0, vat:0};
+  state.entries.forEach(function(e){
+    if (yearOf(e.date) !== year) return;
+    var c = entryCalc(e);
+    tot.gross += c.gross; tot.net += c.net; tot.wh += c.wh; tot.vat += c.vat;
+    tot.tax += c.tax + c.wh; tot.pay += c.pay;
+    if (e.status !== "paid") tot.due += c.net;
+  });
+  $("lgKpiGross").textContent = fmt(tot.gross);
+  $("lgKpiNet").textContent = fmt(tot.net);
+  $("lgKpiTax").textContent = fmt(tot.tax);
+  $("lgKpiDue").textContent = fmt(tot.due);
+  $("lgKpiPay").textContent = fmt(tot.pay);
+  $("lgYearLabel").textContent = year;
+
+  var months = [0,0,0,0,0,0,0,0,0,0,0,0];
+  state.entries.forEach(function(e){
+    if (yearOf(e.date) !== year) return;
+    var m = parseInt((e.date || "").slice(5,7), 10);
+    if (m >= 1 && m <= 12) months[m-1] += entryCalc(e).net;
+  });
+  var max = Math.max.apply(null, months.concat([1]));
+  var html = "";
+  for (var i = 0; i < 12; i++){
+    var h = Math.max(2, Math.round(months[i] / max * 100));
+    html += '<div class="col"><div class="bar2' + (months[i] === max && max > 1 ? " hi" : "") + '" style="height:' + h + '%" title="' + fmt(months[i]) + '"></div><div class="m">' + (i+1) + '</div></div>';
+  }
+  $("lgChart").innerHTML = html;
+
+  var tbody = $("lgTable"); tbody.innerHTML = "";
+  var list = state.entries.slice().sort(function(a,b){ return (b.date || "").localeCompare(a.date || ""); });
+  list.forEach(function(e, idx){
+    var c = entryCalc(e);
+    var tr = document.createElement("tr");
+    var pill = e.status === "paid" ? "paid" : (e.status === "late" ? "late" : "wait");
+    var label = e.status === "paid" ? t("stPaid") : (e.status === "late" ? t("stLate") : t("stWait"));
+    tr.innerHTML = '<td>' + (e.date || "-") + '</td><td>' + esc(e.client || "-") + '</td><td>' + esc(e.project || "-") + '</td>' +
+      '<td class="num">' + fmt(c.gross) + '</td><td class="num">' + fmt(c.net) + '</td><td class="num">' + fmt(c.tax + c.wh) + '</td>' +
+      '<td><span class="pill ' + pill + '">' + label + '</span></td>' +
+      '<td><button class="btn small" data-del="' + e.id + '">×</button></td>';
+    tbody.appendChild(tr);
+  });
+  $("lgEmpty").style.display = list.length ? "none" : "block";
+  tbody.querySelectorAll("[data-del]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var id = b.getAttribute("data-del");
+      state.entries = state.entries.filter(function(x){ return x.id !== id; });
+      saveState(); renderLedger();
+    });
+  });
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+
+function addEntry(e){
+  e.id = "e" + Date.now() + Math.floor(Math.random()*999);
+  state.entries.push(e);
+  saveState(); renderLedger();
+}
+
+/* ================= invoice ================= */
+function renderInvoice(){
+  var inv = state.invoice;
+  var items = inv.items && inv.items.length ? inv.items : [{desc:"", qty:1, price:0}];
+  var tbody = $("invItems"); if (!tbody) return;
+  tbody.innerHTML = "";
+  items.forEach(function(it, i){
+    var tr = document.createElement("tr");
+    tr.className = "itemrow";
+    tr.innerHTML = '<td><input type="text" data-i="' + i + '" data-f="desc" value="' + esc(it.desc || "") + '"></td>' +
+      '<td><input type="number" data-i="' + i + '" data-f="qty" min="0" step="1" value="' + (it.qty || 1) + '"></td>' +
+      '<td><input type="number" data-i="' + i + '" data-f="price" min="0" step="1000" value="' + (it.price || 0) + '"></td>' +
+      '<td class="num" id="amt-' + i + '">' + fmt((it.qty||0) * (it.price||0)) + '</td>' +
+      '<td><button class="btn small" data-rm="' + i + '">×</button></td>';
+    tbody.appendChild(tr);
+  });
+  tbody.querySelectorAll("input").forEach(function(inp){
+    inp.addEventListener("input", function(){
+      var i = parseInt(inp.getAttribute("data-i"), 10);
+      var f = inp.getAttribute("data-f");
+      var v = f === "desc" ? inp.value : (parseFloat(inp.value) || 0);
+      state.invoice.items[i][f] = v;
+      $("amt-" + i).textContent = fmt((state.invoice.items[i].qty||0) * (state.invoice.items[i].price||0));
+      drawInvoicePreview(); saveState();
+    });
+  });
+  tbody.querySelectorAll("[data-rm]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var i = parseInt(b.getAttribute("data-rm"), 10);
+      state.invoice.items.splice(i, 1);
+      if (!state.invoice.items.length) state.invoice.items.push({desc:"", qty:1, price:0});
+      renderInvoice(); saveState();
+    });
+  });
+  drawInvoicePreview();
+}
+
+function invoiceTotals(){
+  var inv = state.invoice;
+  var supply = (inv.items || []).reduce(function(a,it){ return a + (it.qty||0)*(it.price||0); }, 0);
+  var vat = supply * (inv.vat || 0);
+  var gross = supply + vat;
+  var wh = (inv.wh ? supply * (state.settings.wh/100) : 0);
+  return {supply:supply, vat:vat, gross:gross, wh:wh, net:gross - wh};
+}
+
+function drawInvoicePreview(){
+  var inv = state.invoice, s = state.settings;
+  var x = invoiceTotals();
+  var rows = (inv.items || []).map(function(it){
+    var amt = (it.qty||0)*(it.price||0);
+    return '<tr><td>' + esc(it.desc || "-") + '</td><td class="num">' + (it.qty||0) + '</td><td class="num">' + fmt(it.price||0) + '</td><td class="num">' + fmt(amt) + '</td></tr>';
+  }).join("");
+  var who = '<strong>' + esc(s.issuerName || t("yourName")) + '</strong>' +
+    (s.issuerBiz ? esc(s.issuerBiz) + '<br>' : '') +
+    (s.issuerContact ? esc(s.issuerContact) + '<br>' : '') +
+    (s.issuerAccount ? esc(s.issuerAccount) : '');
+  var html = '<div class="inv-head"><div><h3>' + t("invoiceWord") + '</h3><div class="who" style="margin-top:10px">' + who + '</div></div>' +
+    '<div class="inv-meta">' + t("invNo") + ' <b>' + esc(inv.no || "-") + '</b><br>' + t("invDate") + ' <b>' + (inv.date || "-") + '</b><br>' + t("invDue") + ' <b>' + (inv.due || "-") + '</b></div></div>' +
+    '<div style="margin-bottom:10px"><span style="font-size:11.5px;color:#6B7A90">' + t("billedTo") + '</span><br><b style="font-size:14px">' + esc(inv.client || "-") + '</b></div>' +
+    '<table><thead><tr><th>' + t("itemDesc") + '</th><th class="num">' + t("qty") + '</th><th class="num">' + t("unit") + '</th><th class="num">' + t("amount") + '</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+    '<div class="inv-tot">' +
+      '<div class="r"><span>' + t("supply") + '</span><span>' + fmt(x.supply) + '</span></div>' +
+      (x.vat ? '<div class="r"><span>' + t("vatWord") + ' ' + Math.round((inv.vat||0)*100) + '%</span><span>' + fmt(x.vat) + '</span></div>' : '') +
+      '<div class="r total"><span>' + t("total") + '</span><span>' + fmt(x.gross) + '</span></div>' +
+      (x.wh ? '<div class="r"><span>' + t("whLine") + '</span><span>-' + fmt(x.wh) + '</span></div><div class="r"><span>' + t("netLine") + '</span><span><b>' + fmt(x.net) + '</b></span></div>' : '') +
+    '</div>' +
+    '<div class="inv-foot">' + (inv.memo ? esc(inv.memo) + '\n' : '') + t("invFooter") + '</div>';
+  var el = $("invPrev"); if (el) el.innerHTML = html;
+}
+
+/* ================= wiring ================= */
+function toast(msg){
+  var el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(el._t); el._t = setTimeout(function(){ el.classList.remove("show"); }, 1900);
+}
+
+function wire(){
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); });
+  });
+
+  // split
+  ["spGross","spVat","spWh","spTax","spOps","spRes","spPay"].forEach(function(id){
+    $(id).addEventListener("input", function(){ renderSplit(); });
+    $(id).addEventListener("change", function(){ renderSplit(); });
+  });
+  $("spAuto").addEventListener("click", function(){ autoBalance("spPay"); });
+  $("spSug").addEventListener("click", function(){
+    var annual = num("spGross", 0) * 12;
+    var sug = annual < 20000000 ? {tax:15, ops:20, res:10, pay:55}
+            : annual < 50000000 ? {tax:22, ops:20, res:10, pay:48}
+            : annual < 100000000 ? {tax:27, ops:18, res:10, pay:45}
+            : {tax:33, ops:15, res:10, pay:42};
+    $("spTax").value = sug.tax; $("spOps").value = sug.ops; $("spRes").value = sug.res; $("spPay").value = sug.pay;
+    renderSplit();
+    toast(t("suggested"));
+  });
+  $("spAddLedger").addEventListener("click", function(){
+    if (!HAS_LEDGER){ toast(t("liteOnly")); return; }
+    var e = {
+      date: today(),
+      client: "",
+      project: "",
+      gross: num("spGross", 0),
+      vat: parseFloat($("spVat").value) || 0,
+      wh: num("spWh", 0),
+      status: "wait",
+      note: ""
+    };
+    addEntry(e);
+    toast(t("added"));
+  });
+
+  // rate
+  ["rtTarget","rtOps","rtTax","rtOpsRate","rtDays","rtHours","rtUtil","rtBuffer","rtProjHours"].forEach(function(id){
+    $(id).addEventListener("input", renderRate);
+    $(id).addEventListener("change", renderRate);
+  });
+
+  if (HAS_LEDGER){
+    // ledger
+    $("lgDate").value = today();
+    $("lgAdd").addEventListener("click", function(){
+      var gross = num("lgGross", 0);
+      if (gross <= 0){ toast(t("needAmount")); return; }
+      addEntry({
+        date: $("lgDate").value || today(),
+        client: $("lgClient").value, project: $("lgProject").value,
+        gross: gross, vat: 0, wh: state.settings.wh,
+        status: $("lgStatus").value, note: $("lgNote").value
+      });
+      $("lgGross").value = 0; $("lgProject").value = ""; $("lgNote").value = "";
+      toast(t("added"));
+    });
+    $("lgExportCsv").addEventListener("click", exportCsv);
+    $("lgBackup").addEventListener("click", function(){
+      download("tax-vault-backup-" + today() + ".json", JSON.stringify(state, null, 2), "application/json");
+    });
+    $("lgClear").addEventListener("click", function(){
+      if (confirm(t("clearConfirm"))){
+        state.entries = []; saveState(); renderLedger(); toast(t("cleared"));
+      }
+    });
+
+    // invoice
+    $("invAddItem").addEventListener("click", function(){
+      state.invoice.items.push({desc:"", qty:1, price:0}); renderInvoice(); saveState();
+    });
+    ["invClient","invNo","invDate","invDue","invMemo"].forEach(function(id){
+      $(id).addEventListener("input", function(){
+        var f = id.replace("inv","").toLowerCase();
+        state.invoice[f] = $(id).value; drawInvoicePreview(); saveState();
+      });
+    });
+    $("invVat").addEventListener("change", function(){ state.invoice.vat = parseFloat($("invVat").value)||0; drawInvoicePreview(); saveState(); });
+    $("invWh").addEventListener("change", function(){ state.invoice.wh = parseInt($("invWh").value,10)||0; drawInvoicePreview(); saveState(); });
+    $("invPrint").addEventListener("click", function(){ window.print(); });
+    $("invToLedger").addEventListener("click", function(){
+      var x = invoiceTotals();
+      if (x.supply <= 0){ toast(t("needAmount")); return; }
+      addEntry({
+        date: state.invoice.date || today(),
+        client: state.invoice.client, project: (state.invoice.items[0] || {}).desc || "",
+        gross: x.supply, vat: state.invoice.vat || 0,
+        wh: state.invoice.wh ? state.settings.wh : 0,
+        status: "wait", note: state.invoice.no || ""
+      });
+      toast(t("added"));
+    });
+
+    // settings
+    $("btnSettings").addEventListener("click", openSettings);
+    $("setClose").addEventListener("click", function(){ $("dlgSettings").close(); });
+    $("setSave").addEventListener("click", function(){
+      var s = state.settings;
+      s.issuerName = $("setIssuerName").value;
+      s.issuerBiz = $("setIssuerBiz").value;
+      s.issuerContact = $("setIssuerContact").value;
+      s.issuerAccount = $("setIssuerAccount").value;
+      s.wh = num("setWh", 3.3);
+      s.ratios = {tax:num("setTax",25), ops:num("setOps",20), res:num("setRes",10), pay:num("setPay",45)};
+      saveState();
+      $("spTax").value = s.ratios.tax; $("spOps").value = s.ratios.ops;
+      $("spRes").value = s.ratios.res; $("spPay").value = s.ratios.pay; $("spWh").value = s.wh;
+      $("dlgSettings").close(); renderSplit(); drawInvoicePreview(); toast(t("saved"));
+    });
+  } else {
+    $("btnSettings").style.display = "none";
+  }
+}
+
+function openSettings(){
+  var s = state.settings;
+  $("setIssuerName").value = s.issuerName || "";
+  $("setIssuerBiz").value = s.issuerBiz || "";
+  $("setIssuerContact").value = s.issuerContact || "";
+  $("setIssuerAccount").value = s.issuerAccount || "";
+  $("setWh").value = s.wh;
+  $("setTax").value = s.ratios.tax; $("setOps").value = s.ratios.ops;
+  $("setRes").value = s.ratios.res; $("setPay").value = s.ratios.pay;
+  $("dlgSettings").showModal();
+}
+
+function exportCsv(){
+  var head = ["date","client","project","gross","vat","withheld","net","tax","ops","reserve","pay","status","note"];
+  var lines = [head.join(",")];
+  state.entries.forEach(function(e){
+    var c = entryCalc(e);
+    var row = [e.date, e.client, e.project, Math.round(c.gross), Math.round(c.vat), Math.round(c.wh), Math.round(c.net), Math.round(c.tax), Math.round(c.ops), Math.round(c.res), Math.round(c.pay), e.status, (e.note||"").replace(/,/g," ")];
+    lines.push(row.map(function(v){ return '"' + String(v === undefined ? "" : v) + '"'; }).join(","));
+  });
+  download("tax-vault-" + thisYear() + ".csv", "\ufeff" + lines.join("\n"), "text/csv");
+}
+function download(name, text, mime){
+  var blob = new Blob([text], {type: mime + ";charset=utf-8"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+
+/* ================= init ================= */
+(function init(){
+  applyText();
+  loadState();
+  if (CONFIG.mode === "lite"){
+    ["split","ledger","invoice"].forEach(function(n){ var b = $("tabbtn-" + n); if (b) b.style.display = "none"; });
+    showTab("rate");
+    var up = $("liteUpsell"); up.style.display = "block"; up.innerHTML = t("upsell");
+  } else {
+    if (state.settings.issuerName) {} // keep saved
+    $("spWh").value = state.settings.wh;
+    $("spTax").value = state.settings.ratios.tax; $("spOps").value = state.settings.ratios.ops;
+    $("spRes").value = state.settings.ratios.res; $("spPay").value = state.settings.ratios.pay;
+    if ($("invNo") && !state.invoice.no){
+      var d = new Date();
+      state.invoice.no = "INV-" + d.getFullYear() + String(d.getMonth()+1).padStart(2,"0") + "-001";
+    }
+    if ($("invNo")) $("invNo").value = state.invoice.no || "";
+    if ($("invDate") && !state.invoice.date) state.invoice.date = today();
+    if ($("invDate")) $("invDate").value = state.invoice.date || "";
+    if ($("invDue")) $("invDue").value = state.invoice.due || "";
+    $("invVat").value = String(state.invoice.vat || 0);
+    $("invWh").value = String(state.invoice.wh || 0);
+    $("invClient").value = state.invoice.client || "";
+    $("invMemo").value = state.invoice.memo || "";
+  }
+  wire();
+  renderSplit();
+  renderRate();
+  if (HAS_LEDGER){ renderLedger(); renderInvoice(); }
+  // expose for tests
+  window.__FV = {splitPayment:splitPayment, ratePlan:ratePlan, fmt:fmt, state:state, renderSplit:renderSplit, renderRate:renderRate, renderLedger:renderLedger, renderInvoice:renderInvoice};
+})();
+</script>
+</body>
+</html>

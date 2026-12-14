@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ko" data-font="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10305a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="큰 글씨 안심 키트">
+<meta name="format-detection" content="telephone=yes">
+<title>큰 글씨 안심 키트 | 오늘 약과 비상연락처</title>
+<style>
+  :root{
+    --navy:#10305a;
+    --navy-deep:#0a2140;
+    --ink:#111111;
+    --ink-soft:#3d4653;
+    --line:#c7d0dd;
+    --paper:#ffffff;
+    --soft:#f2f5fa;
+    --soft-2:#e8eef7;
+    --red:#b3261e;
+    --red-soft:#fdeceb;
+    --green:#0c6b45;
+    --green-soft:#e6f4ec;
+    --amber:#8a5a00;
+    --amber-soft:#fff4dc;
+    --radius:18px;
+  }
+  html[data-font="0"]{ --fs:22px; --fs-sm:19px; --fs-lg:27px; --fs-xl:34px; --btn:64px; }
+  html[data-font="1"]{ --fs:27px; --fs-sm:23px; --fs-lg:32px; --fs-xl:40px; --btn:72px; }
+  html[data-font="2"]{ --fs:33px; --fs-sm:28px; --fs-lg:38px; --fs-xl:47px; --btn:82px; }
+
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--soft);
+    color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕","Nanum Gothic",sans-serif;
+    font-size:var(--fs);
+    line-height:1.55;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    padding-bottom:calc(var(--btn) + 34px);
+  }
+  h1,h2,h3{ margin:0; font-weight:800; letter-spacing:-0.02em; }
+  p{ margin:0; }
+  button{ font-family:inherit; }
+
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    background:var(--navy);
+    color:#fff;
+    padding:14px 16px 12px;
+    box-shadow:0 3px 12px rgba(10,33,64,.25);
+  }
+  .brandline{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-size:var(--fs-sm); font-weight:700; color:#cfdcf0;
+  }
+  .brandline b{ color:#fff; font-size:var(--fs-sm); }
+  .todaydate{
+    margin-top:4px;
+    font-size:var(--fs-lg);
+    font-weight:800;
+    color:#fff;
+    line-height:1.3;
+  }
+  .fontrow{
+    margin-top:12px;
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+  }
+  .fontrow .label{ font-size:var(--fs-sm); color:#cfdcf0; font-weight:700; margin-right:2px; }
+  .fontbtn{
+    flex:1 1 0; min-width:96px;
+    min-height:52px;
+    padding:8px 10px;
+    border-radius:14px;
+    border:2px solid #7f9cc4;
+    background:transparent;
+    color:#fff;
+    font-size:var(--fs-sm);
+    font-weight:800;
+    cursor:pointer;
+  }
+  .fontbtn[aria-pressed="true"]{
+    background:#ffd76e; border-color:#ffd76e; color:var(--navy-deep);
+  }
+
+  main{ padding:16px 14px 28px; max-width:720px; margin:0 auto; }
+  .page{ display:none; }
+  .page.active{ display:block; }
+
+  .pagehead{ margin:6px 0 14px; }
+  .pagehead h1{ font-size:var(--fs-xl); line-height:1.25; }
+  .pagehead .sub{ margin-top:6px; font-size:var(--fs-sm); color:var(--ink-soft); }
+
+  .progress{
+    background:var(--navy);
+    color:#fff;
+    border-radius:var(--radius);
+    padding:16px 18px;
+    font-size:var(--fs);
+    font-weight:700;
+    line-height:1.5;
+  }
+  .progress b{ color:#ffd76e; }
+
+  .card{
+    background:var(--paper);
+    border:2px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px;
+    margin-top:14px;
+    box-shadow:0 2px 6px rgba(16,48,90,.06);
+  }
+  .medhead{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  .slot{ font-size:var(--fs-lg); font-weight:800; color:var(--navy); }
+  .mtime{ font-size:var(--fs-sm); color:var(--ink-soft); font-weight:700; }
+  .slotcount{ margin-top:6px; font-size:var(--fs-sm); font-weight:800; color:var(--ink-soft); }
+  .meditems{ margin-top:2px; }
+  .meditem{ margin-top:16px; padding-top:16px; border-top:2px dashed var(--line); }
+  .meditems .meditem:first-child{ margin-top:8px; padding-top:0; border-top:0; }
+  .meditemhead{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .medno{ font-size:var(--fs-sm); font-weight:800; color:var(--ink-soft); }
+  .meditem.done .medno{ color:var(--green); }
+  .medempty{ margin-top:10px; font-size:var(--fs-sm); font-weight:700; color:var(--ink-soft); line-height:1.55; }
+  .addmedbtn{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    width:100%;
+    min-height:var(--btn);
+    margin-top:18px;
+    border-radius:16px;
+    border:3px dashed var(--navy);
+    background:#f6f9fe;
+    color:var(--navy);
+    font-size:var(--fs);
+    font-weight:800;
+    cursor:pointer;
+  }
+  .addmedbtn:active{ transform:translateY(1px); }
+  .fieldlabel{
+    display:block;
+    margin:12px 0 6px;
+    font-size:var(--fs-sm);
+    font-weight:800;
+    color:var(--ink-soft);
+  }
+  input[type="text"], input[type="tel"]{
+    display:block; width:100%;
+    min-height:var(--btn);
+    padding:10px 14px;
+    border:2px solid var(--line);
+    border-radius:14px;
+    background:#fff;
+    color:var(--ink);
+    font-family:inherit;
+    font-size:var(--fs);
+    font-weight:600;
+  }
+  input::placeholder{ color:#8b95a5; }
+  input:focus{ outline:4px solid #ffd76e; outline-offset:2px; border-color:var(--navy); }
+
+  .medbtn{
+    display:flex; align-items:center; justify-content:center; gap:12px;
+    width:100%;
+    min-height:calc(var(--btn) + 8px);
+    margin-top:14px;
+    border-radius:16px;
+    border:3px solid var(--green);
+    background:#fff;
+    color:var(--green);
+    font-size:var(--fs-lg);
+    font-weight:800;
+    cursor:pointer;
+  }
+  .medbtn .tickbox{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:1.6em; height:1.6em;
+    border:3px solid var(--green);
+    border-radius:50%;
+    font-size:.85em;
+    line-height:1;
+  }
+  .medcard.done{ background:var(--green-soft); border-color:var(--green); }
+  .meditem.done .medbtn{ background:var(--green); border-color:var(--green); color:#fff; }
+  .meditem.done .medbtn .tickbox{ border-color:#fff; background:#fff; color:var(--green); }
+  .medcard.done .slot{ color:var(--green); }
+  .hint{ margin-top:10px; font-size:var(--fs-sm); color:var(--green); font-weight:700; }
+
+  .bigbtn{
+    display:block; width:100%;
+    min-height:var(--btn);
+    margin-top:16px;
+    border-radius:16px;
+    border:3px solid var(--navy);
+    background:var(--navy);
+    color:#fff;
+    font-size:var(--fs);
+    font-weight:800;
+    cursor:pointer;
+  }
+  .bigbtn.ghost{ background:#fff; color:var(--navy); }
+  .bigbtn:active{ transform:translateY(1px); }
+
+  .kinds{ display:flex; gap:10px; margin-top:4px; }
+  .kindbtn{
+    flex:1 1 0;
+    min-height:56px;
+    border-radius:14px;
+    border:2px solid var(--line);
+    background:#fff;
+    color:var(--ink-soft);
+    font-size:var(--fs-sm);
+    font-weight:800;
+    cursor:pointer;
+  }
+  .kindbtn[aria-pressed="true"]{ background:var(--navy); border-color:var(--navy); color:#fff; }
+
+  .callbtn{
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    width:100%;
+    min-height:calc(var(--btn) + 4px);
+    margin-top:12px;
+    border-radius:16px;
+    background:var(--green);
+    color:#fff;
+    text-decoration:none;
+    font-size:var(--fs-lg);
+    font-weight:800;
+  }
+  .callbtn.off{ background:var(--soft-2); color:var(--ink-soft); }
+  .callnum{ font-size:var(--fs-sm); font-weight:700; color:var(--ink-soft); margin-top:6px; }
+
+  .delbtn{
+    min-height:64px;
+    padding:8px 18px;
+    border-radius:12px;
+    border:2px solid var(--line);
+    background:#fff;
+    color:var(--red);
+    font-size:var(--fs-sm);
+    font-weight:800;
+    cursor:pointer;
+  }
+  .delbtn.armed{ background:var(--red); border-color:var(--red); color:#fff; }
+
+  .emerg{ background:var(--red-soft); border:3px solid var(--red); border-radius:var(--radius); padding:14px; margin-top:14px; }
+  .emerg h2{ font-size:var(--fs); color:var(--red); font-weight:800; }
+  .emerggrid{ display:grid; grid-template-columns:1fr; gap:10px; margin-top:10px; }
+  .emergbtn{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    min-height:calc(var(--btn) + 6px);
+    padding:10px 18px;
+    border-radius:16px;
+    background:var(--red);
+    color:#fff;
+    text-decoration:none;
+    font-weight:800;
+  }
+  .emergbtn .num{ font-size:var(--fs-lg); }
+  .emergbtn .what{ font-size:var(--fs-sm); opacity:.95; text-align:right; }
+
+  .rowof{ display:flex; gap:10px; align-items:center; }
+  .rowof .grow{ flex:1 1 auto; }
+
+  .note{
+    margin-top:16px;
+    padding:14px 16px;
+    border-radius:14px;
+    background:var(--amber-soft);
+    border:2px solid #e3c885;
+    color:var(--amber);
+    font-size:var(--fs-sm);
+    font-weight:700;
+    line-height:1.55;
+  }
+  .footnote{
+    margin-top:18px;
+    font-size:var(--fs-sm);
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  details{
+    margin-top:16px;
+    background:#fff;
+    border:2px solid var(--line);
+    border-radius:14px;
+    padding:12px 16px;
+  }
+  summary{
+    font-size:var(--fs-sm);
+    font-weight:800;
+    color:var(--navy);
+    cursor:pointer;
+    min-height:44px;
+    display:flex;
+    align-items:center;
+  }
+  details p{ margin-top:8px; font-size:var(--fs-sm); color:var(--ink-soft); line-height:1.6; }
+
+  .nav{
+    position:fixed; left:0; right:0; bottom:0; z-index:30;
+    display:flex;
+    background:#fff;
+    border-top:3px solid var(--line);
+    box-shadow:0 -4px 14px rgba(16,48,90,.12);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .navbtn{
+    flex:1 1 0;
+    min-height:calc(var(--btn) + 6px);
+    padding:8px 4px;
+    border:0;
+    background:transparent;
+    color:var(--ink-soft);
+    font-size:var(--fs-sm);
+    font-weight:800;
+    cursor:pointer;
+    line-height:1.2;
+  }
+  .navbtn .ico{ display:block; font-size:1.25em; margin-bottom:2px; }
+  .navbtn[aria-current="page"]{ color:var(--navy); background:var(--soft-2); }
+
+  .toast{
+    position:fixed; left:12px; right:12px; bottom:calc(var(--btn) + 30px);
+    z-index:40;
+    background:var(--navy-deep);
+    color:#fff;
+    border-radius:14px;
+    padding:14px 18px;
+    font-size:var(--fs-sm);
+    font-weight:700;
+    text-align:center;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s;
+  }
+  .toast.show{ opacity:1; }
+  .sr{
+    position:absolute; width:1px; height:1px; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap;
+  }
+  @media (min-width:640px){
+    .emerggrid{ grid-template-columns:1fr 1fr 1fr; }
+    .emergbtn{ flex-direction:column; align-items:flex-start; gap:2px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brandline"><b>큰 글씨 안심 키트</b><span>NeatKit Care</span></div>
+  <div class="todaydate" id="todayDate">오늘</div>
+  <div class="fontrow" role="group" aria-label="글씨 크기 고르기">
+    <span class="label">글씨 크기</span>
+    <button class="fontbtn" type="button" data-act="font" data-level="0" aria-pressed="true" id="btnFont0">기본</button>
+    <button class="fontbtn" type="button" data-act="font" data-level="1" aria-pressed="false" id="btnFont1">글씨 크게</button>
+    <button class="fontbtn" type="button" data-act="font" data-level="2" aria-pressed="false" id="btnFont2">아주 크게</button>
+  </div>
+</header>
+
+<main>
+  <section class="page active" id="pageMeds" aria-labelledby="titleMeds">
+    <div class="pagehead">
+      <h1 id="titleMeds">오늘 드실 약</h1>
+      <p class="sub">약을 드신 뒤에 초록색 단추를 눌러 주세요. 약이 여러 가지면 ‘+ 약 추가’를 눌러 한 가지씩 더 적으실 수 있어요.</p>
+    </div>
+    <p class="progress" id="medProgress" aria-live="polite">오늘 드실 약을 확인하고 있어요.</p>
+    <div id="medList"></div>
+    <button class="bigbtn ghost" type="button" id="btnResetChecks" data-act="reset-checks">오늘 체크 지우기</button>
+    <p class="footnote" id="medFootnote">체크한 내용은 이 휴대폰 안에만 저장돼요. 다른 곳으로 보내지 않아요.</p>
+  </section>
+
+  <section class="page" id="pagePlaces" aria-labelledby="titlePlaces">
+    <div class="pagehead">
+      <h1 id="titlePlaces">병원과 약국</h1>
+      <p class="sub">초록색 단추를 누르면 바로 전화가 걸려요.</p>
+    </div>
+    <div id="placeList"></div>
+    <button class="bigbtn" type="button" id="btnAddPlace" data-act="place-add">병원이나 약국 추가하기</button>
+    <p class="footnote">자주 가는 곳을 한 번만 적어 두시면, 다음부터는 단추만 누르시면 돼요.</p>
+  </section>
+
+  <section class="page" id="pageContacts" aria-labelledby="titleContacts">
+    <div class="pagehead">
+      <h1 id="titleContacts">가족과 비상연락처</h1>
+      <p class="sub">초록색 단추를 누르면 바로 전화가 걸려요.</p>
+    </div>
+
+    <div class="emerg">
+      <h2 id="emergTitle">급할 때는 이 번호로 전화하세요</h2>
+      <div class="emerggrid" id="emergList"></div>
+    </div>
+
+    <h2 style="margin-top:22px; font-size:var(--fs-lg); color:var(--navy)" id="familyTitle">가족 연락처</h2>
+    <div id="contactList"></div>
+    <button class="bigbtn" type="button" id="btnAddContact" data-act="contact-add">가족 연락처 추가하기</button>
+
+    <details>
+      <summary>이 화면을 휴대폰 첫 화면에 두는 방법</summary>
+      <p>안드로이드: 크롬에서 이 화면을 연 뒤 오른쪽 위 점 세 개를 누르고 ‘홈 화면에 추가’를 고르세요.</p>
+      <p>아이폰: 사파리에서 이 화면을 연 뒤 아래쪽 공유 단추를 누르고 ‘홈 화면에 추가’를 고르세요.</p>
+      <p>한 번만 해 두시면, 다음부터는 첫 화면의 아이콘을 눌러 바로 여실 수 있어요.</p>
+      <p>카카오톡 안에서 열린 화면은 첫 화면에 추가가 안 될 수 있어요. 그때는 오른쪽 위(아이폰은 아래) 메뉴에서 ‘다른 앱으로 열기’를 골라 크롬이나 사파리로 연 뒤에 추가해 주세요.</p>
+    </details>
+
+    <p class="footnote">이 화면은 인터넷이 없어도 열려요. 글씨 크기와 적어 두신 내용은 이 휴대폰 안에만 저장돼요.</p>
+  </section>
+</main>
+
+<nav class="nav" aria-label="화면 고르기">
+  <button class="navbtn" type="button" data-act="page" data-page="meds" aria-current="page" id="navMeds"><span class="ico">💊</span>오늘 약</button>
+  <button class="navbtn" type="button" data-act="page" data-page="places" id="navPlaces"><span class="ico">🏥</span>병원·약국</button>
+  <button class="navbtn" type="button" data-act="page" data-page="contacts" id="navContacts"><span class="ico">☎️</span>비상연락처</button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORE_KEY = "neatkit.care.v1";
+  var STORE_VERSION = 2;
+  var SLOTS = [
+    { id: "morning", label: "아침", time: "아침 8시쯤" },
+    { id: "lunch", label: "점심", time: "점심 12시쯤" },
+    { id: "dinner", label: "저녁", time: "저녁 6시쯤" },
+    { id: "bed", label: "취침 전", time: "잠들기 전" }
+  ];
+  var EMERGENCY = [
+    { num: "119", what: "구급차·불이 났을 때" },
+    { num: "112", what: "경찰·보이스피싱 신고" },
+    { num: "1394", what: "금융사기 상담" }
+  ];
+  var WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  var state = null;
+  var pending = null;
+  var today = "";
+  var toastTimer = null;
+  var pendingTimer = null;
+  var migrated = false;
+  var uidSeq = 0;
+
+  function pad(n) {
+    return n < 10 ? "0" + n : "" + n;
+  }
+
+  function todayKey(d) {
+    var t = d || new Date();
+    return t.getFullYear() + "-" + pad(t.getMonth() + 1) + "-" + pad(t.getDate());
+  }
+
+  function todayLabel(d) {
+    var t = d || new Date();
+    return t.getFullYear() + "년 " + (t.getMonth() + 1) + "월 " + t.getDate() + "일 " + WEEK[t.getDay()] + "요일";
+  }
+
+  function uid(prefix) {
+    uidSeq++;
+    return prefix + "-" + String(new Date().getTime()) + "-" + String(uidSeq) + "-" + String(Math.floor(Math.random() * 1000));
+  }
+
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function telHref(tel) {
+    var digits = String(tel || "").replace(/[^0-9+#]/g, "");
+    return digits ? "tel:" + digits : "";
+  }
+
+  function blankMed(slotId, n) {
+    return { id: "med-" + slotId + "-" + n, name: "", done: false };
+  }
+
+  function blankMeds() {
+    var out = {};
+    for (var i = 0; i < SLOTS.length; i++) {
+      out[SLOTS[i].id] = [blankMed(SLOTS[i].id, 1)];
+    }
+    return out;
+  }
+
+  function cleanMed(raw, fallbackId) {
+    return {
+      id: typeof raw.id === "string" && raw.id ? raw.id : fallbackId,
+      name: typeof raw.name === "string" ? raw.name.slice(0, 60) : "",
+      done: !!raw.done
+    };
+  }
+
+  function defaultState() {
+    return {
+      v: STORE_VERSION,
+      font: 0,
+      day: todayKey(),
+      meds: blankMeds(),
+      places: [
+        { id: "place-1", kind: "병원", name: "", tel: "", memo: "" },
+        { id: "place-2", kind: "약국", name: "", tel: "", memo: "" }
+      ],
+      contacts: [
+        { id: "contact-1", name: "", relation: "아들", tel: "" },
+        { id: "contact-2", name: "", relation: "딸", tel: "" }
+      ]
+    };
+  }
+
+  function load() {
+    var raw = null;
+    var saved = null;
+    migrated = false;
+    try {
+      raw = localStorage.getItem(STORE_KEY);
+    } catch (e) {
+      raw = null;
+    }
+    if (raw) {
+      try {
+        saved = JSON.parse(raw);
+      } catch (e2) {
+        saved = null;
+      }
+    }
+    var st = defaultState();
+    if (!saved || typeof saved !== "object") {
+      return st;
+    }
+    if (typeof saved.font === "number" && saved.font >= 0 && saved.font <= 2) {
+      st.font = Math.floor(saved.font);
+    }
+    st.day = typeof saved.day === "string" ? saved.day : todayKey();
+    if (saved.meds && typeof saved.meds === "object") {
+      for (var i = 0; i < SLOTS.length; i++) {
+        var key = SLOTS[i].id;
+        var src = saved.meds[key];
+        if (!src || typeof src !== "object") { continue; }
+        if (typeof src.length === "number") {
+          /* 지금 구조: 시간대마다 약 목록 */
+          var list = [];
+          for (var k = 0; k < src.length; k++) {
+            var one = src[k];
+            if (!one || typeof one !== "object") { continue; }
+            list.push(cleanMed(one, uid("med")));
+          }
+          st.meds[key] = list;
+        } else {
+          /* 옛 구조: 시간대마다 약 한 칸({name, done}) → 목록 한 개로 옮긴다 */
+          var moved = cleanMed(src, "med-" + key + "-1");
+          if (!moved.id) { moved.id = "med-" + key + "-1"; }
+          st.meds[key] = [moved];
+          migrated = true;
+        }
+      }
+      if (saved.v !== STORE_VERSION) { migrated = true; }
+    }
+    if (saved.places && typeof saved.places.length === "number") {
+      st.places = [];
+      for (var p = 0; p < saved.places.length; p++) {
+        var pl = saved.places[p];
+        if (!pl) { continue; }
+        st.places.push({
+          id: typeof pl.id === "string" ? pl.id : uid("place"),
+          kind: pl.kind === "약국" ? "약국" : "병원",
+          name: typeof pl.name === "string" ? pl.name : "",
+          tel: typeof pl.tel === "string" ? pl.tel : "",
+          memo: typeof pl.memo === "string" ? pl.memo : ""
+        });
+      }
+    }
+    if (saved.contacts && typeof saved.contacts.length === "number") {
+      st.contacts = [];
+      for (var c = 0; c < saved.contacts.length; c++) {
+        var ct = saved.contacts[c];
+        if (!ct) { continue; }
+        st.contacts.push({
+          id: typeof ct.id === "string" ? ct.id : uid("contact"),
+          name: typeof ct.name === "string" ? ct.name : "",
+          relation: typeof ct.relation === "string" ? ct.relation : "",
+          tel: typeof ct.tel === "string" ? ct.tel : ""
+        });
+      }
+    }
+    return st;
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) { return; }
+    el.textContent = msg;
+    el.className = "toast show";
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () {
+      el.className = "toast";
+    }, 2400);
+  }
+
+  function medTotal() {
+    var n = 0;
+    for (var i = 0; i < SLOTS.length; i++) {
+      n += state.meds[SLOTS[i].id].length;
+    }
+    return n;
+  }
+
+  function doneCount() {
+    var n = 0;
+    for (var i = 0; i < SLOTS.length; i++) {
+      var list = state.meds[SLOTS[i].id];
+      for (var k = 0; k < list.length; k++) {
+        if (list[k].done) { n++; }
+      }
+    }
+    return n;
+  }
+
+  function slotTotal(slotId) {
+    var list = state.meds[slotId];
+    return list ? list.length : 0;
+  }
+
+  function slotDone(slotId) {
+    var list = state.meds[slotId];
+    var n = 0;
+    if (!list) { return 0; }
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].done) { n++; }
+    }
+    return n;
+  }
+
+  function slotCountText(slotId) {
+    var total = slotTotal(slotId);
+    var done = slotDone(slotId);
+    if (!total) { return ""; }
+    if (done === total) { return "약 " + total + "가지를 모두 드셨어요"; }
+    if (done === 0) { return "약 " + total + "가지"; }
+    return "약 " + total + "가지 중 " + done + "가지 드셨어요";
+  }
+
+  function progressText() {
+    var total = medTotal();
+    var n = doneCount();
+    if (total === 0) {
+      return "아직 드실 약을 적지 않으셨어요. 시간대마다 ‘+ 약 추가’를 눌러 적어 주세요.";
+    }
+    if (n === total) { return "오늘 드실 약 " + total + "가지를 모두 드셨어요. 참 잘하셨어요."; }
+    if (n === 0) { return "오늘 드실 약은 " + total + "가지예요. 드신 뒤에 초록색 단추를 눌러 주세요."; }
+    return "오늘 드실 약 " + total + "가지 중 <b>" + n + "가지</b>를 드셨어요.";
+  }
+
+  function isArmed(kind, slotId, mid) {
+    return !!(pending && pending.kind === kind && pending.id === slotId && pending.mid === mid);
+  }
+
+  function medItemHtml(slot, m, idx) {
+    var label = slot.label + " 약 " + (idx + 1) + " 이름";
+    var delLabel = slot.label + " 약 " + (idx + 1) + " 지우기";
+    var fieldId = "name-" + slot.id + "-" + m.id;
+    var armed = isArmed("med", slot.id, m.id);
+    var h = [];
+    h.push("<div class='meditem" + (m.done ? " done" : "") + "'>");
+    h.push("<div class='meditemhead'><span class='medno'>약 " + (idx + 1) + "</span>");
+    h.push("<button class='delbtn" + (armed ? " armed" : "") + "' type='button' data-act='med-del' data-id='" + slot.id + "' data-mid='" + esc(m.id) + "' aria-label='" + esc(delLabel) + "'>" + (armed ? "한 번 더 누르면 지워져요" : "지우기") + "</button></div>");
+    h.push("<label class='sr' for='" + esc(fieldId) + "'>" + esc(label) + "</label>");
+    h.push("<input type='text' id='" + esc(fieldId) + "' data-act='med-name' data-id='" + slot.id + "' data-mid='" + esc(m.id) + "' value='" + esc(m.name) + "' placeholder='예: 혈압약 한 알' enterkeyhint='done'>");
+    h.push("<button class='medbtn' type='button' data-act='med-toggle' data-id='" + slot.id + "' data-mid='" + esc(m.id) + "' aria-pressed='" + (m.done ? "true" : "false") + "'>");
+    h.push("<span class='tickbox' aria-hidden='true'>" + (m.done ? "✓" : "") + "</span>");
+    h.push("<span class='btntext'>" + (m.done ? "다 드셨어요" : "먹었어요") + "</span>");
+    h.push("</button>");
+    if (m.done) {
+      h.push("<p class='hint'>잘못 누르셨다면 위 단추를 한 번 더 눌러 주세요.</p>");
+    }
+    h.push("</div>");
+    return h.join("");
+  }
+
+  function renderMeds() {
+    var html = [];
+    for (var i = 0; i < SLOTS.length; i++) {
+      var slot = SLOTS[i];
+      var list = state.meds[slot.id];
+      var total = list.length;
+      var done = slotDone(slot.id);
+      var addLabel = slot.label + " 약 추가";
+      html.push("<div class='card medcard" + (total && done === total ? " done" : "") + "' data-id='" + slot.id + "'>");
+      html.push("<div class='medhead'><span class='slot'>" + slot.label + "</span><span class='mtime'>" + slot.time + "</span></div>");
+      if (total) {
+        html.push("<p class='slotcount'>" + slotCountText(slot.id) + "</p>");
+        html.push("<div class='meditems'>");
+        for (var k = 0; k < total; k++) {
+          html.push(medItemHtml(slot, list[k], k));
+        }
+        html.push("</div>");
+      } else {
+        html.push("<p class='medempty'>이 시간에는 아직 약을 적지 않으셨어요. 아래 ‘+ 약 추가’를 눌러 적어 주세요.</p>");
+      }
+      html.push("<button class='addmedbtn' type='button' data-act='med-add' data-id='" + slot.id + "' aria-label='" + esc(addLabel) + "'>+ 약 추가</button>");
+      html.push("</div>");
+    }
+    document.getElementById("medList").innerHTML = html.join("");
+    document.getElementById("medProgress").innerHTML = progressText();
+  }
+
+  function placeCard(pl) {
+    var href = telHref(pl.tel);
+    var h = [];
+    h.push("<div class='card placecard' data-id='" + pl.id + "'>");
+    h.push("<div class='rowof'><span class='grow'></span><button class='delbtn" + (pending && pending.id === pl.id ? " armed" : "") + "' type='button' data-act='place-del' data-id='" + pl.id + "'>" + (pending && pending.id === pl.id ? "한 번 더 누르면 지워져요" : "지우기") + "</button></div>");
+    h.push("<div class='kinds' role='group' aria-label='병원인지 약국인지 고르기'>");
+    h.push("<button class='kindbtn' type='button' data-act='place-kind' data-id='" + pl.id + "' data-kind='병원' aria-pressed='" + (pl.kind === "병원" ? "true" : "false") + "'>병원</button>");
+    h.push("<button class='kindbtn' type='button' data-act='place-kind' data-id='" + pl.id + "' data-kind='약국' aria-pressed='" + (pl.kind === "약국" ? "true" : "false") + "'>약국</button>");
+    h.push("</div>");
+    h.push("<label class='fieldlabel' for='pname-" + pl.id + "'>이름</label>");
+    h.push("<input type='text' id='pname-" + pl.id + "' data-act='place-field' data-field='name' data-id='" + pl.id + "' value='" + esc(pl.name) + "' placeholder='" + (pl.kind === "약국" ? "예: 우리약국" : "예: 서울내과의원") + "'>");
+    h.push("<label class='fieldlabel' for='ptel-" + pl.id + "'>전화번호</label>");
+    h.push("<input type='tel' id='ptel-" + pl.id + "' data-act='place-field' data-field='tel' data-id='" + pl.id + "' value='" + esc(pl.tel) + "' placeholder='예: 02-123-4567' inputmode='tel'>");
+    if (href) {
+      h.push("<a class='callbtn' href='" + esc(href) + "' data-act='call' data-id='" + pl.id + "'>📞 전화 걸기</a>");
+      h.push("<p class='callnum'>" + esc(pl.tel) + "</p>");
+    } else {
+      h.push("<p class='callnum'>전화번호를 적으시면 바로 거는 단추가 생겨요.</p>");
+    }
+    h.push("<label class='fieldlabel' for='pmemo-" + pl.id + "'>가는 길 메모</label>");
+    h.push("<input type='text' id='pmemo-" + pl.id + "' data-act='place-field' data-field='memo' data-id='" + pl.id + "' value='" + esc(pl.memo) + "' placeholder='예: 버스로 두 정거장, 2층'>");
+    h.push("</div>");
+    return h.join("");
+  }
+
+  function renderPlaces() {
+    var html = [];
+    if (!state.places.length) {
+      html.push("<div class='note'>아직 적어 두신 곳이 없어요. 아래 단추를 눌러 자주 가는 병원이나 약국을 적어 주세요.</div>");
+    }
+    for (var i = 0; i < state.places.length; i++) {
+      html.push(placeCard(state.places[i]));
+    }
+    document.getElementById("placeList").innerHTML = html.join("");
+  }
+
+  function renderContacts() {
+    var e = [];
+    for (var i = 0; i < EMERGENCY.length; i++) {
+      e.push("<a class='emergbtn' href='tel:" + EMERGENCY[i].num + "'><span class='num'>" + EMERGENCY[i].num + "</span><span class='what'>" + EMERGENCY[i].what + "</span></a>");
+    }
+    document.getElementById("emergList").innerHTML = e.join("");
+
+    var html = [];
+    for (var j = 0; j < state.contacts.length; j++) {
+      var ct = state.contacts[j];
+      var href = telHref(ct.tel);
+      var shown = ct.name ? ct.name : (ct.relation ? ct.relation + " 이름을 적어 주세요" : "이름을 적어 주세요");
+      html.push("<div class='card contactcard' data-id='" + ct.id + "'>");
+      html.push("<div class='rowof'><span class='slot grow'>" + esc(shown) + "</span><button class='delbtn" + (pending && pending.id === ct.id ? " armed" : "") + "' type='button' data-act='contact-del' data-id='" + ct.id + "'>" + (pending && pending.id === ct.id ? "한 번 더 누르면 지워져요" : "지우기") + "</button></div>");
+      html.push("<div class='rowof'>");
+      html.push("<div class='grow'><label class='fieldlabel' for='cname-" + ct.id + "'>이름</label><input type='text' id='cname-" + ct.id + "' data-act='contact-field' data-field='name' data-id='" + ct.id + "' value='" + esc(ct.name) + "' placeholder='예: 김민수'></div>");
+      html.push("<div class='grow'><label class='fieldlabel' for='crel-" + ct.id + "'>관계</label><input type='text' id='crel-" + ct.id + "' data-act='contact-field' data-field='relation' data-id='" + ct.id + "' value='" + esc(ct.relation) + "' placeholder='예: 아들'></div>");
+      html.push("</div>");
+      html.push("<label class='fieldlabel' for='ctel-" + ct.id + "'>전화번호</label>");
+      html.push("<input type='tel' id='ctel-" + ct.id + "' data-act='contact-field' data-field='tel' data-id='" + ct.id + "' value='" + esc(ct.tel) + "' placeholder='예: 010-1234-5678' inputmode='tel'>");
+      if (href) {
+        html.push("<a class='callbtn' href='" + esc(href) + "' data-act='call' data-id='" + ct.id + "'>📞 " + esc(shown) + "에게 전화</a>");
+      } else {
+        html.push("<p class='callnum'>전화번호를 적으시면 바로 거는 단추가 생겨요.</p>");
+      }
+      html.push("</div>");
+    }
+    if (!state.contacts.length) {
+      html.push("<div class='note'>아직 적어 두신 가족 연락처가 없어요. 아래 단추를 눌러 추가해 주세요.</div>");
+    }
+    document.getElementById("contactList").innerHTML = html.join("");
+  }
+
+  function renderHeader() {
+    var dateEl = document.getElementById("todayDate");
+    if (dateEl) { dateEl.textContent = todayLabel(); }
+    document.documentElement.setAttribute("data-font", String(state.font));
+    var btns = [document.getElementById("btnFont0"), document.getElementById("btnFont1"), document.getElementById("btnFont2")];
+    for (var i = 0; i < btns.length; i++) {
+      if (!btns[i]) { continue; }
+      btns[i].setAttribute("aria-pressed", String(i === state.font));
+    }
+  }
+
+  function render() {
+    renderHeader();
+    renderMeds();
+    renderPlaces();
+    renderContacts();
+  }
+
+  function clearPending() {
+    pending = null;
+    if (pendingTimer) { clearTimeout(pendingTimer); pendingTimer = null; }
+  }
+
+  function armPending(kind, id, mid) {
+    pending = { kind: kind, id: id, mid: mid === undefined ? null : mid };
+    if (pendingTimer) { clearTimeout(pendingTimer); }
+    pendingTimer = setTimeout(function () {
+      pending = null;
+      render();
+    }, 6000);
+  }
+
+  /* ---------- 동작 ---------- */
+
+  function setFont(level) {
+    var n = Number(level);
+    if (isNaN(n) || n < 0 || n > 2) { return false; }
+    state.font = Math.floor(n);
+    save();
+    renderHeader();
+    return true;
+  }
+
+  function findMed(slotId, mid) {
+    var list = state.meds[slotId];
+    if (!list) { return null; }
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === mid) { return list[i]; }
+    }
+    return null;
+  }
+
+  function setMed(slotId, mid, done) {
+    var m = findMed(slotId, mid);
+    if (!m) { return false; }
+    m.done = !!done;
+    save();
+    renderMeds();
+    return true;
+  }
+
+  function setMedName(slotId, mid, name) {
+    var m = findMed(slotId, mid);
+    if (!m) { return false; }
+    m.name = String(name === null || name === undefined ? "" : name).slice(0, 60);
+    save();
+    return true;
+  }
+
+  function addMed(slotId) {
+    var list = state.meds[slotId];
+    if (!list) { return false; }
+    var item = { id: uid("med"), name: "", done: false };
+    list.push(item);
+    save();
+    renderMeds();
+    var box = document.getElementById("name-" + slotId + "-" + item.id);
+    if (box && box.focus) {
+      try { box.focus(); } catch (e) { /* 화면에 따라 초점은 생략 */ }
+    }
+    toast("약을 한 가지 더 추가했어요. 이름을 적어 주세요.");
+    return true;
+  }
+
+  function removeMed(slotId, mid) {
+    var list = state.meds[slotId];
+    if (!list) { return false; }
+    var next = [];
+    var hit = false;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === mid) { hit = true; } else { next.push(list[i]); }
+    }
+    if (!hit) { return false; }
+    state.meds[slotId] = next;
+    clearPending();
+    save();
+    renderMeds();
+    toast("약을 지웠어요.");
+    return true;
+  }
+
+  function resetChecks() {
+    for (var i = 0; i < SLOTS.length; i++) {
+      var list = state.meds[SLOTS[i].id];
+      for (var k = 0; k < list.length; k++) {
+        list[k].done = false;
+      }
+    }
+    state.day = today;
+    save();
+    renderMeds();
+    toast("오늘 체크를 지웠어요.");
+    return true;
+  }
+
+  function findPlace(id) {
+    for (var i = 0; i < state.places.length; i++) {
+      if (state.places[i].id === id) { return state.places[i]; }
+    }
+    return null;
+  }
+
+  function addPlace() {
+    state.places.push({ id: uid("place"), kind: "병원", name: "", tel: "", memo: "" });
+    save();
+    renderPlaces();
+    toast("병원이나 약국을 추가했어요. 빈칸을 채워 주세요.");
+    return true;
+  }
+
+  function setPlace(id, field, value) {
+    var pl = findPlace(id);
+    if (!pl) { return false; }
+    if (field === "name") { pl.name = String(value || "").slice(0, 40); }
+    else if (field === "tel") { pl.tel = String(value || "").slice(0, 20); }
+    else if (field === "memo") { pl.memo = String(value || "").slice(0, 60); }
+    else { return false; }
+    save();
+    return true;
+  }
+
+  function setPlaceKind(id, kind) {
+    var pl = findPlace(id);
+    if (!pl) { return false; }
+    pl.kind = kind === "약국" ? "약국" : "병원";
+    save();
+    renderPlaces();
+    return true;
+  }
+
+  function removePlace(id) {
+    var next = [];
+    var hit = false;
+    for (var i = 0; i < state.places.length; i++) {
+      if (state.places[i].id === id) { hit = true; } else { next.push(state.places[i]); }
+    }
+    if (!hit) { return false; }
+    state.places = next;
+    clearPending();
+    save();
+    renderPlaces();
+    toast("지웠어요.");
+    return true;
+  }
+
+  function findContact(id) {
+    for (var i = 0; i < state.contacts.length; i++) {
+      if (state.contacts[i].id === id) { return state.contacts[i]; }
+    }
+    return null;
+  }
+
+  function addContact() {
+    state.contacts.push({ id: uid("contact"), name: "", relation: "", tel: "" });
+    save();
+    renderContacts();
+    toast("가족 연락처를 추가했어요. 빈칸을 채워 주세요.");
+    return true;
+  }
+
+  function setContact(id, field, value) {
+    var ct = findContact(id);
+    if (!ct) { return false; }
+    if (field === "name") { ct.name = String(value || "").slice(0, 20); }
+    else if (field === "relation") { ct.relation = String(value || "").slice(0, 12); }
+    else if (field === "tel") { ct.tel = String(value || "").slice(0, 20); }
+    else { return false; }
+    save();
+    return true;
+  }
+
+  function removeContact(id) {
+    var next = [];
+    var hit = false;
+    for (var i = 0; i < state.contacts.length; i++) {
+      if (state.contacts[i].id === id) { hit = true; } else { next.push(state.contacts[i]); }
+    }
+    if (!hit) { return false; }
+    state.contacts = next;
+    clearPending();
+    save();
+    renderContacts();
+    toast("지웠어요.");
+    return true;
+  }
+
+  function showPage(name) {
+    var pages = { meds: "pageMeds", places: "pagePlaces", contacts: "pageContacts" };
+    var navs = { meds: "navMeds", places: "navPlaces", contacts: "navContacts" };
+    if (!pages[name]) { return false; }
+    var keys = ["meds", "places", "contacts"];
+    for (var i = 0; i < keys.length; i++) {
+      var sec = document.getElementById(pages[keys[i]]);
+      var nb = document.getElementById(navs[keys[i]]);
+      if (sec) {
+        sec.className = "page" + (keys[i] === name ? " active" : "");
+      }
+      if (nb) {
+        if (keys[i] === name) { nb.setAttribute("aria-current", "page"); }
+        else { nb.removeAttribute("aria-current"); }
+      }
+    }
+    clearPending();
+    return true;
+  }
+
+  function newDayCheck() {
+    today = todayKey();
+    if (state.day !== today) {
+      state.day = today;
+      for (var i = 0; i < SLOTS.length; i++) {
+        var list = state.meds[SLOTS[i].id];
+        for (var k = 0; k < list.length; k++) {
+          list[k].done = false;
+        }
+      }
+      save();
+    }
+  }
+
+  /* ---------- 화면 조작 ---------- */
+
+  function actOf(el, name) {
+    while (el && el.nodeType !== 9) {
+      if (el.getAttribute && el.getAttribute("data-act") === name) { return el; }
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  function onClick(ev) {
+    var t = ev.target;
+    var el = actOf(t, "med-toggle");
+    if (el) {
+      var sid = el.getAttribute("data-id");
+      var m = findMed(sid, el.getAttribute("data-mid"));
+      if (m) { setMed(sid, m.id, !m.done); }
+      return;
+    }
+    el = actOf(t, "med-add");
+    if (el) { addMed(el.getAttribute("data-id")); return; }
+    el = actOf(t, "med-del");
+    if (el) {
+      var dsid = el.getAttribute("data-id");
+      var dmid = el.getAttribute("data-mid");
+      if (isArmed("med", dsid, dmid)) { removeMed(dsid, dmid); }
+      else { armPending("med", dsid, dmid); renderMeds(); }
+      return;
+    }
+    el = actOf(t, "font");
+    if (el) {
+      setFont(el.getAttribute("data-level"));
+      toast("글씨 크기를 바꿨어요.");
+      return;
+    }
+    el = actOf(t, "page");
+    if (el) {
+      showPage(el.getAttribute("data-page"));
+      return;
+    }
+    el = actOf(t, "place-add");
+    if (el) { addPlace(); return; }
+    el = actOf(t, "contact-add");
+    if (el) { addContact(); return; }
+    el = actOf(t, "place-kind");
+    if (el) { setPlaceKind(el.getAttribute("data-id"), el.getAttribute("data-kind")); return; }
+    el = actOf(t, "place-del");
+    if (el) {
+      var pid = el.getAttribute("data-id");
+      if (pending && pending.id === pid && pending.kind === "place") { removePlace(pid); }
+      else { armPending("place", pid); renderPlaces(); }
+      return;
+    }
+    el = actOf(t, "contact-del");
+    if (el) {
+      var cid = el.getAttribute("data-id");
+      if (pending && pending.id === cid && pending.kind === "contact") { removeContact(cid); }
+      else { armPending("contact", cid); renderContacts(); }
+      return;
+    }
+    el = actOf(t, "reset-checks");
+    if (el) { resetChecks(); return; }
+  }
+
+  function onField(ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    var act = t.getAttribute("data-act");
+    var id = t.getAttribute("data-id");
+    var done = ev.type === "change";
+    if (act === "med-name") {
+      setMedName(id, t.getAttribute("data-mid"), t.value);
+      /* 이름을 다 적고 다른 단추를 누실 때 화면을 다시 그리면 그 누름이 사라지므로,
+         적은 글자가 잘린 경우에만 다시 그린다. */
+      if (done && String(t.value).length > 60) { renderMeds(); }
+      return;
+    }
+    if (act === "place-field") {
+      setPlace(id, t.getAttribute("data-field"), t.value);
+      if (done) { renderPlaces(); }
+      return;
+    }
+    if (act === "contact-field") {
+      setContact(id, t.getAttribute("data-field"), t.value);
+      if (done) { renderContacts(); }
+      return;
+    }
+  }
+
+  var bound = false;
+
+  function boot() {
+    state = load();
+    today = todayKey();
+    if (migrated) { save(); migrated = false; }
+    newDayCheck();
+    var shell = document.body;
+    if (!bound && shell && shell.addEventListener) {
+      shell.addEventListener("click", onClick, false);
+      shell.addEventListener("input", onField, false);
+      shell.addEventListener("change", onField, false);
+      bound = true;
+    }
+    clearPending();
+    render();
+    showPage("meds");
+  }
+
+  window.NK = {
+    SLOTS: SLOTS,
+    EMERGENCY: EMERGENCY,
+    getState: function () { return state; },
+    todayKey: todayKey,
+    todayLabel: todayLabel,
+    telHref: telHref,
+    progressText: progressText,
+    doneCount: doneCount,
+    medTotal: medTotal,
+    slotTotal: slotTotal,
+    slotDone: slotDone,
+    findMed: findMed,
+    setFont: setFont,
+    setMed: setMed,
+    setMedName: setMedName,
+    addMed: addMed,
+    removeMed: removeMed,
+    resetChecks: resetChecks,
+    addPlace: addPlace,
+    setPlace: setPlace,
+    setPlaceKind: setPlaceKind,
+    removePlace: removePlace,
+    addContact: addContact,
+    setContact: setContact,
+    removeContact: removeContact,
+    showPage: showPage,
+    render: render,
+    boot: boot
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot, false);
+  } else {
+    boot();
+  }
+})();
+</script>
+</body>
+</html>

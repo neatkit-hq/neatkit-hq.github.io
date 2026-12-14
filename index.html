@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeatKit — 무료 체험 허브 | Work · Kids · Care</title>
+<meta name="description" content="NeatKit의 무료 체험판을 바로 열어볼 수 있는 허브입니다. 프리랜서 세금통장(Work), 아이 이름 맞춤 학습지(Kids), 부모님 큰 글씨 복약 체크(Care) 세 가지를 설치 없이 무료로 써보세요.">
+<meta name="theme-color" content="#12233F">
+<meta property="og:title" content="NeatKit — 무료 체험 허브">
+<meta property="og:description" content="설치 없이 브라우저에서 바로 쓰는 NeatKit 무료 체험 3종: 세금통장 · 이름 학습지 · 부모님 복약 체크">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#0E1B2C; --ink-2:#33415C; --muted:#6B7A90; --line:#E3E8EF;
+    --bg:#F5F7FA; --card:#FFFFFF; --navy:#12233F; --navy-2:#1C3357;
+    --gold:#C79A3C; --gold-soft:#F6EDD8; --teal:#0E7C6B; --teal-soft:#E4F2EE;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(18,35,63,.05), 0 10px 30px rgba(18,35,63,.07);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.65; word-break:keep-all;
+  }
+  a{color:inherit}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 20px}
+
+  header.top{
+    background:var(--navy); color:#fff;
+    padding:18px 0;
+  }
+  .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px; font-size:19px}
+  .brand .dot{
+    width:26px;height:26px;border-radius:8px;background:var(--gold);
+    display:inline-flex;align-items:center;justify-content:center;color:var(--navy);font-size:14px;font-weight:900;
+  }
+  .top .mail{font-size:13px;color:#B9C6DA;text-decoration:none}
+  .top .mail:hover{color:#fff;text-decoration:underline}
+
+  .hero{padding:56px 0 8px}
+  .kicker{
+    display:inline-block; font-size:12px; font-weight:800; letter-spacing:.12em;
+    color:var(--teal); background:var(--teal-soft); border-radius:999px; padding:6px 12px;
+  }
+  h1{font-size:clamp(28px,5.2vw,44px); line-height:1.28; margin:18px 0 14px; letter-spacing:-.02em}
+  h1 span{color:var(--gold)}
+  .lead{margin:0; color:var(--ink-2); font-size:clamp(15px,2.4vw,18px); max-width:62ch}
+  .hero-note{margin-top:16px; font-size:14px; color:var(--muted)}
+  .hero-note b{color:var(--ink-2)}
+
+  section.picks{padding:34px 0 10px}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:8px}
+  @media (max-width:820px){ .grid{grid-template-columns:1fr} }
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:24px 22px 20px; display:flex; flex-direction:column;
+    text-decoration:none; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:0 2px 4px rgba(18,35,63,.06), 0 18px 40px rgba(18,35,63,.12); border-color:#D3DBE6}
+  .card:focus-visible{outline:3px solid var(--gold); outline-offset:3px}
+  .tag{
+    align-self:flex-start; font-size:12px; font-weight:800; letter-spacing:.06em;
+    padding:5px 10px; border-radius:999px; margin-bottom:14px;
+  }
+  .tag.work{background:#E8EDF6; color:#1C3357}
+  .tag.kids{background:#FDF1DC; color:#8A5A12}
+  .tag.care{background:var(--teal-soft); color:var(--teal)}
+  .card h2{font-size:20px; margin:0 0 8px; letter-spacing:-.01em; line-height:1.4}
+  .card p{margin:0 0 16px; color:var(--ink-2); font-size:14.5px}
+  .card .points{margin:0 0 20px; padding:0; list-style:none; font-size:14px; color:var(--muted)}
+  .card .points li{position:relative; padding-left:16px; margin:4px 0}
+  .card .points li::before{content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:50%; background:var(--gold)}
+  .go{
+    margin-top:auto; display:inline-flex; align-items:center; gap:8px;
+    font-weight:800; font-size:15px; color:var(--navy);
+  }
+  .go::after{content:"→"; transition:transform .18s ease}
+  .card:hover .go::after{transform:translateX(3px)}
+
+  .buy{
+    margin:44px 0 0; background:var(--navy); color:#fff; border-radius:var(--radius);
+    padding:28px 26px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap;
+  }
+  .buy h2{margin:0 0 6px; font-size:20px}
+  .buy p{margin:0; color:#B9C6DA; font-size:14.5px}
+  .btn{
+    display:inline-block; background:var(--gold); color:var(--navy); font-weight:900;
+    text-decoration:none; padding:13px 22px; border-radius:12px; font-size:15px; white-space:nowrap;
+  }
+  .btn:hover{filter:brightness(1.05)}
+
+  .how{padding:46px 0 0}
+  .how h2{font-size:20px; margin:0 0 12px}
+  .how ol{margin:0; padding-left:20px; color:var(--ink-2); font-size:14.5px}
+  .how ol li{margin:6px 0}
+
+  footer{margin-top:52px; border-top:1px solid var(--line); padding:24px 0 44px; color:var(--muted); font-size:13px}
+  footer .wrap{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+  footer a{color:var(--ink-2)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot">N</span>NeatKit</div>
+    <a class="mail" href="mailto:neatkit.hq@gmail.com">neatkit.hq@gmail.com</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="kicker">FREE TRIAL HUB</span>
+    <h1>사기 전에, <span>먼저 써보세요.</span></h1>
+    <p class="lead">NeatKit은 프리랜서의 돈 관리, 아이 학습지, 부모님 돌봄처럼 매일 반복되는 일을 파일 하나로 정리해 주는 도구를 만듭니다. 아래 세 가지는 <b>설치도, 회원가입도 없이</b> 지금 바로 열어볼 수 있는 무료 체험판입니다.</p>
+    <p class="hero-note">휴대폰·PC 어디서든 브라우저로 열립니다. 입력한 내용은 서버로 보내지 않고 <b>보는 기기 안에만</b> 저장됩니다.</p>
+  </div>
+
+  <section class="picks" aria-label="무료 체험 3종">
+    <div class="grid">
+
+      <a class="card" href="tax-lite.html">
+        <span class="tag work">💼 WORK</span>
+        <h2>프리랜서 세금통장<br>라이트 체험판</h2>
+        <p>세금으로 나갈 돈과 실제로 쓸 수 있는 돈을 갈라 주는 계산기. "이번 달 얼마 들어오면 얼마가 남는지"를 한 화면에서 확인합니다.</p>
+        <ul class="points">
+          <li>단가·실수령액 계산</li>
+          <li>세금·비상금 통장 분배 비율 조정</li>
+          <li>설치 없이 브라우저에서 실행</li>
+        </ul>
+        <span class="go">라이트 체험 열기</span>
+      </a>
+
+      <a class="card" href="kids-free.html">
+        <span class="tag kids">✏️ KIDS</span>
+        <h2>아이 이름 맞춤<br>학습지 3장</h2>
+        <p>아이 이름을 넣으면 세상에 하나뿐인 학습지가 바로 만들어집니다. 무료 체험판은 3장까지 만들 수 있습니다.</p>
+        <ul class="points">
+          <li>한글 이름 따라쓰기</li>
+          <li>숫자·세기 연습</li>
+          <li>칭찬 상장까지 인쇄</li>
+        </ul>
+        <span class="go">3장 무료로 만들기</span>
+      </a>
+
+      <a class="card" href="care-test.html">
+        <span class="tag care">🌿 CARE</span>
+        <h2>부모님 큰 글씨<br>복약 체크</h2>
+        <p>부모님 폰에 넣어 드리는 화면입니다. 오늘 드실 약과 병원·약국, 가족 연락처를 큰 글씨로 한 번에 보여 줍니다.</p>
+        <ul class="points">
+          <li>약 먹었는지 큰 버튼으로 체크</li>
+          <li>병원·약국·비상연락처 한 화면</li>
+          <li>글씨 크기 조절 가능</li>
+        </ul>
+        <span class="go">부모님 화면 미리보기</span>
+      </a>
+
+    </div>
+  </section>
+
+  <section class="buy" aria-label="정식판 구매">
+    <div>
+      <h2>세금통장 정식판이 필요하시면</h2>
+      <p>분배 계산기 + 장부 + 청구서 + 엑셀 워크북 + 23쪽 가이드가 들어 있는 정식판은 Gumroad에서 바로 받으실 수 있습니다.</p>
+    </div>
+    <a class="btn" href="https://neatkit8.gumroad.com/l/freelance-tax-vault-2026" target="_blank" rel="noopener">정식판 보기 (Gumroad) ↗</a>
+  </section>
+
+  <section class="how" aria-label="이용 방법">
+    <h2>쓰는 방법은 이게 전부입니다</h2>
+    <ol>
+      <li>위에서 궁금한 카드를 누릅니다. 앱 설치나 로그인이 없습니다.</li>
+      <li>화면 안내대로 이름·금액 같은 값만 넣어 봅니다. 입력값은 그 기기에만 남습니다.</li>
+      <li>마음에 들면 정식판으로 이어서 쓰시면 됩니다.</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 NeatKit · 무료 체험 허브</span>
+    <span>문의 <a href="mailto:neatkit.hq@gmail.com">neatkit.hq@gmail.com</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
