@@ -195,7 +195,7 @@ dialog::backdrop{background:rgba(9,20,38,.45)}
           <h2 data-i18n="splitTitle">1. What came in</h2>
           <p class="hint" data-i18n="splitHint">Enter the amount you invoiced. The tool separates tax you owe from money you can actually spend.</p>
           <label class="field"><span data-i18n="gross">Invoice amount (before VAT/tax)</span>
-            <input type="number" id="spGross" inputmode="decimal" min="0" step="1000" value="2200000">
+            <input type="number" id="spGross" inputmode="decimal" min="0" step="100" value="2200">
           </label>
           <div class="row2">
             <label class="field"><span data-i18n="vatMode">VAT / sales tax</span>
@@ -267,12 +267,12 @@ dialog::backdrop{background:rgba(9,20,38,.45)}
         <h2 data-i18n="rateTitle">Work backwards from the life you want</h2>
         <p class="hint" data-i18n="rateHint">Set the pay you need in hand. The tool returns the rate you must charge.</p>
         <div class="row2">
-          <label class="field"><span data-i18n="targetPay">Target monthly pay (in hand)</span><input type="number" id="rtTarget" min="0" step="100000" value="3000000"></label>
-          <label class="field"><span data-i18n="monthlyOps">Monthly business costs</span><input type="number" id="rtOps" min="0" step="10000" value="400000"></label>
+          <label class="field"><span data-i18n="targetPay">Target monthly pay (in hand)</span><input type="number" id="rtTarget" min="0" step="100" value="4500"></label>
+          <label class="field"><span data-i18n="monthlyOps">Monthly business costs</span><input type="number" id="rtOps" min="0" step="50" value="600"></label>
           <label class="field"><span data-i18n="taxRate">Tax reserve (%)</span><input type="number" id="rtTax" min="0" max="60" step="1" value="25"></label>
           <label class="field"><span data-i18n="opsRate">Costs as % of revenue</span><input type="number" id="rtOpsRate" min="0" max="60" step="1" value="15"></label>
-          <label class="field"><span data-i18n="billDays">Billable days / month</span><input type="number" id="rtDays" min="1" max="31" step="1" value="16"></label>
-          <label class="field"><span data-i18n="billHours">Hours / day</span><input type="number" id="rtHours" min="1" max="16" step="0.5" value="5"></label>
+          <label class="field"><span data-i18n="billDays">Billable days / month</span><input type="number" id="rtDays" min="1" max="31" step="1" value="20"></label>
+          <label class="field"><span data-i18n="billHours">Hours / day</span><input type="number" id="rtHours" min="1" max="16" step="0.5" value="6"></label>
           <label class="field"><span data-i18n="util">Utilisation (%)</span><input type="number" id="rtUtil" min="10" max="100" step="1" value="75"></label>
           <label class="field"><span data-i18n="buffer">Quote buffer (%)</span><input type="number" id="rtBuffer" min="0" max="100" step="1" value="20"></label>
         </div>
@@ -325,7 +325,7 @@ dialog::backdrop{background:rgba(9,20,38,.45)}
           <label class="field"><span data-i18n="date">Date</span><input type="date" id="lgDate"></label>
           <label class="field"><span data-i18n="client">Client</span><input type="text" id="lgClient" placeholder=""></label>
           <label class="field"><span data-i18n="project">Project</span><input type="text" id="lgProject" placeholder=""></label>
-          <label class="field"><span data-i18n="gross">Invoice amount</span><input type="number" id="lgGross" min="0" step="1000" value="0"></label>
+          <label class="field"><span data-i18n="gross">Invoice amount</span><input type="number" id="lgGross" min="0" step="100" value="0"></label>
           <label class="field"><span data-i18n="status">Status</span>
             <select id="lgStatus">
               <option value="paid" data-i18n="stPaid">Paid</option>
@@ -690,7 +690,7 @@ function renderInvoice(){
     tr.className = "itemrow";
     tr.innerHTML = '<td><input type="text" data-i="' + i + '" data-f="desc" value="' + esc(it.desc || "") + '"></td>' +
       '<td><input type="number" data-i="' + i + '" data-f="qty" min="0" step="1" value="' + (it.qty || 1) + '"></td>' +
-      '<td><input type="number" data-i="' + i + '" data-f="price" min="0" step="1000" value="' + (it.price || 0) + '"></td>' +
+      '<td><input type="number" data-i="' + i + '" data-f="price" min="0" step="100" value="' + (it.price || 0) + '"></td>' +
       '<td class="num" id="amt-' + i + '">' + fmt((it.qty||0) * (it.price||0)) + '</td>' +
       '<td><button class="btn small" data-rm="' + i + '">×</button></td>';
     tbody.appendChild(tr);
@@ -769,9 +769,9 @@ function wire(){
   $("spAuto").addEventListener("click", function(){ autoBalance("spPay"); });
   $("spSug").addEventListener("click", function(){
     var annual = num("spGross", 0) * 12;
-    var sug = annual < 20000000 ? {tax:15, ops:20, res:10, pay:55}
-            : annual < 50000000 ? {tax:22, ops:20, res:10, pay:48}
-            : annual < 100000000 ? {tax:27, ops:18, res:10, pay:45}
+    var sug = annual < 50000 ? {tax:15, ops:20, res:10, pay:55}
+            : annual < 100000 ? {tax:22, ops:20, res:10, pay:48}
+            : annual < 200000 ? {tax:27, ops:18, res:10, pay:45}
             : {tax:33, ops:15, res:10, pay:42};
     $("spTax").value = sug.tax; $("spOps").value = sug.ops; $("spRes").value = sug.res; $("spPay").value = sug.pay;
     renderSplit();
