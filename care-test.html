@@ -299,6 +299,74 @@
   }
   details p{ margin-top:8px; font-size:var(--fs-sm); color:var(--ink-soft); line-height:1.6; }
 
+  /* ---- 약 먹을 시간 알림 ---- */
+  .alarmcard{ border-color:#9db3d2; }
+  .alarmhead{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .alarmtitle{ font-size:var(--fs-lg); color:var(--navy); line-height:1.3; }
+  .alarmstate{
+    display:inline-block; padding:5px 14px; border-radius:999px;
+    background:var(--soft-2); color:var(--ink-soft);
+    font-size:var(--fs-sm); font-weight:800; white-space:nowrap;
+  }
+  .alarmstate.on{ background:var(--green-soft); color:var(--green); }
+  .alarmsub{ margin-top:8px; font-size:var(--fs-sm); font-weight:700; color:var(--ink-soft); line-height:1.55; }
+  .alarmgrid{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .alarmgrid .bigbtn{ margin-top:0; flex:1 1 210px; width:auto; min-height:calc(var(--btn) + 4px); }
+  .togglebtn[aria-pressed="true"]{ background:var(--green); border-color:var(--green); color:#fff; }
+  .btnsub{ display:block; font-size:.78em; font-weight:700; opacity:.92; }
+  .kakaonote{
+    margin-top:10px; padding:10px 12px; border-radius:12px;
+    background:var(--amber-soft); border:2px solid #e3c885; color:var(--amber);
+    font-size:var(--fs-sm); font-weight:700; line-height:1.5;
+  }
+  .alarmhint{ margin-top:10px; font-size:var(--fs-sm); font-weight:700; color:var(--ink-soft); line-height:1.55; }
+  .timeset{ margin-top:14px; }
+  .timerow{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px; }
+  .timelabel{ flex:1 1 7em; font-size:var(--fs); font-weight:800; color:var(--navy); }
+  .timeinput{
+    flex:1 1 6em; max-width:12em; min-height:var(--btn); padding:6px 10px;
+    border:2px solid var(--line); border-radius:14px; background:#fff;
+    color:var(--ink); font-family:inherit; font-size:var(--fs); font-weight:700;
+  }
+  .timeinput:focus{ outline:4px solid #ffd76e; outline-offset:2px; border-color:var(--navy); }
+  .testbtn{ margin-top:14px; }
+
+  /* ---- 화면 알림 팝업 ---- */
+  .reminder{
+    display:none;
+    position:fixed; top:0; right:0; bottom:0; left:0; z-index:50;
+    background:rgba(10,33,64,.84);
+    padding:16px;
+    align-items:center; justify-content:center;
+  }
+  .reminder.show{ display:flex; }
+  .reminder[hidden]{ display:none; }
+  .reminderbox{
+    width:100%; max-width:560px; max-height:92vh; overflow:auto;
+    background:#fff; border:4px solid var(--navy); border-radius:22px;
+    padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+    text-align:center;
+  }
+  .remindertag{
+    display:inline-block; margin-bottom:8px; padding:4px 14px; border-radius:999px;
+    background:var(--amber-soft); color:var(--amber);
+    font-size:var(--fs-sm); font-weight:800;
+  }
+  .reminderwhen{ font-size:var(--fs-lg); font-weight:800; color:var(--ink-soft); }
+  .remindertitle{ margin-top:4px; font-size:var(--fs-xl); line-height:1.25; color:var(--navy); }
+  .reminderlist{ list-style:none; margin:14px 0 0; padding:0; text-align:left; }
+  .reminderlist li{
+    display:flex; align-items:flex-start; gap:10px;
+    margin-top:10px; padding:12px 14px; border-radius:14px;
+    background:var(--soft); border:2px solid var(--line);
+    font-size:var(--fs); font-weight:800; color:var(--ink);
+  }
+  .reminderlist li.done{ background:var(--green-soft); border-color:var(--green); color:var(--green); }
+  .reminderlist .rltick{ flex:0 0 auto; font-weight:800; }
+  .reminderbox .bigbtn{ margin-top:14px; }
+  .takebtn{ background:var(--green); border-color:var(--green); }
+  .quietbtn{ border-color:#b9c3d1; color:var(--ink-soft); }
+
   .nav{
     position:fixed; left:0; right:0; bottom:0; z-index:30;
     display:flex;
@@ -367,6 +435,27 @@
       <p class="sub">약을 드신 뒤에 초록색 단추를 눌러 주세요. 약이 여러 가지면 ‘+ 약 추가’를 눌러 한 가지씩 더 적으실 수 있어요.</p>
     </div>
     <p class="progress" id="medProgress" aria-live="polite">오늘 드실 약을 확인하고 있어요.</p>
+
+    <div class="card alarmcard" id="alarmCard">
+      <div class="alarmhead">
+        <h2 class="alarmtitle">🔔 약 먹을 시간 알림</h2>
+        <span class="alarmstate" id="alarmState">꺼져 있어요</span>
+      </div>
+      <p class="alarmsub">휴대폰 캘린더에 넣어 두시면, 이 화면을 닫아 두어도 매일 같은 시간에 알려 드려요.</p>
+      <div class="alarmgrid">
+        <button class="bigbtn pick" type="button" id="btnIcs" data-act="ics">📅 폰 캘린더 알림 등록</button>
+        <button class="bigbtn ghost togglebtn" type="button" id="btnAlarm" data-act="alarm-toggle" aria-pressed="false">🔔 화면 알림 켜기</button>
+      </div>
+      <p class="kakaonote" id="icsNote">카톡 안에서 열었다면, 오른쪽 아래 ⋮ → ‘다른 브라우저로 열기’를 누른 뒤에 다시 눌러 주세요.</p>
+      <p class="alarmhint" id="alarmHint">화면 알림은 이 화면을 켜 두었을 때만 울려요. 휴대폰을 닫아 두어도 알림을 받으시려면 위의 ‘📅 폰 캘린더 알림 등록’을 함께 해 주세요.</p>
+      <details class="timeset">
+        <summary>약 드실 시간 바꾸기</summary>
+        <p class="alarmsub">약 드시는 시간이 다르시면 여기서 바꿔 주세요. 바꾼 시간은 화면 알림과 캘린더 알림에 함께 쓰여요.</p>
+        <div id="timeList"></div>
+      </details>
+      <button class="bigbtn ghost testbtn" type="button" id="btnAlarmTest" data-act="alarm-test">🔊 알림 미리 들어 보기</button>
+    </div>
+
     <div id="medList"></div>
     <button class="bigbtn ghost" type="button" id="btnResetChecks" data-act="reset-checks">오늘 체크 지우기</button>
     <p class="footnote" id="medFootnote">체크한 내용은 이 휴대폰 안에만 저장돼요. 다른 곳으로 보내지 않아요.</p>
@@ -417,18 +506,33 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<div class="reminder" id="reminder" role="dialog" aria-modal="true" aria-labelledby="reminderTitle" hidden>
+  <div class="reminderbox">
+    <p class="remindertag" id="reminderTag">알림</p>
+    <p class="reminderwhen" id="reminderWhen">아침 오전 8:00</p>
+    <h2 class="remindertitle" id="reminderTitle">아침 약 드실 시간이에요</h2>
+    <ul class="reminderlist" id="reminderList"></ul>
+    <button class="bigbtn takebtn" type="button" id="btnTake" data-act="reminder-take">✅ 지금 먹었어요</button>
+    <button class="bigbtn ghost" type="button" id="btnSnooze" data-act="reminder-snooze">10분 뒤에 다시 알려 주세요</button>
+    <button class="bigbtn ghost quietbtn" type="button" id="btnQuiet" data-act="reminder-quiet">오늘은 그만 알려 주세요</button>
+  </div>
+</div>
+
 <script>
 (function () {
   "use strict";
 
   var STORE_KEY = "neatkit.care.v1";
-  var STORE_VERSION = 2;
+  var STORE_VERSION = 3;
   var SLOTS = [
-    { id: "morning", label: "아침", time: "아침 8시쯤" },
-    { id: "lunch", label: "점심", time: "점심 12시쯤" },
-    { id: "dinner", label: "저녁", time: "저녁 6시쯤" },
-    { id: "bed", label: "취침 전", time: "잠들기 전" }
+    { id: "morning", label: "아침", time: "08:00" },
+    { id: "lunch", label: "점심", time: "12:30" },
+    { id: "dinner", label: "저녁", time: "18:30" },
+    { id: "bed", label: "취침 전", time: "22:00" }
   ];
+  var ALARM_WINDOW_MIN = 30;
+  var ALARM_TICK_MS = 20000;
+  var SNOOZE_MIN = 10;
   var EMERGENCY = [
     { num: "119", what: "구급차·불이 났을 때" },
     { num: "112", what: "경찰·보이스피싱 신고" },
@@ -442,6 +546,11 @@
   var pendingTimer = null;
   var migrated = false;
   var uidSeq = 0;
+  var alarmTimer = null;
+  var snoozeUntil = {};
+  var reminderSlot = null;
+  var reminderDemo = false;
+  var audioCtx = null;
 
   function pad(n) {
     return n < 10 ? "0" + n : "" + n;
@@ -493,12 +602,22 @@
     };
   }
 
+  function defaultTimes() {
+    var out = {};
+    for (var i = 0; i < SLOTS.length; i++) {
+      out[SLOTS[i].id] = SLOTS[i].time;
+    }
+    return out;
+  }
+
   function defaultState() {
     return {
       v: STORE_VERSION,
       font: 0,
       day: todayKey(),
       meds: blankMeds(),
+      times: defaultTimes(),
+      alarm: { on: false, fired: {} },
       places: [
         { id: "place-1", kind: "병원", name: "", tel: "", memo: "" },
         { id: "place-2", kind: "약국", name: "", tel: "", memo: "" }
@@ -534,6 +653,25 @@
       st.font = Math.floor(saved.font);
     }
     st.day = typeof saved.day === "string" ? saved.day : todayKey();
+    st.times = defaultTimes();
+    if (saved.times && typeof saved.times === "object") {
+      for (var t = 0; t < SLOTS.length; t++) {
+        var tid = SLOTS[t].id;
+        if (isTime(saved.times[tid])) { st.times[tid] = saved.times[tid]; }
+      }
+    }
+    st.alarm = { on: !!(saved.alarm && saved.alarm.on === true), fired: {} };
+    if (saved.alarm && saved.alarm.fired && typeof saved.alarm.fired === "object") {
+      var dayMap = saved.alarm.fired[todayKey()];
+      if (dayMap && typeof dayMap === "object") {
+        var keep = {};
+        for (var fi = 0; fi < SLOTS.length; fi++) {
+          if (dayMap[SLOTS[fi].id] === true) { keep[SLOTS[fi].id] = true; }
+        }
+        st.alarm.fired[todayKey()] = keep;
+      }
+    }
+    if (saved.v !== STORE_VERSION) { migrated = true; }
     if (saved.meds && typeof saved.meds === "object") {
       for (var i = 0; i < SLOTS.length; i++) {
         var key = SLOTS[i].id;
@@ -556,7 +694,6 @@
           migrated = true;
         }
       }
-      if (saved.v !== STORE_VERSION) { migrated = true; }
     }
     if (saved.places && typeof saved.places.length === "number") {
       st.places = [];
@@ -697,7 +834,7 @@
       var done = slotDone(slot.id);
       var addLabel = slot.label + " 약 추가";
       html.push("<div class='card medcard" + (total && done === total ? " done" : "") + "' data-id='" + slot.id + "'>");
-      html.push("<div class='medhead'><span class='slot'>" + slot.label + "</span><span class='mtime'>" + slot.time + "</span></div>");
+      html.push("<div class='medhead'><span class='slot'>" + slot.label + "</span><span class='mtime'>" + clockText(timeOfSlot(slot.id)) + "</span></div>");
       if (total) {
         html.push("<p class='slotcount'>" + slotCountText(slot.id) + "</p>");
         html.push("<div class='meditems'>");
@@ -797,6 +934,7 @@
 
   function render() {
     renderHeader();
+    renderAlarm();
     renderMeds();
     renderPlaces();
     renderContacts();
@@ -842,6 +980,7 @@
     m.done = !!done;
     save();
     renderMeds();
+    if (reminderSlot === slotId && slotAllDone(slotId)) { hideReminder(); }
     return true;
   }
 
@@ -1020,7 +1159,521 @@
           list[k].done = false;
         }
       }
+      /* 지난 날의 알림 기록은 버리고 오늘 것만 남긴다 */
+      state.alarm.fired = {};
       save();
+    }
+  }
+
+  /* ---------- 약 먹을 시간 알림 ---------- */
+
+  function isTime(hhmm) {
+    return typeof hhmm === "string" && /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(hhmm);
+  }
+
+  function minutesOfTime(hhmm) {
+    if (!isTime(hhmm)) { return -1; }
+    var parts = hhmm.split(":");
+    return Number(parts[0]) * 60 + Number(parts[1]);
+  }
+
+  function timeOfSlot(slotId) {
+    var t = state && state.times ? state.times[slotId] : "";
+    return isTime(t) ? t : (defaultTimes()[slotId] || "08:00");
+  }
+
+  function slotById(slotId) {
+    for (var i = 0; i < SLOTS.length; i++) {
+      if (SLOTS[i].id === slotId) { return SLOTS[i]; }
+    }
+    return null;
+  }
+
+  /* 8:00 → 오전 8:00, 12:30 → 낮 12:30, 18:30 → 오후 6:30 */
+  function clockText(hhmm) {
+    var min = minutesOfTime(hhmm);
+    if (min < 0) { return String(hhmm || ""); }
+    var h = Math.floor(min / 60);
+    var m = min % 60;
+    var ahead = "오전";
+    var hh = h;
+    if (h === 0) { hh = 12; }
+    else if (h === 12) { ahead = "낮"; hh = 12; }
+    else if (h > 12) { ahead = "오후"; hh = h - 12; }
+    return ahead + " " + hh + ":" + pad(m);
+  }
+
+  function slotMedNames(slotId) {
+    var list = state.meds[slotId] || [];
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      out.push(list[i].name && list[i].name.length ? list[i].name : "이름을 적지 않은 약");
+    }
+    return out;
+  }
+
+  function slotHasNamed(slotId) {
+    var list = state.meds[slotId] || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].name && list[i].name.length) { return true; }
+    }
+    return false;
+  }
+
+  function slotAllDone(slotId) {
+    var list = state.meds[slotId] || [];
+    if (!list.length) { return false; }
+    for (var i = 0; i < list.length; i++) {
+      if (!list[i].done) { return false; }
+    }
+    return true;
+  }
+
+  function firedMap(day) {
+    if (!state.alarm || typeof state.alarm !== "object") { state.alarm = { on: false, fired: {} }; }
+    if (!state.alarm.fired || typeof state.alarm.fired !== "object") { state.alarm.fired = {}; }
+    if (!state.alarm.fired[day] || typeof state.alarm.fired[day] !== "object") { state.alarm.fired[day] = {}; }
+    return state.alarm.fired[day];
+  }
+
+  function wasFired(day, slotId) {
+    return !!firedMap(day)[slotId];
+  }
+
+  function markFired(day, slotId) {
+    firedMap(day)[slotId] = true;
+  }
+
+  function startTicker() {
+    if (alarmTimer) { return; }
+    alarmTimer = setInterval(function () {
+      checkReminders(new Date());
+    }, ALARM_TICK_MS);
+  }
+
+  function stopTicker() {
+    if (alarmTimer) {
+      clearInterval(alarmTimer);
+      alarmTimer = null;
+    }
+  }
+
+  function setAlarmOn(on) {
+    state.alarm.on = !!on;
+    if (state.alarm.on) {
+      ensureAudio();
+      startTicker();
+    } else {
+      stopTicker();
+      hideReminder();
+      snoozeUntil = {};
+    }
+    save();
+    renderAlarm();
+    return state.alarm.on;
+  }
+
+  function setSlotTime(slotId, hhmm) {
+    if (!state.meds[slotId] || !slotById(slotId)) { return false; }
+    var v = String(hhmm === null || hhmm === undefined ? "" : hhmm).slice(0, 5);
+    if (!isTime(v)) { return false; }
+    state.times[slotId] = v;
+    var map = firedMap(todayKey());
+    delete map[slotId];
+    delete snoozeUntil[slotId];
+    save();
+    renderMeds();
+    renderAlarm();
+    return true;
+  }
+
+  /* 지금 시각과 시간대 설정 시각을 비교해 알림을 띄운다.
+     한 시간대는 하루에 한 번만 울리고, 약을 다 드셨거나 그 시간대에 약이 없으면 울리지 않는다. */
+  function checkReminders(now) {
+    var d = now instanceof Date ? now : new Date();
+    if (!state || !state.alarm || !state.alarm.on) { return null; }
+    if (reminderSlot) { return reminderSlot; }
+    var day = todayKey(d);
+    var nowMin = d.getHours() * 60 + d.getMinutes();
+    for (var i = 0; i < SLOTS.length; i++) {
+      var id = SLOTS[i].id;
+      var list = state.meds[id] || [];
+      if (!list.length) { continue; }
+      if (slotAllDone(id)) { continue; }
+      if (wasFired(day, id)) { continue; }
+      var due = snoozeUntil[id];
+      if (due) {
+        if (d.getTime() < due) { continue; }
+        delete snoozeUntil[id];
+        showReminder(id, d, false);
+        return id;
+      }
+      var target = minutesOfTime(timeOfSlot(id));
+      if (nowMin < target || nowMin >= target + ALARM_WINDOW_MIN) { continue; }
+      showReminder(id, d, false);
+      return id;
+    }
+    return null;
+  }
+
+  function reminderHtml(slotId) {
+    var list = state.meds[slotId] || [];
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var name = list[i].name && list[i].name.length ? list[i].name : "이름을 적지 않은 약";
+      out.push("<li" + (list[i].done ? " class='done'" : "") + ">");
+      out.push("<span class='rltick' aria-hidden='true'>" + (list[i].done ? "✓" : "○") + "</span>");
+      out.push("<span class='rlname'>" + esc(name) + "</span></li>");
+    }
+    if (!out.length) {
+      out.push("<li><span class='rltick' aria-hidden='true'>○</span><span class='rlname'>적어 두신 약이 없어요.</span></li>");
+    }
+    return out.join("");
+  }
+
+  function showReminder(slotId, when, demo) {
+    var slot = slotById(slotId);
+    if (!slot) { return false; }
+    reminderSlot = slotId;
+    reminderDemo = !!demo;
+    var d = when instanceof Date ? when : new Date();
+    document.getElementById("reminderWhen").textContent = slot.label + " " + clockText(timeOfSlot(slotId));
+    document.getElementById("reminderTag").textContent = demo ? "미리 듣기" : "잊지 마세요";
+    document.getElementById("reminderTitle").textContent = slot.label + " 약 드실 시간이에요";
+    document.getElementById("reminderList").innerHTML = reminderHtml(slotId);
+    var box = document.getElementById("reminder");
+    box.className = "reminder show";
+    box.removeAttribute("hidden");
+    try { document.body.style.overflow = "hidden"; } catch (e) {}
+    if (!demo) {
+      markFired(todayKey(d), slotId);
+      save();
+    }
+    try {
+      var take = document.getElementById("btnTake");
+      if (take && take.focus) { take.focus(); }
+    } catch (e) {}
+    announce(slotId);
+    return true;
+  }
+
+  function hideReminder() {
+    reminderSlot = null;
+    reminderDemo = false;
+    var box = document.getElementById("reminder");
+    if (box) {
+      box.className = "reminder";
+      box.setAttribute("hidden", "hidden");
+    }
+    try { document.body.style.overflow = ""; } catch (e) {}
+  }
+
+  function takeReminder() {
+    var id = reminderSlot;
+    var demo = reminderDemo;
+    hideReminder();
+    if (!id) { return false; }
+    if (demo) {
+      toast("미리 듣기였어요. 실제 기록은 바뀌지 않았어요.");
+      return true;
+    }
+    var list = state.meds[id] || [];
+    for (var i = 0; i < list.length; i++) { list[i].done = true; }
+    save();
+    renderMeds();
+    var slot = slotById(id);
+    toast((slot ? slot.label + " 약을" : "약을") + " 드신 것으로 체크했어요.");
+    return true;
+  }
+
+  function snoozeReminder(now) {
+    var id = reminderSlot;
+    var demo = reminderDemo;
+    hideReminder();
+    if (!id) { return false; }
+    if (demo) {
+      toast("미리 듣기였어요. 10분 뒤에 다시 알리는 것은 실제 알림에서 해 드려요.");
+      return true;
+    }
+    var d = now instanceof Date ? now : new Date();
+    snoozeUntil[id] = d.getTime() + SNOOZE_MIN * 60 * 1000;
+    var map = firedMap(todayKey());
+    delete map[id];
+    save();
+    toast(SNOOZE_MIN + "분 뒤에 다시 알려 드릴게요.");
+    return true;
+  }
+
+  function quietReminder() {
+    var demo = reminderDemo;
+    hideReminder();
+    toast(demo ? "미리 듣기였어요. 실제 기록은 바뀌지 않았어요." : "오늘은 이 시간 알림을 그만 보낼게요. 내일 다시 알려 드려요.");
+    return true;
+  }
+
+  function nextSlotId(d) {
+    var nowMin = d.getHours() * 60 + d.getMinutes();
+    var best = null;
+    var bestGap = 99999;
+    for (var i = 0; i < SLOTS.length; i++) {
+      var gap = minutesOfTime(timeOfSlot(SLOTS[i].id)) - nowMin;
+      if (gap < 0) { gap += 1440; }
+      if (gap < bestGap) { bestGap = gap; best = SLOTS[i].id; }
+    }
+    return best || "morning";
+  }
+
+  function testAlarm() {
+    ensureAudio();
+    var pick = nextSlotId(new Date());
+    showReminder(pick, new Date(), true);
+    return pick;
+  }
+
+  function ensureAudio() {
+    if (audioCtx) {
+      try {
+        if (audioCtx.state === "suspended" && audioCtx.resume) { audioCtx.resume(); }
+      } catch (e) {}
+      return audioCtx;
+    }
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { return null; }
+      audioCtx = new AC();
+    } catch (e) {
+      audioCtx = null;
+    }
+    return audioCtx;
+  }
+
+  /* 부드러운 차임벨 — 소리만으로도 알 수 있게 한다. */
+  function chime() {
+    var ctx = ensureAudio();
+    if (!ctx || !ctx.createOscillator) { return false; }
+    try {
+      var notes = [659.25, 783.99, 1046.5];
+      for (var i = 0; i < notes.length; i++) {
+        var t0 = ctx.currentTime + i * 0.22;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = notes[i];
+        gain.gain.setValueAtTime(0.0006, t0);
+        gain.gain.exponentialRampToValueAtTime(0.2, t0 + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0006, t0 + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + 0.6);
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function speak(text) {
+    try {
+      var ss = window.speechSynthesis;
+      var U = window.SpeechSynthesisUtterance;
+      if (!ss || !U) { return false; }
+      try { ss.cancel(); } catch (e) {}
+      var u = new U(text);
+      u.lang = "ko-KR";
+      u.rate = 0.88;
+      u.pitch = 1;
+      u.volume = 1;
+      ss.speak(u);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function announce(slotId) {
+    var slot = slotById(slotId);
+    if (!slot) { return; }
+    var names = slotMedNames(slotId);
+    var text = slot.label + " 약 드실 시간이에요.";
+    if (names.length) { text += " " + names.join(", ") + " 챙겨 드세요."; }
+    text += " 약을 드신 뒤에 지금 먹었어요 단추를 눌러 주세요.";
+    chime();
+    setTimeout(function () { speak(text); }, 700);
+  }
+
+  /* ---------- 캘린더 알림 파일(.ics) ---------- */
+
+  function icsEscape(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r?\n/g, "\\n");
+  }
+
+  /* ICS 규칙: 한 줄은 75바이트(UTF-8)까지, 넘으면 한 칸 띄우고 다음 줄로 이어 쓴다. */
+  function foldLine(line) {
+    var out = [];
+    var cur = "";
+    var used = 0;
+    var first = true;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i);
+      var code = line.charCodeAt(i);
+      var bytes = 1;
+      if (code >= 0xD800 && code <= 0xDBFF && i + 1 < line.length) {
+        ch = line.substr(i, 2);
+        code = line.charCodeAt(i + 1);
+        i++;
+        bytes = 4;
+      } else if (code > 0x7ff) {
+        bytes = 3;
+      } else if (code > 0x7f) {
+        bytes = 2;
+      }
+      var limit = first ? 75 : 74;
+      if (used + bytes > limit) {
+        out.push(cur);
+        cur = " " + ch;
+        used = 1 + bytes;
+        first = false;
+      } else {
+        cur += ch;
+        used += bytes;
+      }
+    }
+    out.push(cur);
+    return out;
+  }
+
+  function icsStamp(d) {
+    try {
+      return d.toISOString().slice(0, 19).replace(/[-:]/g, "") + "Z";
+    } catch (e) {
+      return todayKey(d).replace(/-/g, "") + "T000000Z";
+    }
+  }
+
+  /* 등록된 약이 있는 시간대마다 매일 반복되는 일정을 하나씩 만든다.
+     앱을 닫아 두어도 울리도록 -10분과 정각에 소리 알림을 함께 넣는다. */
+  function buildICS(now) {
+    var d = now instanceof Date ? now : new Date();
+    var day = todayKey(d);
+    var day8 = day.replace(/-/g, "");
+    var stamp = icsStamp(d);
+    var lines = [];
+    var events = 0;
+    lines.push("BEGIN:VCALENDAR");
+    lines.push("VERSION:2.0");
+    lines.push("PRODID:-//NeatKit Care//Parent Care Kit//KO");
+    lines.push("CALSCALE:GREGORIAN");
+    lines.push("METHOD:PUBLISH");
+    lines.push("X-WR-CALNAME:부모님 약 드실 시간");
+    for (var i = 0; i < SLOTS.length; i++) {
+      var slot = SLOTS[i];
+      if (!slotHasNamed(slot.id)) { continue; }
+      events++;
+      var hhmm = timeOfSlot(slot.id).replace(":", "");
+      var names = slotMedNames(slot.id);
+      var desc = slot.label + " 약 드실 시간이에요.";
+      if (names.length) { desc += "\n" + names.join(", "); }
+      desc += "\n\n큰 글씨 안심 키트에서 만든 알림이에요.";
+      var alarmText = slot.label + " 약 드실 시간이에요.";
+      if (names.length) { alarmText += " " + names.join(", "); }
+      lines.push("BEGIN:VEVENT");
+      lines.push("UID:neatkit-care-" + slot.id + "@neatkit-care.local");
+      lines.push("DTSTAMP:" + stamp);
+      lines.push("DTSTART:" + day8 + "T" + hhmm + "00");
+      lines.push("DURATION:PT10M");
+      lines.push("RRULE:FREQ=DAILY");
+      lines.push("SUMMARY:" + icsEscape(slot.label + " 약 드실 시간"));
+      lines.push("DESCRIPTION:" + icsEscape(desc));
+      lines.push("TRANSP:TRANSPARENT");
+      lines.push("BEGIN:VALARM");
+      lines.push("TRIGGER:-PT10M");
+      lines.push("ACTION:DISPLAY");
+      lines.push("DESCRIPTION:" + icsEscape("곧 " + alarmText));
+      lines.push("END:VALARM");
+      lines.push("BEGIN:VALARM");
+      lines.push("TRIGGER:-PT0M");
+      lines.push("ACTION:DISPLAY");
+      lines.push("DESCRIPTION:" + icsEscape(alarmText));
+      lines.push("END:VALARM");
+      lines.push("END:VEVENT");
+    }
+    lines.push("END:VCALENDAR");
+    if (!events) { return ""; }
+    var out = [];
+    for (var k = 0; k < lines.length; k++) {
+      var folded = foldLine(lines[k]);
+      for (var f = 0; f < folded.length; f++) { out.push(folded[f]); }
+    }
+    return out.join("\r\n") + "\r\n";
+  }
+
+  function downloadICS(now) {
+    var d = now instanceof Date ? now : new Date();
+    var text = buildICS(d);
+    if (!text) {
+      toast("먼저 약 이름을 하나 이상 적어 주세요. 적어 두신 약으로 알림을 만들어 드려요.");
+      return "";
+    }
+    var name = "neatkit-care-medicine-" + todayKey(d) + ".ics";
+    var saved = false;
+    try {
+      var blob = new Blob([text], { type: "text/calendar;charset=utf-8" });
+      var U = window.URL || window.webkitURL;
+      if (blob && U && U.createObjectURL) {
+        var url = U.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        saved = true;
+        setTimeout(function () {
+          try {
+            document.body.removeChild(a);
+            U.revokeObjectURL(url);
+          } catch (e) {}
+        }, 4000);
+      }
+    } catch (e) {
+      saved = false;
+    }
+    toast(saved
+      ? "내려받은 파일을 누르면 캘린더에 넣을 수 있어요."
+      : "이 브라우저에서는 파일로 저장하지 못했어요. 크롬이나 사파리에서 열어 주세요.");
+    return text;
+  }
+
+  function renderAlarm() {
+    var on = !!(state.alarm && state.alarm.on);
+    var pill = document.getElementById("alarmState");
+    if (pill) {
+      pill.textContent = on ? "켜져 있어요" : "꺼져 있어요";
+      pill.className = "alarmstate" + (on ? " on" : "");
+    }
+    var btn = document.getElementById("btnAlarm");
+    if (btn) {
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.innerHTML = on
+        ? "🔔 화면 알림 켜짐<span class='btnsub'>끄시려면 한 번 더 누르세요</span>"
+        : "🔔 화면 알림 켜기";
+    }
+    var listEl = document.getElementById("timeList");
+    if (listEl) {
+      var h = [];
+      for (var i = 0; i < SLOTS.length; i++) {
+        var s = SLOTS[i];
+        h.push("<div class='timerow'>");
+        h.push("<label class='timelabel' for='time-" + s.id + "'>" + s.label + " 약</label>");
+        h.push("<input class='timeinput' type='time' id='time-" + s.id + "' data-act='slot-time' data-id='" + s.id + "' value='" + esc(timeOfSlot(s.id)) + "' step='300'>");
+        h.push("</div>");
+      }
+      listEl.innerHTML = h.join("");
     }
   }
 
@@ -1086,6 +1739,28 @@
     }
     el = actOf(t, "reset-checks");
     if (el) { resetChecks(); return; }
+    el = actOf(t, "ics");
+    if (el) { downloadICS(); return; }
+    el = actOf(t, "alarm-toggle");
+    if (el) {
+      var onNow = !state.alarm.on;
+      setAlarmOn(onNow);
+      if (onNow) {
+        toast("화면 알림을 켰어요. 약 드실 시간이 되면 알려 드릴게요.");
+        checkReminders(new Date());
+      } else {
+        toast("화면 알림을 껐어요.");
+      }
+      return;
+    }
+    el = actOf(t, "alarm-test");
+    if (el) { testAlarm(); return; }
+    el = actOf(t, "reminder-take");
+    if (el) { takeReminder(); return; }
+    el = actOf(t, "reminder-snooze");
+    if (el) { snoozeReminder(); return; }
+    el = actOf(t, "reminder-quiet");
+    if (el) { quietReminder(); return; }
   }
 
   function onField(ev) {
@@ -1111,6 +1786,17 @@
       if (done) { renderContacts(); }
       return;
     }
+    if (act === "slot-time") {
+      if (!done) { return; }
+      var label = slotById(id);
+      if (setSlotTime(id, t.value)) {
+        toast((label ? label.label + " 약 시간을 " : "시간을 ") + clockText(state.times[id]) + "로 바꿨어요.");
+      } else {
+        toast("시간을 다시 골라 주세요.");
+        renderAlarm();
+      }
+      return;
+    }
   }
 
   var bound = false;
@@ -1130,6 +1816,18 @@
     clearPending();
     render();
     showPage("meds");
+    if (state.alarm.on) {
+      startTicker();
+      checkReminders(new Date());
+    } else {
+      stopTicker();
+    }
+    if (!boot.watched && document.addEventListener) {
+      boot.watched = true;
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) { checkReminders(new Date()); }
+      }, false);
+    }
   }
 
   window.NK = {
@@ -1150,8 +1848,7 @@
     setMedName: setMedName,
     addMed: addMed,
     removeMed: removeMed,
-    resetChecks: resetChecks,
-    addPlace: addPlace,
+    resetChecks: resetChecks,    addPlace: addPlace,
     setPlace: setPlace,
     setPlaceKind: setPlaceKind,
     removePlace: removePlace,
@@ -1160,7 +1857,23 @@
     removeContact: removeContact,
     showPage: showPage,
     render: render,
-    boot: boot
+    boot: boot,
+    clockText: clockText,
+    timeOfSlot: timeOfSlot,
+    isTime: isTime,
+    setSlotTime: setSlotTime,
+    setAlarmOn: setAlarmOn,
+    checkReminders: checkReminders,
+    showReminder: showReminder,
+    hideReminder: hideReminder,
+    testAlarm: testAlarm,
+    takeReminder: takeReminder,
+    snoozeReminder: snoozeReminder,
+    quietReminder: quietReminder,
+    getReminder: function () { return { slot: reminderSlot, demo: reminderDemo }; },
+    buildICS: buildICS,
+    downloadICS: downloadICS,
+    foldLine: foldLine
   };
 
   if (document.readyState === "loading") {
