@@ -1191,7 +1191,7 @@
     return null;
   }
 
-  /* 8:00 → 오전 8:00, 12:30 → 낮 12:30, 18:30 → 오후 6:30 */
+  /* 8:00 → 오전 8:00, 12:30 → 오후 12:30(휴대폰 시계 표기와 맞춤), 18:30 → 오후 6:30 */
   function clockText(hhmm) {
     var min = minutesOfTime(hhmm);
     if (min < 0) { return String(hhmm || ""); }
@@ -1200,7 +1200,7 @@
     var ahead = "오전";
     var hh = h;
     if (h === 0) { hh = 12; }
-    else if (h === 12) { ahead = "낮"; hh = 12; }
+    else if (h === 12) { ahead = "오후"; hh = 12; }
     else if (h > 12) { ahead = "오후"; hh = h - 12; }
     return ahead + " " + hh + ":" + pad(m);
   }
