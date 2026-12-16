@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeatKit — 프리랜서 세금통장 OS</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <style>
 :root{
   --ink:#0E1B2C; --ink-2:#33415C; --muted:#6B7A90; --line:#E3E8EF;
@@ -31,9 +36,10 @@ input,select,textarea{font-family:inherit; font-size:15px; color:var(--ink)}
 }
 .top-inner{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .mark{
-  width:38px;height:38px;border-radius:10px;background:var(--gold);
-  display:flex;align-items:center;justify-content:center;color:#12233F;font-weight:800;font-size:17px;flex:0 0 auto;
+  width:38px;height:38px;border-radius:10px;background:#F5F6F8;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
 }
+.mark .brandmark{ width:34px;height:34px;display:block; }
 .brand-name{font-size:17px;font-weight:800;letter-spacing:-0.02em}
 .brand-sub{font-size:12.5px;color:#B9C6DA;margin-top:1px}
 .top-spacer{flex:1 1 auto}
@@ -166,7 +172,7 @@ dialog::backdrop{background:rgba(9,20,38,.45)}
 <body>
 <header class="top">
   <div class="top-inner">
-    <div class="mark">₩</div>
+    <div class="mark"><svg class="brandmark" viewBox="-14 -14 128 128" aria-hidden="true" focusable="false"><rect x="0" y="0" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="56.5" y="0" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="0" y="56.5" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="56.5" y="56.5" width="43.5" height="43.5" rx="12" fill="#2563EB"/><polyline points="66,79 74.5,87.5 90.5,68.5" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div>
       <div class="brand-name" id="brandName">NeatKit — 프리랜서 세금통장 OS</div>
       <div class="brand-sub" id="brandSub"></div>

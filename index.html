@@ -6,6 +6,11 @@
 <title>NeatKit — 무료 체험 허브 | Work · Kids · Care</title>
 <meta name="description" content="NeatKit의 무료 체험판을 바로 열어볼 수 있는 허브입니다. 프리랜서 세금통장(Work), 아이 이름 맞춤 학습지(Kids), 부모님 큰 글씨 복약 체크(Care) 세 가지를 설치 없이 무료로 써보세요.">
 <meta name="theme-color" content="#12233F">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <meta property="og:title" content="NeatKit — 무료 체험 허브">
 <meta property="og:description" content="설치 없이 브라우저에서 바로 쓰는 NeatKit 무료 체험 3종: 세금통장 · 이름 학습지 · 부모님 복약 체크">
 <meta property="og:type" content="website">
@@ -33,9 +38,9 @@
   }
   .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px}
   .brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px; font-size:19px}
-  .brand .dot{
-    width:26px;height:26px;border-radius:8px;background:var(--gold);
-    display:inline-flex;align-items:center;justify-content:center;color:var(--navy);font-size:14px;font-weight:900;
+  .brand .brandmark{
+    width:28px;height:28px;border-radius:8px;background:#F5F6F8;
+    display:block;flex:0 0 auto;
   }
   .top .mail{font-size:13px;color:#B9C6DA;text-decoration:none}
   .top .mail:hover{color:#fff;text-decoration:underline}
@@ -112,7 +117,7 @@
 
 <header class="top">
   <div class="wrap">
-    <div class="brand"><span class="dot">N</span>NeatKit</div>
+    <div class="brand"><svg class="brandmark" viewBox="-14 -14 128 128" aria-hidden="true" focusable="false"><rect x="0" y="0" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="56.5" y="0" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="0" y="56.5" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="56.5" y="56.5" width="43.5" height="43.5" rx="12" fill="#2563EB"/><polyline points="66,79 74.5,87.5 90.5,68.5" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>NeatKit</div>
     <a class="mail" href="mailto:neatkit.hq@gmail.com">neatkit.hq@gmail.com</a>
   </div>
 </header>

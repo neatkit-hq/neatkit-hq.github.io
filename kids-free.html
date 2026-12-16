@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NeatKit Kids 무료 맛보기 · 우리 아이 이름 학습지 3장</title>
 <meta name="description" content="아이 이름을 넣으면 맞춤 학습지 3장을 무료로 만들 수 있습니다. 한글 따라쓰기·숫자·칭찬 상장을 바로 인쇄해 보세요.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <style>
 /* NeatKit Kids — 학습지 생성기 공통 스타일 (외부 자원 없음) */
 :root {
@@ -45,8 +50,9 @@ button, input, select { font-family: inherit; }
 .brand { display: flex; align-items: center; gap: 11px; }
 .brand-logo {
   width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-  background: linear-gradient(140deg, var(--coral), #f0903f); color: #fff; font-weight: 800; font-size: 19px;
+  background: #F5F6F8;
 }
+.brand-logo .brandmark { width: 36px; height: 36px; display: block; }
 .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -0.2px; }
 .brand-name span { font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 6px; }
 .topbar .tb-right { display: flex; align-items: center; gap: 10px; }
@@ -327,7 +333,7 @@ button, input, select { font-family: inherit; }
 <body>
 <header class="topbar">
   <div class="brand">
-    <div class="brand-logo" aria-hidden="true">N</div>
+    <div class="brand-logo"><svg class="brandmark" viewBox="-14 -14 128 128" aria-hidden="true" focusable="false"><rect x="0" y="0" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="56.5" y="0" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="0" y="56.5" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="56.5" y="56.5" width="43.5" height="43.5" rx="12" fill="#2563EB"/><polyline points="66,79 74.5,87.5 90.5,68.5" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div class="brand-name">NeatKit Kids <span>무료 맛보기</span></div>
   </div>
   <div class="tb-right">

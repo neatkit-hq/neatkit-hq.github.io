@@ -8,6 +8,11 @@
 <meta name="apple-mobile-web-app-title" content="큰 글씨 안심 키트">
 <meta name="format-detection" content="telephone=yes">
 <title>큰 글씨 안심 키트 | 오늘 약과 비상연락처</title>
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <style>
   :root{
     --navy:#10305a;
@@ -59,6 +64,11 @@
     font-size:var(--fs-sm); font-weight:700; color:#cfdcf0;
   }
   .brandline b{ color:#fff; font-size:var(--fs-sm); }
+  .brandline .bl-left{ display:flex; align-items:center; gap:8px; }
+  .brandline .brandmark{
+    width:26px; height:26px; border-radius:7px; background:#F5F6F8;
+    display:block; flex:0 0 auto;
+  }
   .todaydate{
     margin-top:4px;
     font-size:var(--fs-lg);
@@ -420,7 +430,7 @@
 <body>
 
 <header class="topbar">
-  <div class="brandline"><b>큰 글씨 안심 키트</b><span>NeatKit Care</span></div>
+  <div class="brandline"><span class="bl-left"><svg class="brandmark" viewBox="-14 -14 128 128" aria-hidden="true" focusable="false"><rect x="0" y="0" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="56.5" y="0" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="0" y="56.5" width="43.5" height="43.5" rx="12" fill="#111827"/><rect x="56.5" y="56.5" width="43.5" height="43.5" rx="12" fill="#2563EB"/><polyline points="66,79 74.5,87.5 90.5,68.5" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>큰 글씨 안심 키트</b></span><span>NeatKit Care</span></div>
   <div class="todaydate" id="todayDate">오늘</div>
   <div class="fontrow" role="group" aria-label="글씨 크기 고르기">
     <span class="label">글씨 크기</span>
