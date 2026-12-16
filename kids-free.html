@@ -376,9 +376,9 @@ button, input, select { font-family: inherit; }
 
 <div class="upsell noprint">
   <div class="u-txt">
-    맛보기는 3장까지예요. <b>풀팩은 학습지 9장 + 30쪽 워크북 PDF</b>까지 들어 있습니다. <span style="opacity:.75">정가 12,900원 → 출시 특가 7,900원</span>
+    맛보기는 3장까지예요. <b>풀팩은 학습지 9장 + 30쪽 워크북 PDF</b>까지 들어 있습니다. <span style="opacity:.75">정가 12,900원 → 출시 특가 8,000원</span>
   </div>
-  <button class="btn" id="btnBuy" type="button">풀팩 7,900원</button>
+  <button class="btn" id="btnBuy" type="button">풀팩 8,000원</button>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -959,7 +959,7 @@ button, input, select { font-family: inherit; }
       date: deriveDate(),
       include: { gana: false, words: false, color: false, cert: true },
       only: ["hangul", "numbers", "cert"],
-      footerBrand: "NeatKit Kids 맛보기 · 풀팩 7,900원 (정가 12,900원)"
+      footerBrand: "NeatKit Kids 맛보기 · 풀팩 8,000원 (정가 12,900원)"
     });
     $("sheets").innerHTML = out.html;
     var label = $("sampleLabel");
@@ -1004,7 +1004,7 @@ button, input, select { font-family: inherit; }
       toast("인쇄 창에서 ‘PDF로 저장’을 고르면 파일로도 저장돼요.");
     });
     $("btnBuy").addEventListener("click", function () {
-      toast("크몽에서 ‘니트킷 학습지’를 검색하면 풀팩을 받을 수 있어요. (7,900원)");
+      toast("풀팩(8,000원)은 크몽에 지금 심사 중이에요. 승인되면 이 버튼이 크몽 구매 페이지로 바로 열립니다.");
     });
   }
 
