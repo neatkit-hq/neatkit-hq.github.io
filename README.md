@@ -10,5 +10,14 @@
 | `care-test.html` | 부모님 큰 글씨 복약 체크 웹앱 | `products/silver-04/parent-care-webapp.html` |
 
 세 페이지 모두 외부 요청·외부 에셋 없는 단일 HTML 파일이며, 입력값은 방문자 기기의 브라우저(localStorage)에만 저장됩니다.
-정식판 구매: <https://neatkit8.gumroad.com/l/freelance-tax-vault-2026>
+
+## 판매·의뢰 (2026-12-17 기준)
+
+| 상품 | 채널 | 가격 | 링크 |
+|---|---|---|---|
+| 1호 프리랜서 세금통장 OS (정식판) | Gumroad | US$19 | <https://neatkit8.gumroad.com/l/freelance-tax-vault-2026> |
+| 2호 맞춤 엑셀·업무 자동화 제작 대행 | 크몽 `#919383` | 79,000원~ | <https://kmong.com/gig/919383> |
+| 5호 AI 제품컷 + 15초 숏폼 광고 영상 | 크몽 `#926633` | 39,000원~ | <https://kmong.com/gig/926633> |
+
+크몽 1·3·4호(`#919311`·`#919601`·`#919648`)는 승인 대기 중이며, 승인되면 `index.html`에 카드를 추가합니다.
 문의: neatkit.hq@gmail.com
