@@ -1038,7 +1038,10 @@ button, input, select, textarea { font-family: inherit; }
       var saved = JSON.parse(raw);
       if (saved && typeof saved === "object") {
         FIELDS.forEach(function (k) {
-          if (typeof saved[k] === "string") state[k] = saved[k];
+          if (typeof saved[k] === "string") {
+            if ((k === "timeIn" || k === "timeOut") && !saved[k]) return;
+            state[k] = saved[k];
+          }
         });
         if (saved.theme && window.NK.THEMES[saved.theme]) state.theme = saved.theme;
       }
