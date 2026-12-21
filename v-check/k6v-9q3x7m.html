@@ -347,6 +347,13 @@ button, input, select, textarea { font-family: inherit; }
 }
 .tag-sm .tag-cls.em { color: var(--tc2); font-weight: 700; }
 
+/* 맛보기 샘플 시트: 라벨을 크게 12장으로 보여 줍니다 */
+.tag-grid.sample-grid { grid-template-columns: repeat(3, 1fr); gap: 2.6mm; }
+.tag-grid.sample-grid .tag-sm { height: 50mm; border-radius: 2.6mm; padding-top: 1.6mm; }
+.tag-grid.sample-grid .tag-sm::before { height: 2.8mm; border-radius: 2.4mm 2.4mm 0 0; }
+.tag-grid.sample-grid .tag-sm .tag-name { font-size: 22pt; letter-spacing: -0.6pt; }
+.tag-grid.sample-grid .tag-sm .tag-cls { font-size: 8.6pt; margin-top: 1.2mm; }
+
 /* ------------------------------------------------------------------ 맛보기 전용 */
 .sample-note {
   max-width: 900px; margin: 0 auto 18px; padding: 14px 16px; border-radius: 12px;
@@ -970,7 +977,7 @@ button, input, select, textarea { font-family: inherit; }
     var name = cleanName(raw.name) || "우리 아이";
     var c = { name: name, cls: "", theme: { key: tk, label: t.label, c: t.c, c2: t.c2, soft: t.soft, icon: t.icon } };
     var smalls = "";
-    for (var i = 0; i < 15; i++) {
+    for (var i = 0; i < 12; i++) {
       smalls += '<div class="tag-sm"><b class="tag-name">' + esc(name) + '</b><i class="tag-cls">미리보기</i></div>';
     }
     var html = '<section class="sheet sample-sheet" data-sheet="preview-labels" style="' + themeVars(c) + '"><div class="sheet-inner">' +
