@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NeatKit Care · 시니어 큰 글씨 인지활동지 100일 생성기</title>
+<meta name="description" content="어르신 성함과 날짜, 일차를 넣으면 큰 숫자 계산, 속담, 초성 퀴즈, 지남력, 기억 회상, 시계 읽기, 분류, 미로까지 10가지 인지활동과 정답지 A4 4장이 바로 만들어집니다.">
+<style>
+/* NeatKit Care 7호 — 시니어 큰 글씨 인지활동지 100일 생성기 (외부 자원 없음) */
+:root {
+  --ink: #12233f;
+  --ink2: #33415c;
+  --muted: #6b7a90;
+  --line: #dfe6f0;
+  --line2: #eef2f8;
+  --paper: #ffffff;
+  --shell: #eef1f7;
+  --care: #0e7c6b;
+  --care2: #0a5d50;
+  --gold: #c79a3c;
+  --radius: 14px;
+  --font: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Nanum Gothic", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--shell);
+  -webkit-font-smoothing: antialiased;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  word-break: keep-all;
+  line-height: 1.55;
+}
+button, input, select, textarea { font-family: inherit; }
+
+/* ------------------------------------------------------------------ 화면 틀 */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 26px; background: #fff; border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 30;
+}
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-logo {
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(140deg, var(--care), #14967f); color: #fff; font-weight: 800; font-size: 19px;
+}
+.brand-name { font-weight: 800; font-size: 17px; letter-spacing: -0.2px; }
+.brand-name span { font-weight: 500; color: var(--muted); font-size: 12px; margin-left: 6px; }
+.topbar .tb-right { display: flex; align-items: center; gap: 10px; }
+.tb-note { font-size: 12px; color: var(--muted); }
+
+.app { display: flex; align-items: flex-start; gap: 0; }
+.panel {
+  width: 360px; flex: 0 0 360px; padding: 20px 20px 44px;
+  background: #fff; border-right: 1px solid var(--line);
+  position: sticky; top: 69px; max-height: calc(100vh - 69px); overflow-y: auto;
+}
+.panel h1 { font-size: 19px; margin: 0 0 4px; letter-spacing: -0.4px; line-height: 1.35; }
+.panel .lede { font-size: 12.5px; color: var(--muted); margin: 0 0 18px; line-height: 1.6; }
+.field { margin-bottom: 15px; }
+.field > label, .field > .flabel { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink2); margin-bottom: 6px; }
+.field .hint, .panel .hint { font-size: 11.5px; color: var(--muted); margin: 5px 0 0; line-height: 1.5; }
+.row2 { display: flex; gap: 8px; }
+.row2 .field { flex: 1 1 0; min-width: 0; margin-bottom: 0; }
+.input, .select {
+  width: 100%; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 10px;
+  font-size: 14.5px; color: var(--ink); background: #fff; outline: none; transition: border-color .15s;
+}
+.input:focus, .select:focus { border-color: var(--care); }
+.input.bad { border-color: #dd5a44; background: #fff7f5; }
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+  border: 1.5px solid var(--line); background: #fff; border-radius: 999px; cursor: pointer;
+  font-size: 13px; font-weight: 700; color: var(--ink2); transition: all .12s;
+}
+.chip:hover { border-color: #c8d2e2; }
+.chip[aria-pressed="true"] { border-width: 2px; border-color: var(--care); background: #eef8f6; color: var(--ink); }
+.org-fields { padding: 12px 12px 2px; border: 1.5px dashed var(--line); border-radius: 12px; background: #fafcfc; margin-bottom: 15px; }
+.org-fields .field { margin-bottom: 10px; }
+.seed-row { display: flex; gap: 8px; }
+.seed-row .input { flex: 1 1 0; min-width: 0; }
+.seed-row .btn { flex: 0 0 auto; padding: 10px 14px; font-size: 13px; border-radius: 10px; }
+.actions { display: flex; gap: 8px; margin-top: 20px; }
+.btn {
+  flex: 1; padding: 12px 14px; border-radius: 11px; border: 1.5px solid var(--ink);
+  background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: transform .08s, background .12s;
+}
+.btn:hover { background: #1d3558; }
+.btn:active { transform: translateY(1px); }
+.btn.ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--ink2); background: #f8fafc; }
+.btn.full { width: 100%; flex: none; }
+.panel-foot { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+.count-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #e6f4f1; color: #0a5d50; font-size: 11.5px; font-weight: 700; }
+
+/* ------------------------------------------------------------------ 작업 영역 */
+.stage { flex: 1; min-width: 0; padding: 26px 22px 70px; }
+.stage-head { max-width: 900px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.stage-head h2 { font-size: 14px; margin: 0; color: var(--ink2); font-weight: 700; }
+.sheets { zoom: 0.62; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+@supports not (zoom: 1) { .sheets { transform: scale(.62); transform-origin: top center; } }
+
+/* ------------------------------------------------------------------ A4 활동지 (흑백 고대비) */
+.sheet {
+  width: 210mm; height: 297mm; background: #fff; position: relative;
+  box-shadow: 0 10px 30px rgba(21, 38, 66, 0.14), 0 1px 3px rgba(21, 38, 66, 0.12);
+  overflow: hidden; color: #000; border-radius: 2mm;
+}
+.sheet-inner {
+  height: 100%; padding: 9mm 11mm 6mm; display: flex; flex-direction: column;
+  font-size: 20pt; line-height: 1.45; color: #000;
+}
+.s-head {
+  display: flex; align-items: center; gap: 3.5mm;
+  padding-bottom: 2.2mm; border-bottom: 0.8mm solid #000; flex: 0 0 auto;
+}
+.s-brand { display: flex; align-items: center; gap: 2mm; flex: 0 0 auto; }
+.s-mark {
+  width: 9.5mm; height: 9.5mm; border-radius: 2.4mm; border: 0.6mm solid #000;
+  display: grid; place-items: center; font-weight: 800; font-size: 17pt; line-height: 1;
+}
+.s-brandtxt { display: flex; flex-direction: column; line-height: 1.12; }
+.s-brandtxt b { font-size: 12.5pt; letter-spacing: -0.2pt; }
+.s-brandtxt i { font-style: normal; font-size: 9.5pt; font-weight: 600; }
+.s-titles { flex: 1 1 auto; min-width: 0; }
+.s-title { font-size: 18.5pt; margin: 0; font-weight: 800; letter-spacing: -0.5pt; line-height: 1.15; }
+.s-sub { font-size: 11pt; margin: 0.8mm 0 0; font-weight: 600; line-height: 1.3; }
+.s-meta { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1.4mm; }
+.s-name { font-size: 14pt; font-weight: 600; white-space: nowrap; }
+.s-name b { font-size: 16.5pt; font-weight: 800; }
+.s-chip { font-size: 10.5pt; font-weight: 700; border: 0.5mm solid #000; padding: 0.5mm 3mm; border-radius: 999px; white-space: nowrap; line-height: 1.3; }
+.name-line { display: inline-block; min-width: 30mm; border-bottom: 0.5mm solid #000; height: 5mm; vertical-align: -0.5mm; }
+.s-org { font-size: 11.5pt; font-weight: 600; padding-top: 1.4mm; line-height: 1.35; flex: 0 0 auto; }
+.s-org b { font-weight: 800; }
+.s-org .sep { margin: 0 2mm; }
+.s-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 4mm;
+  margin-top: auto; padding-top: 2.2mm; border-top: 0.3mm solid #000;
+  font-size: 9.5pt; font-weight: 600; flex: 0 0 auto;
+}
+
+/* 블록 */
+.blocks { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 2.5mm; padding-top: 1.8mm; }
+.block {
+  flex: 1 1 auto; display: flex; flex-direction: column; justify-content: center;
+  border-top: 0.5mm solid #000; padding-top: 1.8mm;
+}
+.block:first-child { border-top: none; padding-top: 0; }
+.b-head { display: flex; align-items: center; gap: 2.6mm; flex: 0 0 auto; }
+.b-num {
+  width: 9.5mm; height: 9.5mm; flex: 0 0 auto; border: 0.6mm solid #000; border-radius: 2mm;
+  display: grid; place-items: center; font-weight: 800; font-size: 18pt; line-height: 1;
+}
+.b-head h3 { margin: 0; font-size: 20pt; font-weight: 800; letter-spacing: -0.4pt; line-height: 1.2; }
+.b-body { margin-top: 1.4mm; font-size: 20pt; line-height: 1.45; }
+
+.qno {
+  display: inline-grid; place-items: center; width: 8mm; height: 8mm; flex: 0 0 auto;
+  border: 0.45mm solid #000; border-radius: 50%; font-weight: 800; font-size: 15pt; line-height: 1;
+  vertical-align: middle;
+}
+.qno.sm { width: 6.8mm; height: 6.8mm; font-size: 13pt; }
+.tag {
+  display: inline-block; border: 0.45mm solid #000; border-radius: 1.5mm; padding: 0.2mm 2.2mm;
+  font-size: 13pt; font-weight: 800; white-space: nowrap; line-height: 1.35; flex: 0 0 auto;
+}
+.inst { margin: 0 0 1.6mm; font-size: 20pt; font-weight: 600; line-height: 1.4; }
+.inst.sm { font-size: 20pt; margin-bottom: 1.2mm; }
+.sheet .hint { margin: 0.6mm 0 1mm 13mm; font-size: 20pt; line-height: 1.35; }
+.sheet .hint b { font-weight: 800; }
+.paren { font-weight: 800; }
+
+.blank {
+  display: inline-block; height: 1.02em; min-width: 26mm; border-bottom: 0.5mm solid #000;
+  vertical-align: -0.16em; margin: 0 1mm;
+}
+.blank.w12 { min-width: 12mm; }
+.blank.w14 { min-width: 14mm; }
+.blank.w16 { min-width: 16mm; }
+.blank.w18 { min-width: 18mm; }
+.blank.w22 { min-width: 22mm; }
+.blank.w24 { min-width: 24mm; }
+.blank.w30 { min-width: 30mm; }
+.blank.w34 { min-width: 34mm; }
+.blank.w36 { min-width: 36mm; }
+.blank.w44 { min-width: 44mm; }
+.blank.grow { flex: 1 1 auto; min-width: 18mm; }
+.abox {
+  display: inline-block; width: 9.5mm; height: 9.5mm; border: 0.5mm solid #000; border-radius: 1.5mm;
+  vertical-align: -0.14em; margin: 0 1.2mm; background: #fff;
+}
+.wline { height: 10mm; border-bottom: 0.5mm solid #000; }
+
+/* ① 계산 */
+.calc-list { display: flex; flex-direction: column; gap: 2mm; }
+.calc-row { display: flex; align-items: center; gap: 2.6mm; }
+.calc-q { flex: 1 1 auto; font-size: 21pt; font-weight: 600; line-height: 1.4; }
+
+/* ② 속담·사자성어 */
+.idiom-list { display: flex; flex-direction: column; }
+.idiom-row { display: flex; align-items: center; gap: 2.6mm; flex-wrap: wrap; }
+.idiom-q { font-size: 21pt; font-weight: 700; line-height: 1.4; }
+
+/* ③ 초성 */
+.cho-list { display: flex; flex-direction: column; gap: 2mm; }
+.cho-row { display: flex; align-items: center; gap: 2.2mm; }
+.cho-chars { font-size: 25pt; font-weight: 800; letter-spacing: 0.4pt; min-width: 30mm; white-space: nowrap; flex: 0 0 auto; }
+.cho-hint { font-size: 20pt; font-weight: 500; flex: 1 1 auto; line-height: 1.3; }
+.cho-blank { flex: 0 0 auto; }
+
+/* ④ 선 잇기·순서 찾기 */
+.link-box { display: flex; justify-content: space-between; gap: 10mm; padding: 0 2mm; }
+.link-col { display: flex; flex-direction: column; gap: 0.9mm; flex: 1 1 0; }
+.link-item { display: flex; align-items: center; gap: 2.2mm; }
+.link-item.right { justify-content: flex-start; }
+.link-no { font-size: 15pt; font-weight: 800; width: 5.5mm; flex: 0 0 auto; text-align: center; }
+.link-shape {
+  width: 11mm; height: 11mm; border: 0.55mm solid #000; border-radius: 50%; flex: 0 0 auto;
+  display: grid; place-items: center; font-size: 20pt; font-weight: 800; line-height: 1;
+}
+.link-shape.num { border-radius: 2.2mm; font-size: 16pt; }
+.dot { width: 4mm; height: 4mm; border: 0.5mm solid #000; border-radius: 50%; flex: 0 0 auto; }
+.order-src { display: flex; gap: 3.5mm; flex-wrap: wrap; margin-bottom: 3mm; }
+.num-chip {
+  display: inline-grid; place-items: center; min-width: 24mm; height: 13mm; padding: 0 3mm;
+  border: 0.55mm solid #000; border-radius: 2.4mm; font-size: 22pt; font-weight: 800; line-height: 1;
+}
+.order-ans { display: flex; align-items: center; gap: 1.4mm; flex-wrap: nowrap; }
+.order-ans .abox { margin: 0; }
+.order-ans .arrow { font-size: 18pt; font-weight: 800; }
+
+/* ⑤ 다른 글자·단어 찾기 */
+.grid { display: grid; border: 0.55mm solid #000; border-radius: 2mm; overflow: hidden; }
+.grid.g4 { grid-template-columns: repeat(4, 1fr); }
+.grid.g5 { grid-template-columns: repeat(5, 1fr); }
+.grid .cell {
+  display: grid; place-items: center; height: 10mm; border-right: 0.3mm solid #000; border-bottom: 0.3mm solid #000;
+  font-size: 22pt; font-weight: 800; line-height: 1;
+}
+.grid .cell:nth-child(4n) { border-right: none; } /* g4 last column */
+.grid.g5 .cell:nth-child(4n) { border-right: 0.3mm solid #000; }
+.grid.g5 .cell:nth-child(5n) { border-right: none; }
+.grid .cell:nth-last-child(-n+5) { border-bottom: none; }
+.grid.g4 .cell:nth-last-child(-n+5) { border-bottom: 0.3mm solid #000; }
+.grid.g4 .cell:nth-last-child(-n+4) { border-bottom: none; }
+.grid .cell.word { font-size: 20pt; height: 9.5mm; }
+
+/* ⑥ 지남력 */
+.orient-list { display: flex; flex-direction: column; gap: 1.2mm; }
+.orient-row { display: flex; align-items: center; gap: 2.6mm; }
+.orient-q { flex: 1 1 auto; font-size: 20.5pt; font-weight: 600; line-height: 1.32; }
+
+/* ⑦ 기억·회상 */
+.mem-box {
+  display: flex; align-items: center; gap: 2.4mm; flex-wrap: wrap;
+  border: 0.6mm solid #000; border-radius: 2.5mm; padding: 1.6mm 3mm;
+}
+.mem-label { font-size: 15pt; font-weight: 800; border-right: 0.45mm solid #000; padding-right: 3mm; flex: 0 0 auto; }
+.mem-card {
+  display: inline-block; border: 0.5mm solid #000; border-radius: 2mm; padding: 0.3mm 2.6mm;
+  font-size: 21.5pt; font-weight: 800; line-height: 1.2;
+}
+.mem-ans { display: grid; grid-template-columns: repeat(auto-fit, minmax(30mm, 1fr)); gap: 2mm 4mm; margin-top: 1.8mm; }
+.mem-line { display: flex; align-items: center; gap: 2mm; min-width: 0; }
+
+/* ⑧ 시계 */
+.clock-wrap { display: flex; gap: 6mm; align-items: center; }
+.clock-box { flex: 0 0 78mm; display: flex; flex-direction: column; align-items: center; gap: 1.8mm; }
+.clock { width: 43mm; height: 43mm; display: block; }
+.clock-q { display: flex; align-items: flex-start; gap: 2.2mm; font-size: 20pt; font-weight: 600; line-height: 1.3; }
+.clock-qa { display: flex; flex-direction: column; align-items: flex-start; gap: 1.2mm; }
+.clock-qa .blank { min-width: 34mm; margin-left: 0; }
+.time-list { flex: 1 1 auto; display: flex; flex-direction: column; gap: 3mm; justify-content: center; }
+.time-row { display: flex; align-items: flex-start; gap: 2.4mm; font-size: 20pt; font-weight: 600; line-height: 1.45; }
+.time-row > span { flex: 1 1 auto; }
+
+/* ⑨ 분류 */
+.word-bank {
+  display: flex; flex-wrap: wrap; gap: 1.4mm 4mm;
+  border: 0.6mm solid #000; border-radius: 2.5mm; padding: 1.8mm 3.5mm;
+}
+.wb { font-size: 21pt; font-weight: 700; line-height: 1.35; }
+.group-ans { display: flex; flex-direction: column; gap: 1.4mm; margin-top: 2mm; }
+.group-line { display: flex; align-items: center; gap: 2.4mm; font-size: 20pt; font-weight: 600; }
+.group-name { font-weight: 800; min-width: 30mm; flex: 0 0 auto; }
+.group-line .blank { flex: 1 1 auto; min-width: 40mm; }
+
+/* ⑩ 규칙·미로 */
+.maze-flex { display: flex; gap: 5mm; align-items: flex-start; }
+.maze-left { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 1.2mm; }
+.maze-cap { font-size: 14pt; font-weight: 800; line-height: 1.25; }
+.maze { width: 42mm; height: 42mm; display: block; border: none; }
+.pat-right { flex: 1 1 auto; min-width: 0; }
+.pat-row { display: flex; align-items: center; gap: 2.6mm; margin-top: 1.6mm; }
+.pat-seq { font-size: 21pt; font-weight: 700; white-space: nowrap; }
+
+/* 정답지 */
+.sheet-answer .b-head h3 { font-size: 20pt; }
+.ans-title { display: flex; align-items: baseline; gap: 4mm; margin: 3.5mm 0 0; }
+.ans-title h3 { margin: 0; font-size: 26pt; font-weight: 800; letter-spacing: -0.4pt; }
+.ans-title p { margin: 0; font-size: 13pt; font-weight: 600; }
+.blocks.ans-blocks { justify-content: flex-start; gap: 0; padding-top: 1.5mm; }
+.ans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 8mm; align-content: start; align-items: start; }
+.ans-card { border-top: 0.45mm solid #000; padding-top: 1.5mm; }
+.ans-head { display: flex; align-items: center; gap: 2mm; }
+.ans-num {
+  width: 8mm; height: 8mm; flex: 0 0 auto; border: 0.45mm solid #000; border-radius: 2mm;
+  display: grid; place-items: center; font-weight: 800; font-size: 13pt; line-height: 1;
+}
+.ans-head b { font-size: 15pt; font-weight: 800; }
+.ans-body { font-size: 13.8pt; line-height: 1.52; margin-top: 1mm; font-weight: 500; }
+.ans-body br { display: none; }
+.ans-maze-wrap { margin-top: 2mm; display: flex; align-items: center; gap: 3mm; }
+.ans-maze-label { font-size: 12pt; font-weight: 700; }
+.ans-maze-wrap .maze { width: 36mm; height: 36mm; }
+
+/* 맛보기 워터마크 */
+.sample-sheet::before, .sample-sheet::after {
+  position: absolute; left: -12%; width: 124%; text-align: center; white-space: nowrap; pointer-events: none;
+  font-weight: 800; color: rgba(0, 0, 0, 0.055); letter-spacing: 2.4mm; z-index: 3;
+}
+.sample-sheet::before {
+  content: "NeatKit Care 미리보기 · NeatKit Care 미리보기 · NeatKit Care 미리보기";
+  top: 30%; transform: rotate(-28deg); font-size: 20pt;
+}
+.sample-sheet::after {
+  content: "미리보기 · 미리보기 · 미리보기 · 미리보기 · 미리보기 · 미리보기";
+  top: 58%; transform: rotate(-28deg); font-size: 24pt;
+}
+
+/* ------------------------------------------------------------------ 맛보기 전용 */
+.sample-note {
+  max-width: 900px; margin: 0 auto 18px; padding: 14px 16px; border-radius: 12px;
+  background: #fff; border: 1px solid var(--line); font-size: 12.5px; color: var(--ink2); line-height: 1.6;
+}
+.sample-note b { color: var(--ink); }
+.upsell {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; align-items: center; gap: 16px;
+  padding: 13px 22px; background: var(--ink); color: #fff;
+}
+.upsell .u-txt { flex: 1 1 auto; font-size: 13px; line-height: 1.45; }
+.upsell .u-txt b { color: #ffd479; }
+.upsell .btn { flex: 0 0 auto; background: var(--care); border-color: var(--care); padding: 11px 20px; }
+.upsell .btn:hover { background: var(--care2); }
+.hero { max-width: 900px; margin: 0 auto 20px; }
+.hero h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.6px; line-height: 1.3; }
+.hero p { font-size: 14px; color: var(--ink2); margin: 0; line-height: 1.6; }
+.panel.slim { position: static; width: 100%; max-height: none; border: 1px solid var(--line); border-radius: 16px; margin: 0 auto 20px; padding: 18px; max-width: 900px; }
+.slim-grid { display: grid; grid-template-columns: 1.4fr auto; gap: 12px; align-items: end; }
+.toast {
+  position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(12px);
+  background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 10px; font-size: 13px;
+  opacity: 0; pointer-events: none; transition: all .2s; z-index: 60; max-width: 90vw; text-align: center;
+}
+.toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* 맛보기 잠금 카드 */
+.lock-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 900px; margin: 0 auto 26px; }
+.lock-card {
+  background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px;
+  text-align: left; display: flex; flex-direction: column; gap: 6px;
+}
+.lock-card .lk-badge { align-self: flex-start; font-size: 11px; font-weight: 800; color: #0a5d50; background: #e6f4f1; border-radius: 999px; padding: 3px 9px; }
+.lock-card h3 { margin: 0; font-size: 15px; }
+.lock-card p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.lock-card .lk-lock { font-size: 20px; }
+.lock-card button {
+  margin-top: 8px; align-self: flex-start; border: 1.5px solid var(--line); background: #fff; color: var(--ink2);
+  border-radius: 9px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.lock-card button:hover { border-color: var(--ink2); }
+.stage-slim { max-width: none; padding: 26px 22px 110px; }
+@media (max-width: 860px) {
+  .slim-grid { grid-template-columns: 1fr; }
+  .stage-slim .sheets { zoom: 0.42; }
+  .lock-row { grid-template-columns: 1fr; }
+}
+
+/* ------------------------------------------------------------------ 인쇄 */
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { background: #fff !important; }
+  .topbar, .panel, .stage-head, .upsell, .sample-note, .hero, .toast, .actions, .noprint, .lock-row { display: none !important; }
+  .app { display: block; }
+  .stage, .stage-slim { padding: 0; max-width: none; }
+  .sheets { zoom: 1 !important; transform: none !important; gap: 0; align-items: stretch; }
+  .sheet {
+    box-shadow: none !important; border-radius: 0; margin: 0; width: 210mm; height: 296.8mm;
+    page-break-after: always; break-after: page; break-inside: avoid;
+  }
+  .sheet:last-child { page-break-after: auto; break-after: auto; }
+  .sample-sheet::before, .sample-sheet::after { color: rgba(0, 0, 0, 0.06) !important; }
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-logo" aria-hidden="true">N</div>
+    <div class="brand-name">NeatKit Care <span>시니어 큰 글씨 인지활동지 100일 생성기 · 정품</span></div>
+  </div>
+  <div class="tb-right">
+    <span class="tb-note">설치 없이 브라우저에서 바로 · 인터넷 연결 없이 동작</span>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="panel">
+    <h1>매일 새로 뽑는<br>큰 글씨 인지활동지</h1>
+    <p class="lede">어르신 성함과 날짜, 일차를 넣으면 10가지 인지활동과 정답지까지 A4 4장이 바로 만들어집니다.</p>
+
+    <div class="field">
+      <label for="nameInput">어르신 성함</label>
+      <input id="nameInput" class="input" type="text" maxlength="12" placeholder="예: 김순자" autocomplete="off" enterkeyhint="done">
+      <p class="hint" id="nameHint">성함을 적으면 활동지와 정답지 전체에 들어갑니다.</p>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="dateInput">날짜</label>
+        <input id="dateInput" class="input" type="date">
+      </div>
+      <div class="field">
+        <label for="dayInput">일차 (1~100)</label>
+        <input id="dayInput" class="input" type="number" min="1" max="100" step="1" value="1" inputmode="numeric">
+      </div>
+    </div>
+    <p class="hint">날짜는 지금 날짜를 아는지 묻는 문제와 머리말에 쓰입니다. 일차를 바꾸면 그날의 새 문제가 만들어집니다.</p>
+
+    <div class="field" style="margin-top:15px">
+      <span class="flabel">사용 모드</span>
+      <div class="chips" role="group" aria-label="사용 모드">
+        <button class="chip" type="button" data-mode="home" aria-pressed="true">가정용</button>
+        <button class="chip" type="button" data-mode="org" aria-pressed="false">기관용</button>
+      </div>
+      <p class="hint">기관용은 머리말에 기관명·프로그램명·담당자 칸이 들어갑니다.</p>
+    </div>
+
+    <div class="org-fields" id="orgFields" hidden>
+      <div class="field">
+        <label for="orgInput">기관명</label>
+        <input id="orgInput" class="input" type="text" maxlength="24" placeholder="예: 행복주간보호센터" autocomplete="off">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="programInput">프로그램명</label>
+          <input id="programInput" class="input" type="text" maxlength="28" placeholder="예: 오전 인지활동" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="staffInput">담당자</label>
+          <input id="staffInput" class="input" type="text" maxlength="16" placeholder="예: 이영희" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="flabel">난이도</span>
+      <div class="chips" role="group" aria-label="난이도">
+        <button class="chip" type="button" data-diff="easy" aria-pressed="false">쉬움</button>
+        <button class="chip" type="button" data-diff="normal" aria-pressed="true">보통</button>
+        <button class="chip" type="button" data-diff="hard" aria-pressed="false">도전</button>
+      </div>
+      <p class="hint">쉬움: 한두 자리 계산과 보기 힌트 · 보통: 받아올림 계산과 뜻 힌트 · 도전: 세 자리 계산과 힌트 없는 문제</p>
+    </div>
+
+    <div class="field">
+      <label for="seedInput">문제 시드 (같은 숫자면 같은 문제)</label>
+      <div class="seed-row">
+        <input id="seedInput" class="input" type="number" min="1" max="999999" step="1" value="2026" inputmode="numeric">
+        <button class="btn ghost" id="btnShuffle" type="button">새 문제 생성</button>
+      </div>
+      <p class="hint">‘새 문제 생성’을 누르면 이 일차의 문제가 통째로 바뀝니다.</p>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" id="btnBuild" type="button">다시 만들기</button>
+      <button class="btn" id="btnPrint" type="button">인쇄 · PDF 저장</button>
+    </div>
+
+    <p class="panel-foot">
+      A4 용지 4장(문제 3장 + 정답 1장)으로 만들어집니다. 인쇄 창에서 <b>용지 A4</b>, <b>여백 없음</b>, <b>배율 100%</b>, <b>흑백</b>으로 맞춰 주세요.<br>
+      ‘PDF로 저장’을 고르면 그대로 파일이 됩니다.
+    </p>
+  </aside>
+
+  <main class="stage">
+    <div class="stage-head">
+      <h2>만들어지는 활동지 미리보기</h2>
+      <span><span class="count-badge" id="sheetCount">총 4장</span></span>
+    </div>
+    <div class="sheets" id="sheets"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* NeatKit Care 7호 — 시니어 큰 글씨 인지활동지 100일 생성기 엔진 (외부 연결 없이 동작) */
+(function (global) {
+  "use strict";
+
+  /* ---------------------------------------------------------------- 유틸 */
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch];
+    });
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtNum(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  function cleanName(raw) {
+    return String(raw || "")
+      .replace(/[^가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z\s]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, 12);
+  }
+  function cleanLine(raw, max) {
+    return String(raw || "")
+      .replace(/[<>]/g, "")
+      .replace(/\s+/g, " ")
+      .trim()
+      .slice(0, max || 24);
+  }
+  function clampDay(raw) {
+    var n = parseInt(String(raw == null ? "" : raw).replace(/[^0-9]/g, ""), 10);
+    if (!(n >= 1)) n = 1;
+    if (n > 100) n = 100;
+    return n;
+  }
+  function cleanSeed(raw) {
+    var n = parseInt(String(raw == null ? "" : raw).replace(/[^0-9]/g, ""), 10);
+    if (!(n >= 1)) n = 2026;
+    if (n > 999999) n = 999999;
+    return n;
+  }
+
+  /* ---------------------------------------------------------------- 날짜 */
+  var WD = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+  var WD_S = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function parseISODate(s) {
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s || "").trim());
+    if (!m) return null;
+    var y = parseInt(m[1], 10), mo = parseInt(m[2], 10), d = parseInt(m[3], 10);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dt = new Date(Date.UTC(y, mo - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return { y: y, m: mo, d: d, wd: dt.getUTCDay() };
+  }
+  function todayISO() {
+    var n = new Date();
+    return n.getFullYear() + "-" + pad2(n.getMonth() + 1) + "-" + pad2(n.getDate());
+  }
+  function addDays(dt, n) {
+    var t = new Date(Date.UTC(dt.y, dt.m - 1, dt.d + n));
+    return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), wd: t.getUTCDay() };
+  }
+  function fmtDateKo(dt) { return dt.y + "년 " + dt.m + "월 " + dt.d + "일 " + WD[dt.wd]; }
+  function fmtDateShort(dt) { return dt.y + "년 " + dt.m + "월 " + dt.d + "일 (" + WD_S[dt.wd] + ")"; }
+  function seasonOf(m) {
+    if (m >= 3 && m <= 5) return "봄";
+    if (m >= 6 && m <= 8) return "여름";
+    if (m >= 9 && m <= 11) return "가을";
+    return "겨울";
+  }
+  function daysInMonth(y, m) { return new Date(Date.UTC(y, m, 0)).getUTCDate(); }
+
+  /* ---------------------------------------------------------------- 난이도·모드 */
+  var DIFFS = {
+    easy: { key: "easy", label: "쉬움" },
+    normal: { key: "normal", label: "보통" },
+    hard: { key: "hard", label: "도전" }
+  };
+  var MODES = { home: "가정용", org: "기관용" };
+
+  function normalize(raw) {
+    raw = raw || {};
+    var date = parseISODate(raw.date) || parseISODate(todayISO()) || { y: 2026, m: 12, d: 21, wd: 1 };
+    var diff = DIFFS[raw.diff] ? raw.diff : "normal";
+    var mode = raw.mode === "org" ? "org" : "home";
+    var nm = cleanName(raw.name);
+    return {
+      name: nm,
+      hasName: !!nm,
+      day: clampDay(raw.day),
+      date: date,
+      diff: diff,
+      diffLabel: DIFFS[diff].label,
+      mode: mode,
+      modeLabel: MODES[mode],
+      org: cleanLine(raw.org, 24),
+      program: cleanLine(raw.program, 28),
+      staff: cleanLine(raw.staff, 16),
+      seed: cleanSeed(raw.seed)
+    };
+  }
+
+  /* ---------------------------------------------------------------- 난수 */
+  function hashStr(s) {
+    var h = 2166136261 >>> 0;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function makeRng(seedStr) {
+    var r = mulberry32(hashStr(seedStr) || 1);
+    r.int = function (lo, hi) { return lo + Math.floor(r() * (hi - lo + 1)); };
+    r.pick = function (arr) { return arr[Math.floor(r() * arr.length) % arr.length]; };
+    r.shuffle = function (arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(r() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    };
+    return r;
+  }
+  function seedString(cfg, salt) {
+    return "nk-care-07|s=" + cfg.seed + "|d=" + cfg.day + "|lv=" + cfg.diff + (salt ? "|" + salt : "");
+  }
+
+  /* ---------------------------------------------------------------- 자료: 속담 */
+  var PROVERBS = [
+    { t: "가는 말이 고와야 {오는 말이} 곱다", a: "오는 말이", m: "남에게 말을 곱게 해야 나에게도 좋은 말이 돌아온다" },
+    { t: "고생 끝에 {낙}이 온다", a: "낙", m: "어려운 일을 참고 견디면 좋은 날이 온다" },
+    { t: "낮말은 새가 듣고 {밤말은 쥐가} 듣는다", a: "밤말은 쥐가", m: "남의 흉은 어디에서든 드러난다" },
+    { t: "세 살 버릇 {여든까지} 간다", a: "여든까지", m: "어릴 때의 버릇은 늙을 때까지 고치기 어렵다" },
+    { t: "티끌 모아 {태산}", a: "태산", m: "작은 것도 모으면 큰 것이 된다" },
+    { t: "천 리 길도 {한 걸음}부터", a: "한 걸음", m: "무슨 일이든 첫걸음이 중요하다" },
+    { t: "돌다리도 {두드려} 보고 건너라", a: "두드려", m: "잘 아는 일이라도 조심해서 하라" },
+    { t: "우물 안 {개구리}", a: "개구리", m: "좁은 세상만 알고 넓은 세상을 모른다" },
+    { t: "백지장도 {맞들면} 낫다", a: "맞들면", m: "둘이 함께하면 힘이 커진다" },
+    { t: "등잔 밑이 {어둡다}", a: "어둡다", m: "가까이 있는 것을 오히려 잘 모른다" },
+    { t: "소 잃고 {외양간} 고친다", a: "외양간", m: "이미 일이 틀어진 뒤에 대비한다" },
+    { t: "발 없는 말이 {천 리} 간다", a: "천 리", m: "말은 아무리 빨리 퍼진다" },
+    { t: "가랑비에 옷 젖는 줄 {모른다}", a: "모른다", m: "작은 일이 모여 큰일이 된다" },
+    { t: "빈대 잡으려고 {초가삼간} 태운다", a: "초가삼간", m: "작은 일을 처리하려다 큰 것을 망친다" },
+    { t: "원숭이도 {나무에서} 떨어진다", a: "나무에서", m: "아무리 잘하는 사람도 실수할 수 있다" },
+    { t: "개천에서 {용} 난다", a: "용", m: "어려운 곳에서 훌륭한 사람이 나온다" },
+    { t: "누워서 {떡} 먹기", a: "떡", m: "아주 쉬운 일을 뜻한다" },
+    { t: "첫술에 {배부르랴}", a: "배부르랴", m: "처음부터 다 이루려 하지 마라" },
+    { t: "열 번 찍어 {안 넘어가는} 나무 없다", a: "안 넘어가는", m: "꾸준히 하면 반드시 이룬다" },
+    { t: "꿩 대신 {닭}", a: "닭", m: "원하던 것 대신 비슷한 것으로 대신한다" },
+    { t: "말 한 마디에 {천 냥} 빚 갚는다", a: "천 냥", m: "말을 잘하면 큰 이득을 본다" },
+    { t: "호랑이도 {제 말} 하면 온다", a: "제 말", m: "그 사람 이야기를 하면 그 사람이 온다" },
+    { t: "쇠뿔도 {단김에} 빼라", a: "단김에", m: "때가 되었을 때 바로 하라" },
+    { t: "바늘 도둑이 {소도둑} 된다", a: "소도둑", m: "작은 잘못이 큰 잘못으로 커진다" },
+    { t: "웃는 얼굴에 {침 못 뱉는다}", a: "침 못 뱉는다", m: "부드럽게 대하면 상대도 부드럽게 대한다" },
+    { t: "낫 놓고 {기역 자도} 모른다", a: "기역 자도", m: "글을 전혀 모른다" },
+    { t: "열 손가락 {깨물어} 안 아픈 손가락 없다", a: "깨물어", m: "자식은 모두 다 소중하다" },
+    { t: "물에 빠진 사람 {지푸라기}라도 잡는다", a: "지푸라기", m: "간절하면 아무것도 가리지 않는다" },
+    { t: "말 타면 {경마} 잡히고 싶다", a: "경마", m: "욕심이 끝이 없다" },
+    { t: "구슬이 서 말이라도 {꿰어야} 보배", a: "꿰어야", m: "아무리 좋은 것도 정리해야 값이 있다" },
+    { t: "방귀 뀐 놈이 {성내랴}", a: "성내랴", m: "잘못한 사람이 오히려 화를 낼 수 없다" },
+    { t: "아는 길도 {물어} 가라", a: "물어", m: "잘 아는 일도 확인하며 하라" },
+    { t: "우물에 가 {숭늉} 찾는다", a: "숭늉", m: "그 자리에 있을 리 없는 것을 찾는다" },
+    { t: "그림의 {떡}", a: "떡", m: "보기만 하고 먹지 못한다" }
+  ];
+
+  /* ---------------------------------------------------------------- 자료: 사자성어 */
+  var IDIOMS = [
+    { t: "일석{이}조", a: "이", m: "한 번에 두 가지 이익을 얻는다" },
+    { t: "일거{양}득", a: "양", m: "한 가지 일로 두 가지 이득을 얻는다" },
+    { t: "새옹{지}마", a: "지", m: "좋은 일과 나쁜 일이 번갈아 일어난다" },
+    { t: "고진{감}래", a: "감", m: "고생 끝에 즐거움이 온다" },
+    { t: "천고{마}비", a: "마", m: "가을 하늘이 높고 말이 살찐다" },
+    { t: "만수{무}강", a: "무", m: "오래오래 건강하게 지내기를 바라는 말" },
+    { t: "금상{첨}화", a: "첨", m: "좋은 일에 좋은 일이 더해진다" },
+    { t: "설상{가}상", a: "가", m: "나쁜 일에 나쁜 일이 겹친다" },
+    { t: "우공{이}산", a: "이", m: "꾸준히 하면 결국 이룬다" },
+    { t: "백발{백}중", a: "백", m: "백 번 쏘아 백 번 맞힌다" },
+    { t: "동고{동}락", a: "동", m: "함께 고생하고 함께 즐긴다" },
+    { t: "화룡{점}정", a: "점", m: "가장 중요한 부분을 마무리한다" },
+    { t: "유비{무}환", a: "무", m: "미리 준비하면 근심이 없다" },
+    { t: "십시{일}반", a: "일", m: "여러 사람이 조금씩 모아 도움" },
+    { t: "대기{만}성", a: "만", m: "큰 인물은 늦게 이루어진다" },
+    { t: "자수{성}가", a: "성", m: "스스로 노력해 일어난다" },
+    { t: "안분{지}족", a: "지", m: "분수에 만족할 줄 안다" },
+    { t: "온고{지}신", a: "지", m: "옛것을 익혀 새것을 안다" },
+    { t: "칠전{팔}기", a: "팔", m: "일곱 번 넘어져도 여덟 번 일어난다" },
+    { t: "수불{석}권", a: "석", m: "손에서 책을 놓지 않는다" },
+    { t: "형설{지}공", a: "지", m: "어려움 속에서도 공부해 이룬다" }
+  ];
+  var SYL_HINTS = ["이", "양", "지", "감", "마", "무", "첨", "가", "백", "동", "점", "환", "일", "만", "성", "족", "신", "팔", "석", "공", "락", "비", "강", "조"];
+
+  /* ---------------------------------------------------------------- 자료: 초성 */
+  var CHO = [
+    { c: "과일", cho: "ㅅㄱ", w: "사과", h: "빨갛고 아삭한 과일" },
+    { c: "과일", cho: "ㅍㄷ", w: "포도", h: "송이송이 달린 보라색 과일" },
+    { c: "과일", cho: "ㄸㄱ", w: "딸기", h: "빨갛고 새콤한 봄 과일" },
+    { c: "과일", cho: "ㅅㅂ", w: "수박", h: "여름에 먹는 크고 둥근 과일" },
+    { c: "과일", cho: "ㄱ", w: "귤", h: "겨울에 먹는 작고 노란 과일" },
+    { c: "과일", cho: "ㅂㅅㅇ", w: "복숭아", h: "여름에 먹는 달콤하고 부드러운 과일" },
+    { c: "과일", cho: "ㅊㅇ", w: "참외", h: "노랗고 달콤한 여름 과일" },
+    { c: "과일", cho: "ㅂㄴㄴ", w: "바나나", h: "노랗게 길쭉한 과일" },
+    { c: "과일", cho: "ㄱ", w: "감", h: "떫고 단단한 가을 과일" },
+    { c: "채소", cho: "ㅂㅊ", w: "배추", h: "김치의 주재료" },
+    { c: "채소", cho: "ㅇㅇ", w: "오이", h: "길쭉하고 아삭한 여름 채소" },
+    { c: "채소", cho: "ㄷㄱ", w: "당근", h: "주황색 뿌리 채소" },
+    { c: "채소", cho: "ㅅㄱㅊ", w: "시금치", h: "잎이 진한 초록색인 채소" },
+    { c: "채소", cho: "ㄱㅈ", w: "감자", h: "흙 속에서 나는 둥근 채소" },
+    { c: "채소", cho: "ㄱㅊ", w: "고추", h: "매운맛이 나는 채소" },
+    { c: "채소", cho: "ㅇㅍ", w: "양파", h: "겹겹이 쌓인 매운 채소" },
+    { c: "채소", cho: "ㅎㅂ", w: "호박", h: "노랗고 단단한 채소" },
+    { c: "채소", cho: "ㅅㅊ", w: "상추", h: "쌈으로 먹는 잎채소" },
+    { c: "음식", cho: "ㄱㅅ", w: "국수", h: "밀가루로 뽑은 국" },
+    { c: "음식", cho: "ㅁㄷ", w: "만두", h: "반달 모양 속을 채운 음식" },
+    { c: "음식", cho: "ㄸㄱ", w: "떡국", h: "설날에 먹는 국" },
+    { c: "음식", cho: "ㅂㅂㅂ", w: "비빔밥", h: "여러 재료를 섞은 밥" },
+    { c: "음식", cho: "ㅈㅊ", w: "잡채", h: "당면과 채소를 볶은 음식" },
+    { c: "음식", cho: "ㄱㅊ", w: "김치", h: "배추를 절여 담그는 반찬" },
+    { c: "음식", cho: "ㅂㄱㄱ", w: "불고기", h: "양념한 고기를 구운 음식" },
+    { c: "음식", cho: "ㅈ", w: "죽", h: "쌀에 물을 많이 넣고 끓인 음식" },
+    { c: "음식", cho: "ㅅㅍ", w: "송편", h: "추석에 먹는 반달 모양 떡" },
+    { c: "음식", cho: "ㅍㅂㅅ", w: "팥빙수", h: "여름에 먹는 얼음 간식" },
+    { c: "음식", cho: "ㅎㄸ", w: "호떡", h: "겨울에 먹는 달콤한 길거리 간식" },
+    { c: "동물", cho: "ㅎㄹㅇ", w: "호랑이", h: "산속의 맹수" },
+    { c: "동물", cho: "ㅌㄲ", w: "토끼", h: "귀가 길고 꼬리가 짧은 동물" },
+    { c: "동물", cho: "ㅋㄲㄹ", w: "코끼리", h: "코가 긴 큰 동물" },
+    { c: "동물", cho: "ㅅㅈ", w: "사자", h: "갈기가 있는 맹수" },
+    { c: "동물", cho: "ㅊㅅ", w: "참새", h: "작고 갈색인 새" },
+    { c: "동물", cho: "ㄲㅊ", w: "까치", h: "검고 흰 새" },
+    { c: "동물", cho: "ㄱㅇㅈ", w: "강아지", h: "사람과 친한 반려동물" },
+    { c: "동물", cho: "ㄱㅇㅇ", w: "고양이", h: "쥐를 잡는 동물" },
+    { c: "동물", cho: "ㅇㅅ", w: "염소", h: "뿔과 수염이 있는 동물" },
+    { c: "동물", cho: "ㅅㅅ", w: "사슴", h: "뿔이 있는 초식 동물" },
+    { c: "동물", cho: "ㄴㅂ", w: "나비", h: "꽃 사이를 나는 곤충" },
+    { c: "지명", cho: "ㅅㅇ", w: "서울", h: "대한민국의 수도" },
+    { c: "지명", cho: "ㅂㅅ", w: "부산", h: "바다가 있는 큰 남쪽 도시" },
+    { c: "지명", cho: "ㅈㅈㄷ", w: "제주도", h: "섬으로 된 남쪽 지역" },
+    { c: "지명", cho: "ㄱㅈ", w: "경주", h: "신라의 옛 수도" },
+    { c: "지명", cho: "ㅊㅊ", w: "춘천", h: "강원도 남부의 도시" },
+    { c: "지명", cho: "ㅈㅈ", w: "전주", h: "비빔밥으로 유명한 도시" },
+    { c: "지명", cho: "ㄱㄹ", w: "강릉", h: "동해 바닷가의 도시" },
+    { c: "지명", cho: "ㅇㅅ", w: "여수", h: "남쪽 바다의 항구 도시" },
+    { c: "지명", cho: "ㅅㅊ", w: "속초", h: "설악산과 가까운 바닷가 도시" },
+    { c: "지명", cho: "ㅇㅊ", w: "인천", h: "공항이 있는 도시" },
+    { c: "지명", cho: "ㄷㄱ", w: "대구", h: "영남의 큰 도시" },
+    { c: "지명", cho: "ㅁㅍ", w: "목포", h: "남쪽 끝의 항구 도시" },
+    { c: "지명", cho: "ㅇㄷ", w: "안동", h: "하회마을이 있는 도시" },
+    { c: "지명", cho: "ㅍㅎ", w: "포항", h: "동해의 철강 도시" },
+    { c: "생활용품", cho: "ㄴㅂ", w: "냄비", h: "음식을 끓이는 그릇" },
+    { c: "생활용품", cho: "ㅇㅅ", w: "우산", h: "비 올 때 쓰는 물건" },
+    { c: "생활용품", cho: "ㅅㄱ", w: "시계", h: "시간을 알려 주는 물건" },
+    { c: "생활용품", cho: "ㅇㄱ", w: "안경", h: "눈이 나쁠 때 쓰는 물건" },
+    { c: "생활용품", cho: "ㄱㅇ", w: "거울", h: "얼굴을 비추어 보는 물건" },
+    { c: "생활용품", cho: "ㅅㅈ", w: "수저", h: "밥 먹을 때 쓰는 것" },
+    { c: "생활용품", cho: "ㅂㄱ", w: "베개", h: "잠잘 때 머리에 베는 것" },
+    { c: "생활용품", cho: "ㅇㅂ", w: "이불", h: "잠잘 때 덮는 것" },
+    { c: "생활용품", cho: "ㅈㅎㄱ", w: "전화기", h: "멀리 있는 사람과 이야기하는 기계" },
+    { c: "생활용품", cho: "ㄴㅈㄱ", w: "냉장고", h: "음식을 차갑게 보관하는 물건" },
+    { c: "생활용품", cho: "ㅅㅍㄱ", w: "선풍기", h: "여름에 바람을 내는 기계" },
+    { c: "탈것", cho: "ㄱㅊ", w: "기차", h: "철길을 달리는 탈것" },
+    { c: "탈것", cho: "ㅂㅅ", w: "버스", h: "많은 사람이 함께 타는 큰 자동차" },
+    { c: "탈것", cho: "ㅂㅎㄱ", w: "비행기", h: "하늘을 나는 탈것" },
+    { c: "탈것", cho: "ㅈㅈㄱ", w: "자전거", h: "두 바퀴로 발로 밀며 타는 탈것" },
+    { c: "탈것", cho: "ㅈㄷㅊ", w: "자동차", h: "길을 달리는 네 바퀴 탈것" },
+    { c: "탈것", cho: "ㅇㅌㅂㅇ", w: "오토바이", h: "두 바퀴에 엔진이 달린 탈것" },
+    { c: "탈것", cho: "ㅈㅎㅊ", w: "지하철", h: "땅속으로 다니는 전철" },
+    { c: "꽃·식물", cho: "ㅈㅁ", w: "장미", h: "가시가 있고 향기로운 꽃" },
+    { c: "꽃·식물", cho: "ㄱㅎ", w: "국화", h: "가을에 피는 노란 꽃" },
+    { c: "꽃·식물", cho: "ㅎㅂㄹㄱ", w: "해바라기", h: "해를 닮은 큰 노란 꽃" },
+    { c: "꽃·식물", cho: "ㅈㄷㄹ", w: "진달래", h: "봄 산에 피는 분홍 꽃" },
+    { c: "꽃·식물", cho: "ㅋㅅㅁㅅ", w: "코스모스", h: "가을 길가에 피는 꽃" },
+    { c: "꽃·식물", cho: "ㅁㄹ", w: "목련", h: "봄에 먼저 피는 흰 꽃" },
+    { c: "꽃·식물", cho: "ㅅㄴㅁ", w: "소나무", h: "늘 푸른 바늘잎 나무" },
+    { c: "꽃·식물", cho: "ㄷㅍ", w: "단풍", h: "가을에 붉게 물든 잎" }
+  ];
+
+  /* ---------------------------------------------------------------- 자료: 기억 단어 */
+  var MEM_WORDS = ["사과", "기차", "장미", "모자", "우산", "안경", "신발", "시계", "연필", "거울",
+    "나비", "호랑이", "바다", "공원", "시장", "학교", "병원", "약국", "자전거", "자동차",
+    "바나나", "감자", "배추", "딸기", "국수", "김치", "지갑", "열쇠", "손수건", "양말",
+    "장갑", "냄비", "접시", "의자", "베개", "이불", "빗자루", "도서관", "세탁소", "우체국",
+    "약", "비누", "치약", "수건", "바구니", "주전자", "식탁", "창문"];
+
+  /* ---------------------------------------------------------------- 자료: 분류 */
+  var GROUPS = [
+    { name: "과일", words: ["사과", "감", "포도", "딸기", "귤", "복숭아", "수박", "참외", "바나나"] },
+    { name: "채소", words: ["배추", "무", "오이", "당근", "시금치", "감자", "고추", "양파", "호박", "상추"] },
+    { name: "동물", words: ["호랑이", "토끼", "소", "강아지", "고양이", "사자", "코끼리", "참새", "물고기", "염소"] },
+    { name: "음식", words: ["국수", "밥", "국", "찌개", "떡", "빵", "김치", "잡채", "죽", "수제비"] },
+    { name: "집안 물건", words: ["냄비", "접시", "수저", "이불", "베개", "의자", "탁자", "화분", "시계", "거울"] },
+    { name: "탈것", words: ["버스", "기차", "자동차", "비행기", "자전거", "오토바이", "트럭"] },
+    { name: "꽃", words: ["장미", "국화", "백합", "진달래", "코스모스", "해바라기", "목련", "봉선화"] },
+    { name: "옷", words: ["바지", "셔츠", "치마", "외투", "양말", "장갑", "모자", "신발"] }
+  ];
+
+  /* ---------------------------------------------------------------- 자료: 다른 글자 */
+  var CHAR_PAIRS = [["고", "구"], ["바", "보"], ["마", "모"], ["다", "도"], ["사", "소"], ["아", "오"],
+    ["자", "조"], ["하", "호"], ["기", "가"], ["너", "노"], ["무", "모"], ["시", "소"], ["우", "오"], ["거", "고"], ["비", "보"]];
+  var WORD_PAIRS_EASY = [["사과", "포도"], ["고양이", "강아지"], ["수박", "참외"], ["우산", "모자"], ["기차", "비행기"], ["장미", "국화"]];
+  var WORD_PAIRS_SUBTLE = [["나무", "나물"], ["구름", "그림"], ["사랑", "사람"], ["가을", "겨울"]];
+  var SYMBOLS = ["○", "△", "□", "☆", "◇", "◎"];
+
+  /* ---------------------------------------------------------------- HTML 조각 */
+  function blank(cls) { return '<span class="blank' + (cls ? " " + cls : "") + '"></span>'; }
+  function abox() { return '<span class="abox"></span>'; }
+  function qno(n) { return '<span class="qno">' + n + "</span>"; }
+  function wline() { return '<div class="wline"></div>'; }
+
+  /* ================================================================ ① 계산·거스름돈 */
+  function gCalc(rng, cfg) {
+    var d = cfg.diff, a, b, items = [], ans = [];
+    if (d === "easy") {
+      a = rng.int(12, 45); b = rng.int(4, 28);
+      items.push({ q: fmtNum(a) + " + " + fmtNum(b) + " =", a: String(a + b) });
+      a = rng.int(25, 89); b = rng.int(3, 24);
+      items.push({ q: fmtNum(a) + " − " + fmtNum(b) + " =", a: String(a - b) });
+      var price = rng.int(2, 8) * 100;
+      items.push({ q: "1,000원을 내고 " + fmtNum(price) + "원어치를 샀습니다. 거스름돈은", unit: "원", a: fmtNum(1000 - price) + "원" });
+    } else if (d === "normal") {
+      a = rng.int(24, 78); b = rng.int(13, 49);
+      items.push({ q: fmtNum(a) + " + " + fmtNum(b) + " =", a: String(a + b) });
+      if (rng() < 0.5) {
+        a = rng.int(32, 95); b = rng.int(14, 29);
+        items.push({ q: fmtNum(a) + " − " + fmtNum(b) + " =", a: String(a - b) });
+      } else {
+        a = rng.int(11, 24); b = rng.int(2, 5);
+        items.push({ q: fmtNum(a) + " × " + fmtNum(b) + " =", a: String(a * b) });
+      }
+      var pay = 10000;
+      var pr = rng.int(21, 84) * 100;
+      items.push({ q: fmtNum(pay) + "원을 내고 " + fmtNum(pr) + "원어치를 샀습니다. 거스름돈은", unit: "원", a: fmtNum(pay - pr) + "원" });
+    } else {
+      a = rng.int(125, 480); b = rng.int(45, 290);
+      items.push({ q: fmtNum(a) + " + " + fmtNum(b) + " =", a: String(a + b) });
+      a = rng.int(12, 29); b = rng.int(3, 9);
+      items.push({ q: fmtNum(a) + " × " + fmtNum(b) + " =", a: String(a * b) });
+      if (rng() < 0.5) {
+        var unit = rng.int(12, 44) * 100;
+        items.push({ q: "10,000원을 내고 " + fmtNum(unit) + "원짜리 과자를 2개 샀습니다. 거스름돈은", unit: "원", a: fmtNum(10000 - unit * 2) + "원" });
+      } else {
+        var pay2 = 10000, pr2 = rng.int(615, 876) * 10;
+        items.push({ q: fmtNum(pay2) + "원을 내고 " + fmtNum(pr2) + "원어치를 샀습니다. 거스름돈은", unit: "원", a: fmtNum(pay2 - pr2) + "원" });
+      }
+    }
+    var body = '<div class="calc-list">';
+    items.forEach(function (it, i) {
+      body += '<div class="calc-row">' + qno(i + 1) + '<span class="calc-q">' + esc(it.q) + " " + abox() + (it.unit ? "<span>" + it.unit + "</span>" : "") + "</span></div>";
+      ans.push((i + 1) + ") " + it.a);
+    });
+    body += "</div>";
+    return {
+      num: 1, type: "calc", title: "큰 숫자 계산 · 거스름돈",
+      note: "계산한 답을 네모 안에 쓰세요.",
+      body: body, ansHtml: ans.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join(""),
+      ansText: ans.join(" / ")
+    };
+  }
+
+  /* ================================================================ ② 속담·사자성어 */
+  function gIdiom(rng, cfg) {
+    var d = cfg.diff, p = rng.pick(PROVERBS), q = rng.pick(IDIOMS);
+    var pParts = /\{([^}]+)\}/.exec(p.t), qParts = /\{([^}]+)\}/.exec(q.t);
+    var body = '<div class="idiom-list">';
+
+    body += '<div class="idiom-row">' + qno(1) + '<span class="tag">속담</span><span class="idiom-q">' +
+      esc(p.t.replace(/\{([^}]+)\}/, "\u0001")).split("\u0001")[0] + blank("w36") +
+      esc(p.t.replace(/\{([^}]+)\}/, "\u0001")).split("\u0001")[1] + "</span></div>";
+    if (d === "easy") {
+      var opts = [p.a], used = {};
+      used[p.a] = 1;
+      while (opts.length < 3) {
+        var o = rng.pick(PROVERBS).a;
+        if (!used[o]) { used[o] = 1; opts.push(o); }
+      }
+      body += '<p class="hint">뜻: ' + esc(p.m) + '　<b>보기:</b> ' + esc(rng.shuffle(opts).join(" · ")) + "</p>";
+    } else if (d === "normal") {
+      body += '<p class="hint">뜻: ' + esc(p.m) + "</p>";
+    }
+
+    body += '<div class="idiom-row">' + qno(2) + '<span class="tag">사자성어</span><span class="idiom-q">' +
+      esc(q.t.replace(/\{([^}]+)\}/, "\u0001")).split("\u0001")[0] +
+      '<span class="paren">(</span>' + blank("w14") + '<span class="paren">)</span>' +
+      esc(q.t.replace(/\{([^}]+)\}/, "\u0001")).split("\u0001")[1] + "</span></div>";
+    if (d === "easy") {
+      var opts2 = [q.a], used2 = {};
+      used2[q.a] = 1;
+      while (opts2.length < 3) {
+        var o2 = rng.pick(SYL_HINTS);
+        if (!used2[o2]) { used2[o2] = 1; opts2.push(o2); }
+      }
+      body += '<p class="hint">뜻: ' + esc(q.m) + '　<b>보기:</b> ' + esc(rng.shuffle(opts2).join(" · ")) + "</p>";
+    } else if (d === "normal") {
+      body += '<p class="hint">뜻: ' + esc(q.m) + "</p>";
+    } else {
+      body += '<p class="hint">속담과 사자성어의 빈칸에 알맞은 말을 써 보세요.</p>';
+    }
+    body += "</div>";
+    var ans = ["1) " + p.a + " — " + p.t.replace(/[{}]/g, ""), "2) " + q.a + " (" + q.t.replace(/[{}]/g, "") + ") — " + q.m];
+    return {
+      num: 2, type: "idiom", title: "옛 속담 · 사자성어",
+      note: "빈칸에 알맞은 말을 쓰세요.",
+      body: body,
+      ansHtml: ans.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join(""),
+      ansText: ans.join(" / ")
+    };
+  }
+
+  /* ================================================================ ③ 초성 퀴즈 */
+  function gCho(rng, cfg) {
+    var d = cfg.diff;
+    var shuffled = rng.shuffle(CHO), picked = [], cats = {};
+    for (var i = 0; i < shuffled.length && picked.length < 3; i++) {
+      if (!cats[shuffled[i].c]) { cats[shuffled[i].c] = 1; picked.push(shuffled[i]); }
+    }
+    var body = '<div class="cho-list">';
+    var ans = [];
+    picked.forEach(function (it, i) {
+      var cho = it.cho.split("").join(" ");
+      body += '<div class="cho-row">' + qno(i + 1) + '<span class="tag">' + esc(it.c) + "</span>" +
+        '<span class="cho-chars">' + esc(cho) + "</span>" +
+        (d === "hard" ? "" : '<span class="cho-hint">' + esc(it.h) + "</span>") +
+        '<span class="cho-blank">' + blank("w30") + "</span></div>";
+      ans.push((i + 1) + ") " + it.w + " (" + it.cho + ")");
+    });
+    body += "</div>";
+    return {
+      num: 3, type: "cho", title: "초성 퀴즈",
+      note: d === "hard" ? "초성에 맞는 낱말을 쓰세요." : "초성과 힌트를 보고 낱말을 쓰세요.",
+      body: body,
+      ansHtml: ans.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join(""),
+      ansText: ans.join(" / ")
+    };
+  }
+
+  /* ================================================================ ④ 선 잇기 · 순서 찾기 */
+  function gConnect(rng, cfg) {
+    var d = cfg.diff, variant = cfg.day % 3; // 0: 기호 잇기, 1: 숫자 잇기, 2: 순서 찾기
+    var n = 4;
+    var body = "", ans = [], ansText = "";
+
+    if (variant === 2) {
+      // 순서 찾기
+      var nums = [], used = {};
+      var lo = d === "easy" ? 1 : (d === "normal" ? 10 : 100);
+      var hi = d === "easy" ? 49 : (d === "normal" ? 99 : 999);
+      while (nums.length < n) {
+        var v = rng.int(lo, hi);
+        if (!used[v]) { used[v] = 1; nums.push(v); }
+      }
+      var asc = rng() < 0.5;
+      var sorted = nums.slice().sort(function (a, b) { return asc ? a - b : b - a; });
+      body = '<p class="inst">' + (asc ? "작은 수부터" : "큰 수부터") + " 차례로 써 보세요.</p>" +
+        '<div class="order-src">' + nums.map(function (x) { return '<span class="num-chip">' + x + "</span>"; }).join("") + "</div>" +
+        '<div class="order-ans">' + nums.map(function () { return '<span class="abox"></span>'; }).join('<span class="arrow">→</span>') + "</div>";
+      ansText = sorted.join(" → ");
+      ans.push(ansText);
+    } else if (variant === 0) {
+      // 기호 잇기
+      var syms = rng.shuffle(SYMBOLS).slice(0, n);
+      var right = rng.shuffle(syms.slice());
+      if (right.every(function (s, i) { return s === syms[i]; })) right.reverse();
+      var leftHtml = syms.map(function (s, i) { return '<div class="link-item"><span class="link-no">' + (i + 1) + '</span><span class="link-shape">' + s + '</span><span class="dot"></span></div>'; }).join("");
+      var rightHtml = right.map(function (s, i) { return '<div class="link-item right"><span class="dot"></span><span class="link-shape">' + s + '</span><span class="link-no">' + (i + 1) + "</span></div>"; }).join("");
+      body = '<p class="inst">같은 모양끼리 선으로 이으세요.</p><div class="link-box"><div class="link-col">' + leftHtml + '</div><div class="link-col">' + rightHtml + "</div></div>";
+      var pairs = syms.map(function (s, i) { return (i + 1) + "(" + s + ") → " + (right.indexOf(s) + 1) + "번"; });
+      ansText = pairs.join(" / ");
+      ans.push(ansText);
+    } else {
+      // 숫자 잇기
+      var nums2 = [], used2 = {};
+      var lo2 = d === "easy" ? 1 : (d === "normal" ? 10 : 100);
+      var hi2 = d === "easy" ? 99 : (d === "normal" ? 99 : 999);
+      while (nums2.length < n) {
+        var v2 = rng.int(lo2, hi2);
+        if (!used2[v2]) { used2[v2] = 1; nums2.push(v2); }
+      }
+      var right2 = rng.shuffle(nums2.slice());
+      if (right2.every(function (s, i) { return s === nums2[i]; })) right2.reverse();
+      var leftHtml2 = nums2.map(function (s, i) { return '<div class="link-item"><span class="link-no">' + (i + 1) + '</span><span class="link-shape num">' + s + '</span><span class="dot"></span></div>'; }).join("");
+      var rightHtml2 = right2.map(function (s, i) { return '<div class="link-item right"><span class="dot"></span><span class="link-shape num">' + s + '</span><span class="link-no">' + (i + 1) + "</span></div>"; }).join("");
+      body = '<p class="inst">같은 숫자끼리 선으로 이으세요.</p><div class="link-box"><div class="link-col">' + leftHtml2 + '</div><div class="link-col">' + rightHtml2 + "</div></div>";
+      var pairs2 = nums2.map(function (s, i) { return (i + 1) + "(" + s + ") → " + (right2.indexOf(s) + 1) + "번"; });
+      ansText = pairs2.join(" / ");
+      ans.push(ansText);
+    }
+    var title = variant === 2 ? "순서 찾기" : (variant === 0 ? "기호 선 잇기" : "숫자 선 잇기");
+    return {
+      num: 4, type: "connect", title: "선 잇기 · 순서 찾기 — " + title,
+      note: variant === 2 ? "차례대로 써 보세요." : "선을 그어 이어 보세요.",
+      body: body, ansHtml: ans.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join(""),
+      ansText: ans.join(" / ")
+    };
+  }
+
+  /* ================================================================ ⑤ 다른 글자 · 단어 찾기 */
+  function gDiff(rng, cfg) {
+    var d = cfg.diff, wordMode = cfg.day % 2 === 0;
+    var rows = d === "easy" ? 3 : 4, cols = d === "easy" ? 4 : 5;
+    var diffs = d === "hard" ? 2 : 1;
+    var total = rows * cols;
+    var base, diff, kindLabel;
+    if (wordMode) {
+      var pair = d === "easy" ? rng.pick(WORD_PAIRS_EASY) : rng.pick(WORD_PAIRS_SUBTLE);
+      base = pair[0]; diff = pair[1]; kindLabel = "단어";
+    } else {
+      var cp = rng.pick(CHAR_PAIRS);
+      base = cp[0]; diff = cp[1]; kindLabel = "글자";
+    }
+    // 위치 고르기: 서로 다른 행·열
+    var spots = [];
+    if (diffs === 2) {
+      var r1 = rng.int(0, rows - 1), c1 = rng.int(0, cols - 1);
+      var opts = [];
+      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) if (r !== r1 && c !== c1) opts.push([r, c]);
+      spots.push([r1, c1]); spots.push(rng.pick(opts));
+    } else {
+      spots.push([rng.int(0, rows - 1), rng.int(0, cols - 1)]);
+    }
+    var isDiff = {};
+    spots.forEach(function (s) { isDiff[s[0] + "-" + s[1]] = 1; });
+    var grid = "";
+    for (var rr = 0; rr < rows; rr++) {
+      for (var cc = 0; cc < cols; cc++) {
+        var ch = isDiff[rr + "-" + cc] ? diff : base;
+        grid += '<span class="cell' + (wordMode ? " word" : "") + '">' + esc(ch) + "</span>";
+      }
+    }
+    var ans = spots.map(function (s) { return (s[0] + 1) + "행 " + (s[1] + 1) + "번째 — ‘" + diff + "’"; });
+    var body = '<p class="inst">' + (wordMode ? "다른 " + kindLabel + "에 동그라미를 하세요." : "다른 글자에 동그라미를 하세요.") + "</p>" +
+      '<div class="grid g' + cols + (wordMode ? " gw" : "") + '">' + grid + "</div>";
+    return {
+      num: 5, type: "diff", title: "다른 " + kindLabel + " 찾기",
+      note: "여럿 중 다른 것 " + diffs + "개를 찾아보세요.",
+      body: body, ansHtml: ans.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join(""),
+      ansText: ans.join(" / ")
+    };
+  }
+
+  /* ================================================================ ⑥ 날짜·요일·계절 지남력 */
+  function gOrient(rng, cfg) {
+    var d = cfg.diff, dt = cfg.date;
+    var ans = [];
+    var body = '<div class="orient-list">';
+    // 1. 오늘 날짜와 요일 (구조화된 빈칸)
+    body += '<div class="orient-row">' + qno(1) + '<span class="orient-q">오늘은 ' + blank("w22") + "년 " + blank("w12") + "월 " + blank("w12") + "일 " + blank("w16") + '요일입니다.</span></div>';
+    ans.push("1) " + dt.y + "년 / " + dt.m + "월 / " + dt.d + "일 / " + WD[dt.wd]);
+    // 2. 계절
+    body += '<div class="orient-row">' + qno(2) + '<span class="orient-q">오늘은 어느 계절입니까? ' + blank("w24") + "</span></div>";
+    ans.push("2) " + seasonOf(dt.m));
+    // 3. 변형
+    var variants = ["fwd", "dim", "next"];
+    if (d === "hard") variants.push("back");
+    var v = rng.pick(variants), q3 = "", a3 = "";
+    if (v === "fwd") {
+      var n = d === "easy" ? rng.int(1, 2) : (d === "normal" ? rng.int(3, 7) : rng.int(8, 15));
+      var t = addDays(dt, n);
+      q3 = "오늘부터 " + n + "일 뒤는 무슨 요일입니까? " + blank("w22");
+      a3 = n + "일 뒤 → " + t.m + "월 " + t.d + "일 " + WD[t.wd];
+    } else if (v === "dim") {
+      q3 = "이번 달은 며칠까지 있습니까? " + blank("w22");
+      a3 = dt.m + "월은 " + daysInMonth(dt.y, dt.m) + "일까지";
+    } else if (v === "next") {
+      var nm = dt.m === 12 ? 1 : dt.m + 1;
+      q3 = "다음 달은 몇 월입니까? " + blank("w22");
+      a3 = nm + "월";
+    } else {
+      var nb = rng.int(7, 12);
+      var tb = addDays(dt, -nb);
+      q3 = "오늘부터 " + nb + "일 전은 몇 월 며칠입니까? " + blank("w36");
+      a3 = nb + "일 전 → " + tb.m + "월 " + tb.d + "일";
+    }
+    body += '<div class="orient-row">' + qno(3) + '<span class="orient-q">' + q3 + "</span></div></div>";
+    ans.push("3) " + a3);
+    return {
+      num: 6, type: "orient", title: "날짜 · 요일 · 계절 지남력",
+      note: "오늘 날짜와 계절을 떠올려 보세요.",
+      body: body, ansHtml: ans.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join(""),
+      ansText: ans.join(" / ")
+    };
+  }
+
+  /* ================================================================ ⑦ 단어 기억 · 회상 */
+  function gMemory(rng, cfg) {
+    var d = cfg.diff, n = d === "easy" ? 3 : (d === "normal" ? 4 : 5);
+    var words = rng.shuffle(MEM_WORDS).slice(0, n);
+    var cards = words.map(function (w) { return '<span class="mem-card">' + esc(w) + "</span>"; }).join("");
+    var ans = [];
+    var body = '<p class="inst">세 번 읽고 종이를 가린 뒤, 기억나는 대로 적으세요.</p>' +
+      '<div class="mem-box"><span class="mem-label">기억할 단어</span>' + cards + "</div>" +
+      '<div class="mem-ans">' + words.map(function (w, i) { return '<div class="mem-line"><span class="qno sm">' + (i + 1) + '</span><span class="blank grow"></span></div>'; }).join("") + "</div>";
+    ans.push("기억할 단어: " + words.join(", "));
+    return {
+      num: 7, type: "memory", title: "단어 기억 · 회상하기",
+      note: "세 번 읽고 가린 뒤 기억해 보세요.",
+      body: body, ansHtml: ans.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join(""),
+      ansText: ans.join(" / ")
+    };
+  }
+
+  /* ================================================================ ⑧ 시계 읽기 · 시간 계산 */
+  function clockSvg(h, m) {
+    var cx = 50, cy = 50;
+    var ticks = "";
+    for (var i = 0; i < 12; i++) {
+      var ang = (i * 30 - 90) * Math.PI / 180;
+      var x1 = cx + 40.5 * Math.cos(ang), y1 = cy + 40.5 * Math.sin(ang);
+      var x2 = cx + 45.5 * Math.cos(ang), y2 = cy + 45.5 * Math.sin(ang);
+      ticks += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke-width="2.6"/>';
+    }
+    var nums = "";
+    for (var n = 1; n <= 12; n++) {
+      var a2 = (n * 30 - 90) * Math.PI / 180;
+      var nx = cx + 34.5 * Math.cos(a2), ny = cy + 34.5 * Math.sin(a2) + 0.5;
+      nums += '<text x="' + nx.toFixed(1) + '" y="' + ny.toFixed(1) + '" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="#000">' + n + "</text>";
+    }
+    var ma = (m * 6 - 90) * Math.PI / 180;
+    var ha = ((h % 12) * 30 + m * 0.5 - 90) * Math.PI / 180;
+    var mx = cx + 31 * Math.cos(ma), my = cy + 31 * Math.sin(ma);
+    var hx = cx + 20 * Math.cos(ha), hy = cy + 20 * Math.sin(ha);
+    return '<svg class="clock" viewBox="0 0 100 100" role="img" aria-label="' + h + "시 " + m + "분 시계\">" +
+      '<circle cx="50" cy="50" r="47" fill="#fff" stroke="#000" stroke-width="3"/>' +
+      '<g stroke="#000" stroke-linecap="round">' + ticks + "</g>" + nums +
+      '<line x1="50" y1="50" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="#000" stroke-width="5.2" stroke-linecap="round"/>' +
+      '<line x1="50" y1="50" x2="' + mx.toFixed(1) + '" y2="' + my.toFixed(1) + '" stroke="#000" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="50" cy="50" r="2.6" fill="#000"/></svg>';
+  }
+  function fmtHM(totalMin) {
+    var t = ((totalMin % 1440) + 1440) % 1440;
+    var h24 = Math.floor(t / 60), m = t % 60;
+    var ap = h24 < 12 ? "오전" : "오후";
+    var h = h24 % 12; if (h === 0) h = 12;
+    return ap + " " + h + "시" + (m ? " " + m + "분" : "");
+  }
+  function gClock(rng, cfg) {
+    var d = cfg.diff;
+    var hour = rng.int(1, 12);
+    var minute;
+    if (d === "easy") minute = rng.pick([0, 30]);
+    else if (d === "normal") minute = rng.int(0, 11) * 5;
+    else minute = rng.int(1, 11) * 5;
+    var t1 = hour * 60 + minute;
+    // 시간 계산 2문제
+    var baseH, baseM, delta1, delta2, q2, q3, a2, a3;
+    if (d === "easy") {
+      baseH = rng.int(1, 9); baseM = rng.pick([0, 30]);
+      delta1 = rng.pick([30, 60]); delta2 = rng.pick([30, 60]);
+    } else if (d === "normal") {
+      baseH = rng.int(1, 9); baseM = rng.int(0, 5) * 10;
+      delta1 = rng.pick([20, 40, 50]); delta2 = rng.pick([15, 25, 35]);
+    } else {
+      baseH = rng.int(1, 11); baseM = rng.int(1, 10) * 5;
+      delta1 = rng.pick([75, 90, 105, 120]); delta2 = rng.pick([45, 80, 95]);
+    }
+    var b = baseH * 60 + baseM;
+    q2 = "오전 " + (baseH === 12 ? 12 : baseH) + "시" + (baseM ? " " + baseM + "분" : "") + "에서 " + delta1 + "분 뒤는 몇 시 몇 분입니까?";
+    a2 = fmtHM(b + delta1);
+    var b2 = (baseH % 12) * 60 + baseM + 720; // 오후 기준
+    q3 = "오후 " + (baseH) + "시" + (baseM ? " " + baseM + "분" : "") + "에서 " + delta2 + "분 전은 몇 시 몇 분입니까?";
+    a3 = fmtHM(b2 - delta2);
+    var body = '<div class="clock-wrap">' +
+      '<div class="clock-box">' + clockSvg(hour, minute) + '<div class="clock-q">' + qno(1) + '<div class="clock-qa"><span>몇 시 몇 분입니까?</span>' + blank("w34") + "</div></div></div>" +
+      '<div class="time-list">' +
+      '<div class="time-row">' + qno(2) + "<span>" + esc(q2) + "</span></div>" +
+      '<div class="time-row">' + qno(3) + "<span>" + esc(q3) + "</span></div>" +
+      "</div></div>";
+    var ans = ["1) " + hour + "시" + (minute ? " " + minute + "분" : ""), "2) " + a2, "3) " + a3];
+    return {
+      num: 8, type: "clock", title: "시계 읽기 · 시간 계산",
+      note: "시계를 보고 시간을 계산해 보세요.",
+      body: body, ansHtml: ans.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join(""),
+      ansText: ans.join(" / ")
+    };
+  }
+
+  /* ================================================================ ⑨ 단어 묶기(분류) */
+  function gGroup(rng, cfg) {
+    var d = cfg.diff;
+    var catCount = d === "hard" ? 3 : 2;
+    var perCat = d === "easy" ? 3 : (d === "normal" ? 4 : 3);
+    var cats = rng.shuffle(GROUPS).slice(0, catCount);
+    var all = [];
+    cats.forEach(function (c) { rng.shuffle(c.words).slice(0, perCat).forEach(function (w) { all.push(w); }); });
+    all = rng.shuffle(all);
+    var body = '<p class="inst">아래 낱말을 알맞은 곳에 나누어 쓰세요.</p>' +
+      '<div class="word-bank">' + all.map(function (w) { return '<span class="wb">' + esc(w) + "</span>"; }).join("") + "</div>" +
+      '<div class="group-ans">' +
+      cats.map(function (c, i) { return '<div class="group-line">' + qno(i + 1) + '<span class="group-name">' + esc(c.name) + ":</span>" + blank("w44") + "</div>"; }).join("") +
+      "</div>";
+    var ans = cats.map(function (c, i) {
+      var picked = all.filter(function (w) { return c.words.indexOf(w) >= 0; });
+      return (i + 1) + ") " + c.name + ": " + picked.join(", ");
+    });
+    return {
+      num: 9, type: "group", title: "단어 묶기(분류하기)",
+      note: "낱말을 알맞게 나누어 보세요.",
+      body: body, ansHtml: ans.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join(""),
+      ansText: ans.join(" / ")
+    };
+  }
+
+  /* ================================================================ ⑩ 규칙 찾기 · 미로 */
+  function buildMaze(rng, n) {
+    var N = n, cells = [], vis = [];
+    for (var i = 0; i < N * N; i++) { cells.push([true, true, true, true]); vis.push(false); }
+    var stack = [0]; vis[0] = true;
+    while (stack.length) {
+      var cur = stack[stack.length - 1], r = Math.floor(cur / N), c = cur % N;
+      var opts = [];
+      if (r > 0 && !vis[cur - N]) opts.push([0, cur - N, 2]);
+      if (c < N - 1 && !vis[cur + 1]) opts.push([1, cur + 1, 3]);
+      if (r < N - 1 && !vis[cur + N]) opts.push([2, cur + N, 0]);
+      if (c > 0 && !vis[cur - 1]) opts.push([3, cur - 1, 1]);
+      if (!opts.length) { stack.pop(); continue; }
+      var pick = opts[rng.int(0, opts.length - 1)];
+      cells[cur][pick[0]] = false;
+      cells[pick[1]][pick[2]] = false;
+      vis[pick[1]] = true;
+      stack.push(pick[1]);
+    }
+    var prev = [], q = [0];
+    for (var j = 0; j < N * N; j++) prev.push(-1);
+    prev[0] = 0;
+    while (q.length) {
+      var x = q.shift();
+      if (x === N * N - 1) break;
+      var r2 = Math.floor(x / N), c2 = x % N, nxt = [];
+      if (!cells[x][0] && r2 > 0) nxt.push(x - N);
+      if (!cells[x][1] && c2 < N - 1) nxt.push(x + 1);
+      if (!cells[x][2] && r2 < N - 1) nxt.push(x + N);
+      if (!cells[x][3] && c2 > 0) nxt.push(x - 1);
+      for (var k = 0; k < nxt.length; k++) if (prev[nxt[k]] === -1) { prev[nxt[k]] = x; q.push(nxt[k]); }
+    }
+    var path = [], p = N * N - 1;
+    while (p !== 0 && p !== -1) { path.push(p); p = prev[p]; }
+    path.push(0); path.reverse();
+    return { n: N, cells: cells, path: path };
+  }
+  function mazeSvg(m, solve) {
+    var N = m.n, U = 10, W = N * U;
+    var segs = [], walls = "";
+    for (var i = 0; i < N * N; i++) {
+      var r = Math.floor(i / N), c = i % N, x = c * U, y = r * U, w = m.cells[i];
+      if (w[0] && i !== 0) segs.push("M" + x + " " + y + "h" + U);
+      if (w[2] && i !== N * N - 1) segs.push("M" + x + " " + (y + U) + "h" + U);
+      if (w[1]) segs.push("M" + (x + U) + " " + y + "v" + U);
+      if (w[3]) segs.push("M" + x + " " + y + "v" + U);
+    }
+    walls = '<path d="' + segs.join(" ") + '" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="square"/>';
+    var border = '<path d="M' + U + " 0h" + (W - U) + " M0 " + W + "h" + (W - U) + " M0 0v" + W + " M" + W + " 0v" + W + '" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="square"/>';
+    var marks, path = "";
+    if (solve) {
+      var pts = m.path.map(function (i) { var r = Math.floor(i / N), c = i % N; return (c * U + 5) + "," + (r * U + 5); });
+      pts.unshift("5,0"); pts.push(((N - 1) * U + 5) + "," + W);
+      path = '<polyline points="' + pts.join(" ") + '" fill="none" stroke="#000" stroke-width="1.9" stroke-dasharray="2 1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+      marks = "";
+    } else {
+      marks = '<circle cx="5" cy="5" r="2" fill="#000"/>' +
+        '<text x="' + (W - 5) + '" y="' + (W - 5) + '" text-anchor="middle" dominant-baseline="central" font-size="6.8" font-weight="700" fill="#000">★</text>';
+    }
+    return '<svg class="maze" viewBox="0 0 ' + W + " " + W + '" role="img" aria-label="미로">' + walls + border + path + marks + "</svg>";
+  }
+  function gPattern(rng, cfg) {
+    var d = cfg.diff;
+    var sets;
+    if (d === "easy") {
+      sets = [
+        { arr: [2, 4, 6, 8], next: 10 }, { arr: [5, 10, 15, 20], next: 25 },
+        { arr: [10, 20, 30, 40], next: 50 }, { arr: [100, 90, 80, 70], next: 60 },
+        { arr: [50, 45, 40, 35], next: 30 }, { arr: [1, 2, 3, 4], next: 5 },
+        { arr: [30, 31, 32, 33], next: 34 }, { arr: [20, 22, 24, 26], next: 28 }
+      ];
+    } else if (d === "normal") {
+      sets = [
+        { arr: [3, 6, 9, 12], next: 15 }, { arr: [4, 8, 12, 16], next: 20 },
+        { arr: [6, 12, 18, 24], next: 30 }, { arr: [90, 84, 78, 72], next: 66 },
+        { arr: [2, 4, 8, 16], next: 32 }, { arr: [3, 6, 12, 24], next: 48 },
+        { arr: [7, 14, 21, 28], next: 35 }, { arr: [100, 90, 80, 70], next: 60 },
+        { arr: [5, 9, 13, 17], next: 21 }
+      ];
+    } else {
+      sets = [
+        { arr: [1, 3, 6, 10], next: 15 }, { arr: [2, 5, 9, 14], next: 20 },
+        { arr: [1, 2, 4, 7], next: 11 }, { arr: [3, 7, 15, 31], next: 63 },
+        { arr: [2, 6, 18, 54], next: 162 }, { arr: [4, 8, 16, 32], next: 64 },
+        { arr: [100, 91, 83, 76], next: 70 }, { arr: [5, 10, 20, 40], next: 80 }
+      ];
+    }
+    var two = rng.shuffle(sets).slice(0, 2);
+    var rows = two.map(function (r, i) {
+      return '<div class="pat-row">' + qno(i + 1) + '<span class="pat-seq">' + r.arr.join(", ") + ", " + abox() + "</span></div>";
+    }).join("");
+    var ans = two.map(function (r, i) { return (i + 1) + ") " + r.next + " (" + r.arr.join(", ") + ", " + r.next + ")"; });
+    return { html: rows, ans: ans };
+  }
+  function gMazeBlock(rng, cfg) {
+    var d = cfg.diff;
+    var n = d === "easy" ? 6 : (d === "normal" ? 7 : 8);
+    var maze = buildMaze(rng, n);
+    var pat = gPattern(rng, cfg);
+    var body = '<div class="maze-flex">' +
+      '<div class="maze-left"><div class="maze-cap">미로 찾기 (● 출발 → ★ 도착)</div>' + mazeSvg(maze, false) + "</div>" +
+      '<div class="pat-right"><div class="maze-cap">규칙 찾기</div><p class="inst sm">빈칸에 알맞은 수를 쓰세요.</p>' + pat.html + "</div>" +
+      "</div>";
+    var ansHtml = pat.ans.map(function (s) { return "<div>" + esc(s) + "</div>"; }).join("") +
+      '<div class="ans-maze-wrap"><div class="ans-maze-label">미로 정답</div>' + mazeSvg(maze, true) + "</div>";
+    return {
+      num: 10, type: "maze", title: "규칙 찾기 · 미로",
+      note: "규칙에 맞는 수를 쓰고, 미로를 찾아가세요.",
+      body: body, ansHtml: ansHtml, ansText: pat.ans.join(" / ") + " / 미로 정답 그림 참고"
+    };
+  }
+
+  /* ---------------------------------------------------------------- 머리말·꼬리말 */
+  function head(c) {
+    var nameHtml = c.hasName ? '성함: <b>' + esc(c.name) + "</b> 어르신" : '성함: <span class="name-line"></span>';
+    var orgHtml = "";
+    if (c.mode === "org") {
+      var bits = [];
+      if (c.org) bits.push("기관명: <b>" + esc(c.org) + "</b>");
+      if (c.program) bits.push("프로그램: <b>" + esc(c.program) + "</b>");
+      if (c.staff) bits.push("담당: <b>" + esc(c.staff) + "</b>");
+      orgHtml = '<div class="s-org">' + (bits.length ? bits.join('<span class="sep">·</span>') : "기관명: <span class=\"name-line\"></span> · 담당: <span class=\"name-line\"></span>") + "</div>";
+    }
+    return '<header class="s-head">' +
+      '<div class="s-brand"><span class="s-mark">N</span><div class="s-brandtxt"><b>NeatKit Care</b><i>시니어 인지활동지</i></div></div>' +
+      '<div class="s-titles"><h2 class="s-title">시니어 큰 글씨 인지활동지</h2>' +
+      '<p class="s-sub">' + c.day + "일차 · " + esc(fmtDateKo(c.date)) + " · " + esc(c.diffLabel) + " · " + esc(c.modeLabel) + "</p></div>" +
+      '<div class="s-meta"><span class="s-name">' + nameHtml + '</span><span class="s-chip">' + esc(c.diffLabel) + "</span></div>" +
+      "</header>" + orgHtml;
+  }
+  function foot(c, label) {
+    return '<footer class="s-foot"><span>NeatKit Care · 시니어 큰 글씨 인지활동지 100일 생성기</span>' +
+      '<span>' + c.day + "일차 · " + (label || "") + " {{PAGE}} / {{TOTAL}}</span></footer>";
+  }
+  function blockHtml(b) {
+    return '<section class="block" data-type="' + b.type + '">' +
+      '<div class="b-head"><span class="b-num">' + b.num + "</span><h3>" + esc(b.title) + "</h3></div>" +
+      '<div class="b-body">' + b.body + "</div></section>";
+  }
+
+  /* ---------------------------------------------------------------- 정답지 */
+  function answerSheet(c, blocks) {
+    var cards = blocks.map(function (b) {
+      return '<section class="ans-card" data-ans="' + b.type + '">' +
+        '<div class="ans-head"><span class="ans-num">' + b.num + '</span><b>' + esc(b.title) + "</b></div>" +
+        '<div class="ans-body">' + b.ansHtml + "</div></section>";
+    }).join("");
+    return '<section class="sheet sheet-answer" data-sheet="answers"><div class="sheet-inner">' +
+      head(c) + answerIntro() +
+      '<div class="blocks ans-blocks"><div class="ans-grid">' + cards + "</div></div>" +
+      foot(c, "정답지") + "</div></section>";
+  }
+  function answerIntro() {
+    return '<div class="ans-title"><h3>정답지</h3><p>어르신과 함께 확인하며 칭찬해 주세요. 정답은 이 쪽에만 있습니다.</p></div>';
+  }
+
+  /* ---------------------------------------------------------------- 조립 */
+  function buildSheets(raw) {
+    var cfg = normalize(raw);
+    function gen(fn, salt) { return fn(makeRng(seedString(cfg, salt)), cfg); }
+    var b1 = gen(gCalc, "1"), b2 = gen(gIdiom, "2"), b3 = gen(gCho, "3");
+    var b4 = gen(gConnect, "4"), b5 = gen(gDiff, "5"), b6 = gen(gOrient, "6"), b7 = gen(gMemory, "7");
+    var b8 = gen(gClock, "8"), b9 = gen(gGroup, "9"), b10 = gen(gMazeBlock, "10");
+    var pages = [[b1, b2, b3], [b4, b5, b6, b7], [b8, b9, b10]];
+    var html = "";
+    pages.forEach(function (arr, pi) {
+      html += '<section class="sheet" data-sheet="p' + (pi + 1) + '"><div class="sheet-inner">' + head(cfg) +
+        '<div class="blocks p' + arr.length + '">' + arr.map(blockHtml).join("") + "</div>" +
+        foot(cfg, "문제") + "</div></section>";
+    });
+    var all = pages.reduce(function (a, b) { return a.concat(b); }, []);
+    html += answerSheet(cfg, all);
+    var seq = 0, total = pages.length + 1;
+    html = html.replace(/\{\{PAGE\}\}/g, function () { seq += 1; return String(seq); })
+      .replace(/\{\{TOTAL\}\}/g, String(total));
+    return { html: html, count: total, cfg: cfg, answers: all.map(function (b) { return { num: b.num, title: b.title, text: b.ansText }; }) };
+  }
+
+  /* ---------------------------------------------------------------- 무료 맛보기 (1일차 3종 + 정답) */
+  function buildPreview(raw) {
+    raw = raw || {};
+    var nm = cleanName(raw.name);
+    var cfg = normalize({ name: nm, date: raw.date || todayISO(), day: 1, diff: "normal", mode: "home", seed: 2026 });
+    function gen(fn, salt) { return fn(makeRng(seedString(cfg, salt)), cfg); }
+    var b1 = gen(gCalc, "1"), b2 = gen(gIdiom, "2"), b3 = gen(gCho, "3");
+    function sampleHead() {
+      var nameHtml = cfg.hasName ? '성함: <b>' + esc(cfg.name) + "</b> 어르신" : '성함: <span class="name-line"></span>';
+      return '<header class="s-head">' +
+        '<div class="s-brand"><span class="s-mark">N</span><div class="s-brandtxt"><b>NeatKit Care</b><i>시니어 인지활동지</i></div></div>' +
+        '<div class="s-titles"><h2 class="s-title">시니어 큰 글씨 인지활동지</h2>' +
+        '<p class="s-sub">맛보기 1일차 · ' + esc(fmtDateKo(cfg.date)) + " · 난이도 보통</p></div>" +
+        '<div class="s-meta"><span class="s-name">' + nameHtml + '</span><span class="s-chip">맛보기</span></div></header>';
+    }
+    var html = '<section class="sheet sample-sheet" data-sheet="sample"><div class="sheet-inner">' + sampleHead() +
+      '<div class="blocks p3">' + [b1, b2, b3].map(blockHtml).join("") + "</div>" +
+      '<footer class="s-foot"><span>NeatKit Care · 시니어 큰 글씨 인지활동지 — 무료 맛보기</span><span>맛보기 1일차 · {{PAGE}} / {{TOTAL}}</span></footer>' +
+      "</div></section>";
+    html += '<section class="sheet sheet-answer sample-sheet" data-sheet="sample-answers"><div class="sheet-inner">' + sampleHead() +
+      answerIntro() + '<div class="blocks ans-blocks"><div class="ans-grid">' + [b1, b2, b3].map(function (b) {
+        return '<section class="ans-card"><div class="ans-head"><span class="ans-num">' + b.num + '</span><b>' + esc(b.title) + "</b></div>" +
+          '<div class="ans-body">' + b.ansHtml + "</div></section>";
+      }).join("") + "</div></div>" +
+      '<footer class="s-foot"><span>NeatKit Care · 무료 맛보기 정답</span><span>맛보기 · {{PAGE}} / {{TOTAL}}</span></footer>' +
+      "</div></section>";
+    var seq = 0;
+    html = html.replace(/\{\{PAGE\}\}/g, function () { seq += 1; return String(seq); }).replace(/\{\{TOTAL\}\}/g, "2");
+    return { html: html, count: 2, name: cfg.hasName ? cfg.name : "어르신", cfg: cfg };
+  }
+
+  global.NK = {
+    buildSheets: buildSheets,
+    buildPreview: buildPreview,
+    DIFFS: DIFFS,
+    cleanName: cleanName,
+    cleanLine: cleanLine,
+    clampDay: clampDay,
+    cleanSeed: cleanSeed,
+    parseISODate: parseISODate,
+    addDays: addDays,
+    fmtDateKo: fmtDateKo,
+    fmtDateShort: fmtDateShort,
+    seasonOf: seasonOf,
+    daysInMonth: daysInMonth,
+    fmtNum: fmtNum,
+    fmtHM: fmtHM,
+    seedString: seedString,
+    _normalize: normalize,
+    _data: { PROVERBS: PROVERBS.length, IDIOMS: IDIOMS.length, CHO: CHO.length, MEM_WORDS: MEM_WORDS.length, GROUPS: GROUPS.length }
+  };
+})(typeof window !== "undefined" ? window : this);
+
+</script>
+<script>
+/* NeatKit Care 7호 — 정품 생성기 화면 제어 */
+(function () {
+  "use strict";
+  var KEY = "neatkit-care-07-state";
+
+  function todayISO() {
+    var n = new Date();
+    function p(v) { return (v < 10 ? "0" : "") + v; }
+    return n.getFullYear() + "-" + p(n.getMonth() + 1) + "-" + p(n.getDate());
+  }
+
+  var state = {
+    name: "", date: todayISO(), day: "1", diff: "normal", mode: "home",
+    org: "", program: "", staff: "", seed: "2026"
+  };
+  var FIELDS = ["name", "date", "day", "org", "program", "staff", "seed"];
+  var IDS = {
+    name: "nameInput", date: "dateInput", day: "dayInput",
+    org: "orgInput", program: "programInput", staff: "staffInput", seed: "seedInput"
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function loadState() {
+    try {
+      var raw = window.localStorage && window.localStorage.getItem(KEY);
+      if (!raw) return;
+      var saved = JSON.parse(raw);
+      if (saved && typeof saved === "object") {
+        FIELDS.forEach(function (k) { if (typeof saved[k] === "string") state[k] = saved[k]; });
+        if (window.NK.DIFFS[saved.diff]) state.diff = saved.diff;
+        if (saved.mode === "org" || saved.mode === "home") state.mode = saved.mode;
+        if (!state.date) state.date = todayISO();
+        if (!state.day) state.day = "1";
+        if (!state.seed) state.seed = "2026";
+      }
+    } catch (e) { /* 저장된 값이 없거나 읽을 수 없으면 기본값으로 시작합니다. */ }
+  }
+
+  function saveState() {
+    try { if (window.localStorage) window.localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { /* 저장할 수 없는 환경에서는 넘어갑니다. */ }
+  }
+
+  function toast(msg) {
+    var box = $("toast");
+    if (!box) return;
+    box.textContent = msg;
+    box.classList.add("on");
+    if (window.clearTimeout) window.clearTimeout(toast.timer);
+    toast.timer = window.setTimeout(function () { box.classList.remove("on"); }, 2800);
+  }
+
+  function sync() {
+    FIELDS.forEach(function (k) {
+      var el = $(IDS[k]);
+      if (el && el.value !== state[k]) el.value = state[k];
+    });
+    var chips = document.querySelectorAll("[data-diff]");
+    for (var j = 0; j < chips.length; j++) {
+      chips[j].setAttribute("aria-pressed", chips[j].getAttribute("data-diff") === state.diff ? "true" : "false");
+    }
+    var mchips = document.querySelectorAll("[data-mode]");
+    for (var m = 0; m < mchips.length; m++) {
+      mchips[m].setAttribute("aria-pressed", mchips[m].getAttribute("data-mode") === state.mode ? "true" : "false");
+    }
+    var org = $("orgFields");
+    if (org) { if (state.mode === "org") org.removeAttribute("hidden"); else org.setAttribute("hidden", "hidden"); }
+  }
+
+  function render() {
+    var out = window.NK.buildSheets({
+      name: state.name, date: state.date, day: state.day, diff: state.diff, mode: state.mode,
+      org: state.org, program: state.program, staff: state.staff, seed: state.seed
+    });
+    $("sheets").innerHTML = out.html;
+    $("sheetCount").textContent = "총 " + out.count + "장 (문제 3 + 정답 1)";
+
+    var hint = $("nameHint"), nameEl = $("nameInput");
+    if (hint && nameEl) {
+      var cleaned = window.NK.cleanName(state.name);
+      var typed = String(state.name || "").replace(/\s+/g, "");
+      if (state.name && cleaned.replace(/\s+/g, "") !== typed) {
+        hint.textContent = "한글·영문 이름만 쓸 수 있어요. 숫자와 기호는 빼고 다시 적어 주세요.";
+        nameEl.classList.add("bad");
+      } else if (!cleaned) {
+        hint.textContent = "성함을 적으면 활동지와 정답지 전체에 들어갑니다.";
+        nameEl.classList.remove("bad");
+      } else {
+        hint.textContent = "‘" + cleaned + "’ 어르신 성함으로 " + out.cfg.day + "일차 활동지를 만들었습니다.";
+        nameEl.classList.remove("bad");
+      }
+    }
+    saveState();
+  }
+
+  var timer = null;
+  function schedule() {
+    if (timer && window.clearTimeout) window.clearTimeout(timer);
+    timer = window.setTimeout(render, 160);
+  }
+
+  function init() {
+    loadState();
+    sync();
+    render();
+
+    FIELDS.forEach(function (k) {
+      var el = $(IDS[k]);
+      if (!el) return;
+      el.addEventListener("input", function (e) {
+        state[k] = String(e.target.value || "");
+        schedule();
+      });
+      el.addEventListener("change", function (e) {
+        if (k === "day") state.day = String(window.NK.clampDay(e.target.value));
+        if (k === "seed") state.seed = String(window.NK.cleanSeed(e.target.value));
+        sync();
+        render();
+      });
+    });
+    $("nameInput").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") { e.preventDefault(); render(); }
+    });
+
+    var chips = document.querySelectorAll("[data-diff]");
+    for (var j = 0; j < chips.length; j++) {
+      chips[j].addEventListener("click", function (e) {
+        state.diff = e.currentTarget.getAttribute("data-diff");
+        sync();
+        render();
+      });
+    }
+    var mchips = document.querySelectorAll("[data-mode]");
+    for (var m = 0; m < mchips.length; m++) {
+      mchips[m].addEventListener("click", function (e) {
+        state.mode = e.currentTarget.getAttribute("data-mode");
+        sync();
+        render();
+      });
+    }
+
+    $("btnShuffle").addEventListener("click", function () {
+      var n = 1000 + Math.floor(Math.random() * 9000);
+      state.seed = String(n);
+      sync();
+      render();
+      toast("이 일차의 새 문제를 만들었어요. (시드 " + n + ")");
+    });
+    $("btnBuild").addEventListener("click", function () { render(); toast("활동지를 다시 만들었어요."); });
+    $("btnPrint").addEventListener("click", function () {
+      window.print();
+      toast("인쇄 창에서 ‘PDF로 저장’을 고르면 파일로도 저장할 수 있어요.");
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
