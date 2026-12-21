@@ -9,6 +9,7 @@
 | `kids-free.html` | 아이 이름 맞춤 학습지 3장 무료판 | `products/kids-03/generator-free-preview.html` |
 | `kids-semester-free.html` | 새학기 소형 이름 라벨 1장 무료판 (Kids 6호) | `products/kids-06/generator-free-preview.html` |
 | `care-test.html` | 부모님 큰 글씨 복약 체크 웹앱 | `products/silver-04/parent-care-webapp.html` |
+| `care-cognitive-free.html` | 시니어 큰 글씨 인지활동지 맛보기 1일차 (Care 7호) | `products/silver-07/generator-free-preview.html` |
 
 모든 페이지는 외부 요청·외부 에셋 없는 단일 HTML 파일이며, 입력값은 방문자 기기의 브라우저(localStorage)에만 저장됩니다.
 
