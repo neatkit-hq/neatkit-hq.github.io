@@ -290,7 +290,7 @@ button, input, select { font-family: inherit; }
 }
 .upsell .u-txt { flex: 1 1 auto; font-size: 13px; line-height: 1.45; }
 .upsell .u-txt b { color: #ffd479; }
-.upsell .btn { flex: 0 0 auto; background: var(--coral); border-color: var(--coral); padding: 11px 20px; }
+.upsell .btn { flex: 0 0 auto; background: var(--coral); border-color: var(--coral); padding: 11px 20px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
 .upsell .btn:hover { background: #d9552f; }
 .hero { max-width: 900px; margin: 0 auto 20px; }
 .hero h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.6px; line-height: 1.3; }
@@ -376,9 +376,9 @@ button, input, select { font-family: inherit; }
 
 <div class="upsell noprint">
   <div class="u-txt">
-    맛보기는 3장까지예요. <b>풀팩은 학습지 9장 + 30쪽 워크북 PDF</b>까지 들어 있습니다. <span style="opacity:.75">정가 12,900원 → 출시 특가 8,000원</span>
+    맛보기는 3장까지예요. <b>풀팩은 학습지 8~10장 + 37쪽 워크북 PDF</b>까지 들어 있습니다. <span style="opacity:.75">정가 12,900원 → 출시 특가 8,000원</span>
   </div>
-  <button class="btn" id="btnBuy" type="button">풀팩 8,000원</button>
+  <a class="btn" id="btnBuy" href="https://kmong.com/gig/919601" target="_blank" rel="noopener noreferrer">풀팩 8,000원</a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1002,9 +1002,6 @@ button, input, select { font-family: inherit; }
     $("btnPrint").addEventListener("click", function () {
       window.print();
       toast("인쇄 창에서 ‘PDF로 저장’을 고르면 파일로도 저장돼요.");
-    });
-    $("btnBuy").addEventListener("click", function () {
-      toast("풀팩(8,000원)은 크몽에 지금 심사 중이에요. 승인되면 이 버튼이 크몽 구매 페이지로 바로 열립니다.");
     });
   }
 

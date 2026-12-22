@@ -379,6 +379,24 @@
   .takebtn{ background:var(--green); border-color:var(--green); }
   .quietbtn{ border-color:#b9c3d1; color:var(--ink-soft); }
 
+  .kitcta{
+    margin-top:22px;
+    padding:16px;
+    border-radius:var(--radius);
+    background:#fff;
+    border:2px solid #9db3d2;
+    box-shadow:0 2px 6px rgba(16,48,90,.06);
+  }
+  .kitcta h2{ font-size:var(--fs); color:var(--navy); line-height:1.4; }
+  .kitcta p{ margin-top:6px; font-size:var(--fs-sm); color:var(--ink-soft); line-height:1.55; }
+  .kitcta .kitbtn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    min-height:var(--btn); margin-top:14px; padding:10px 16px;
+    border-radius:16px; border:3px solid var(--navy); background:var(--navy);
+    color:#fff; font-size:var(--fs); font-weight:800; text-decoration:none; text-align:center;
+  }
+  .kitcta .kitbtn:active{ transform:translateY(1px); }
+
   .nav{
     position:fixed; left:0; right:0; bottom:0; z-index:30;
     display:flex;
@@ -507,6 +525,12 @@
     </details>
 
     <p class="footnote">이 화면은 인터넷이 없어도 열려요. 글씨 크기와 적어 두신 내용은 이 휴대폰 안에만 저장돼요.</p>
+  </section>
+
+  <section class="kitcta" aria-label="정식 키트 안내">
+    <h2>이 화면은 무료로 열어 보시는 미리보기예요</h2>
+    <p>정식 키트에는 이 큰 글씨 앱 파일과 함께 <b>보이스피싱 예방 포스터 6쪽(A4)</b>, <b>건강·복용약 정리 노트 8시트</b>가 들어 있습니다.</p>
+    <a class="kitbtn" href="https://kmong.com/gig/919648" target="_blank" rel="noopener noreferrer">크몽에서 정식 키트 보기 (10,000원) ↗</a>
   </section>
 </main>
 
