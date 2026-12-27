@@ -18,6 +18,7 @@
 | 도구 | 링크 |
 |---|---|
 | 프리랜서 세금·수입 자동 분배 계산기 (피클 미니앱 스토어) | <https://pickle.com/s/2pkjRNBw8n1yGvHW77WF2A> |
+| 소상공인 순수익·마진 계산기 (피클 미니앱 스토어) | <https://pickle.com/s/VZbel1mLCHQvXdlW3-vNCg> |
 | 피클 초대 링크 | <https://pickle.com/i/TG6FFFQQCN88> |
 
 ## 판매·의뢰 (2026-12-23 기준)
