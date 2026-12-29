@@ -443,6 +443,21 @@
     .emerggrid{ grid-template-columns:1fr 1fr 1fr; }
     .emergbtn{ flex-direction:column; align-items:flex-start; gap:2px; }
   }
+
+  .nl-mini{
+    margin-top:22px; padding:16px;
+    border-radius:var(--radius); background:var(--soft); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+  }
+  .nl-mini-txt{ flex:1 1 260px; min-width:0; }
+  .nl-mini b{ display:block; font-size:var(--fs-sm); color:var(--navy); line-height:1.4; }
+  .nl-mini span{ display:block; margin-top:4px; font-size:15px; color:var(--ink-soft); line-height:1.55; }
+  .nl-mini-btn{
+    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+    min-height:52px; padding:10px 18px; border-radius:14px;
+    background:var(--navy); color:#fff; font-size:var(--fs-sm); font-weight:800; text-decoration:none; text-align:center;
+  }
+  .nl-mini-btn:active{ transform:translateY(1px); }
 </style>
 </head>
 <body>
@@ -531,6 +546,13 @@
     <h2>이 화면은 무료로 열어 보시는 미리보기예요</h2>
     <p>정식 키트에는 이 큰 글씨 앱 파일과 함께 <b>보이스피싱 예방 포스터 6쪽(A4)</b>, <b>건강·복용약 정리 노트 8시트</b>가 들어 있습니다.</p>
     <a class="kitbtn" href="https://kmong.com/gig/919648" target="_blank" rel="noopener noreferrer">크몽에서 정식 키트 보기 (10,000원) ↗</a>
+  </section>
+  <section class="nl-mini noprint" aria-label="뉴스레터 구독">
+    <div class="nl-mini-txt">
+      <b>새 무료 도구·업데이트 소식 받기</b>
+      <span>주 1회, 0원 실용 도구와 새 소식만 골라 보내 드려요. 광고·스팸 없이 언제든 해지할 수 있어요.</span>
+    </div>
+    <a class="nl-mini-btn" href="mailto:neatkit.hq@gmail.com?subject=NeatKit%20%EB%AC%B4%EB%A3%8C%20%EC%8B%A4%EC%9A%A9%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%20%EA%B5%AC%EB%8F%85%20%EC%8B%A0%EC%B2%AD&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20NeatKit%20%EB%AC%B4%EB%A3%8C%20%EC%8B%A4%EC%9A%A9%20%EC%97%85%EB%8D%B0%EC%9D%B4%ED%8A%B8%20%EB%89%B4%EC%8A%A4%EB%A0%88%ED%84%B0%EB%A5%BC%20%EA%B5%AC%EB%8F%85%ED%95%98%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%0A%0A%EB%B0%9B%EC%9D%84%20%EC%9D%B4%EB%A9%94%EC%9D%BC%20%EC%A3%BC%EC%86%8C%3A%0A%0A%EC%8B%A0%EC%B2%AD%ED%95%9C%20%EA%B3%B3%3A%20%EB%B6%80%EB%AA%A8%EB%8B%98%20%ED%81%B0%20%EA%B8%80%EC%94%A8%20%EB%B3%B5%EC%95%BD%20%EC%B2%B4%ED%81%AC">메일로 구독 신청</a>
   </section>
 </main>
 
