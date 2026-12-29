@@ -344,7 +344,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 .upsell .u-txt { flex: 1 1 auto; font-size: 13px; line-height: 1.45; }
 .upsell .u-txt b { color: #ffd479; }
-.upsell .btn { flex: 0 0 auto; background: var(--care); border-color: var(--care); padding: 11px 20px; }
+.upsell .btn { flex: 0 0 auto; background: var(--care); border-color: var(--care); padding: 11px 20px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
 .upsell .btn:hover { background: var(--care2); }
 .hero { max-width: 900px; margin: 0 auto 20px; }
 .hero h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.6px; line-height: 1.3; }
@@ -460,7 +460,7 @@ button, input, select, textarea { font-family: inherit; }
   <div class="u-txt">
     맛보기는 1일차 3종까지예요. <b>정품은 10가지 인지활동 × 100일 + 무한 새 문제 + 기관용 모드</b>입니다. <span style="opacity:.75">가정용 10,000원 · 기관용 25,000원</span>
   </div>
-  <button class="btn" id="btnBuy" type="button">정품 보기 (가정용 10,000원~)</button>
+  <a class="btn" id="btnBuy" href="https://kmong.com/gig/965078" target="_blank" rel="noopener noreferrer">정품 보기 (가정용 10,000원~)</a>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1461,13 +1461,10 @@ button, input, select, textarea { font-family: inherit; }
       window.print();
       toast("인쇄 창에서 ‘PDF로 저장’을 고르면 파일로도 저장돼요.");
     });
-    $("btnBuy").addEventListener("click", function () {
-      toast("정품은 크몽에 곧 올라가요. 가정용 10,000원 · 기관용 25,000원. 승인되면 이 버튼이 크몽 구매 페이지로 바로 열립니다.");
-    });
     var locks = document.querySelectorAll("[data-lock]");
     for (var j = 0; j < locks.length; j++) {
       locks[j].addEventListener("click", function () {
-        toast("정품은 크몽에 곧 올라가요. 가정용 10,000원 · 기관용 25,000원. 승인되면 크몽 구매 페이지로 바로 열립니다.");
+        toast("정품은 크몽에서 받으실 수 있어요. 아래 ‘정품 보기’ 버튼을 누르면 크몽 구매 페이지가 열립니다.");
       });
     }
   }
